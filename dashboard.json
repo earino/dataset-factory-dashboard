@@ -1,6 +1,5 @@
 {
  "alarms": [
-  "Website seattle-building-permit-completion: failed; data publication is separate",
   "Local test suite failed on 6f12e51",
   "1 release(s) not fully verified"
  ],
@@ -23,18 +22,18 @@
    "development_runs_last_7_days": 49,
    "development_token_exemption_active": false,
    "development_tokens_last_7_days": 12557111,
-   "moment": "2026-12-01T14:53:19.158955+00:00",
-   "normal_operation_runs_last_7_days": 158,
-   "normal_operation_runs_weighted_last_7_days": 158,
-   "normal_operation_tokens_last_7_days": 14160595,
+   "moment": "2026-12-01T15:53:28.662966+00:00",
+   "normal_operation_runs_last_7_days": 169,
+   "normal_operation_runs_weighted_last_7_days": 169,
+   "normal_operation_tokens_last_7_days": 14817426,
    "period_start": "2026-12-01T00:00:00+00:00",
    "pricing_available": false,
    "reasons": [],
    "research_cost_usd": null,
-   "research_tokens_last_7_days": 26717706,
-   "runs_last_7_days": 207,
-   "runs_weighted_last_7_days": 207,
-   "session_admission_weighted": 158,
+   "research_tokens_last_7_days": 27374537,
+   "runs_last_7_days": 218,
+   "runs_weighted_last_7_days": 218,
+   "session_admission_weighted": 169,
    "session_cap_per_week": 200,
    "session_count_reset_at": null,
    "sessions_over_token_cap": 0,
@@ -55,13 +54,13 @@
      "pricing_available": false
     },
     "research": {
-     "calls": 288,
+     "calls": 322,
      "cost_status": [
       "unknown"
      ],
      "cost_usd": null,
-     "input_tokens": 3392969,
-     "output_tokens": 5541109,
+     "input_tokens": 3728167,
+     "output_tokens": 5862742,
      "pricing_available": false
     }
    },
@@ -75,9 +74,10 @@
  "candidates": {
   "countries": {},
   "counts": {
-   "build": 41,
+   "build": 40,
    "deferred": 124,
    "discover": 34,
+   "publish": 1,
    "published": 23,
    "rejected": 8
   },
@@ -96,12 +96,12 @@
     "dataset": "irish-company-five-year-survival",
     "domain": "Modern factory",
     "id": "source-000150",
-    "next_action": "Stage build: Construction/qualification failed; artifacts preserved and worker deleted \u00b7 next attempt 2026-12-01T10:47:39.243604+00:00",
-    "next_run_at": "2026-12-01T10:47:39.243604+00:00",
+    "next_action": "Stage build: Retained evidence resolves the prior date-encoding finding: company_reg_date is now an ISO YYYY-MM-DD string, evaluation.json by_year is ['2019'] and calendar_identity (AUC 0.514159, Brier 0.119665) is no longer identical to majority_prior ",
+    "next_run_at": null,
     "path": ".factory/pipeline.sqlite3",
-    "prediction_time": "T0 is company_reg_date, the date the company is entered on the CRO register. This build is retrospective current-snapshot research: current company_type, address, NACE code and name may reflect post-registration changes, and the build treats historical T0 availability as unverified rather than proven. The shipped company_reg_date is an int64 nanosecond Unix-epoch timestamp at midnight, which pandas decodes exactly to the registration day and which the frozen numeric consumer accepts; this preserves day-level granularity and fixes the earlier YYYYMMDD integer that pandas read as a 1970 nanosecond timestamp.",
+    "prediction_time": "T0 is company_reg_date, the date the company is entered on the CRO register. This build is retrospective current-snapshot research: current company_type, address, NACE code and name may reflect post-registration changes, and the build treats historical T0 availability as unverified rather than proven. company_reg_date is shipped as an ISO-8601 date string YYYY-MM-DD. The qualification gate slices the first ten characters for actual split ranges and event-day clusters, and pandas parses the same string to the correct registration day. The earlier YYYYMMDD integer and nanosecond integer encodings were removed because they were misparsed as 1970 or blocked actual range computation.",
     "question": "Will a company incorporated in Ireland be dissolved from the register within five years of its incorporation date?",
-    "reason": "Construction/qualification failed; artifacts preserved and worker deleted",
+    "reason": "Retained evidence resolves the prior date-encoding finding: company_reg_date is now an ISO YYYY-MM-DD string, evaluation.json by_year is ['2019'] and calendar_identity (AUC 0.514159, Brier 0.119665) is no longer identical to majority_prior ",
     "release_baseline": {
      "display": "See versioned evaluation.json; public validation only"
     },
@@ -873,12 +873,12 @@
     "dataset": "austin-animal-adoption-90d",
     "domain": "Modern factory",
     "id": "source-000193",
-    "next_action": "Stage build: Construction/qualification failed; artifacts preserved and worker deleted \u00b7 next attempt 2026-12-01T11:01:44.614152+00:00",
-    "next_run_at": "2026-12-01T11:01:44.614152+00:00",
+    "next_action": "Stage build: An active or interrupted job exists; reconcile it before launching another \u00b7 next attempt 2026-12-01T15:58:01.780166+00:00",
+    "next_run_at": "2026-12-01T15:58:01.780166+00:00",
     "path": ".factory/pipeline.sqlite3",
     "prediction_time": "At the intake timestamp, after the animal is registered and its intake attributes are recorded, before any placement or outcome decision.",
     "question": "At intake, will this dog or cat be adopted within 90 days rather than leave by transfer, return to owner, euthanasia, death, or another outcome?",
-    "reason": "Construction/qualification failed; artifacts preserved and worker deleted",
+    "reason": "An active or interrupted job exists; reconcile it before launching another",
     "release_baseline": {},
     "release_splits": {},
     "sources": [],
@@ -1365,8 +1365,8 @@
     "dataset": "usace-lock-unavailability",
     "domain": "Modern factory",
     "id": "source-000220",
-    "next_action": "Stage build: Construction/qualification failed; artifacts preserved and worker deleted \u00b7 next attempt 2026-12-01T10:26:48.443305+00:00",
-    "next_run_at": "2026-12-01T10:26:48.443305+00:00",
+    "next_action": "Stage build: Construction/qualification failed; artifacts preserved and worker deleted \u00b7 next attempt 2026-12-01T15:21:22.458522+00:00",
+    "next_run_at": "2026-12-01T15:21:22.458522+00:00",
     "path": ".factory/pipeline.sqlite3",
     "prediction_time": "1 July of year t+1, using completed calendar-year t annual unavailability and usage tables; the outcome covers calendar year t+2. Historical release timing is assumed and undocumented.",
     "question": "Will a U.S. Army Corps of Engineers navigation lock accumulate at least 168 hours of unscheduled unavailability in the next full calendar year after the feature year?",
@@ -1422,8 +1422,8 @@
     "dataset": "nhs-pharmacy-premises-12m-survival",
     "domain": "Modern factory",
     "id": "source-000223",
-    "next_action": "Stage build: Construction/qualification failed; artifacts preserved and worker deleted \u00b7 next attempt 2026-12-01T10:34:44.703548+00:00",
-    "next_run_at": "2026-12-01T10:34:44.703548+00:00",
+    "next_action": "Stage build: Construction/qualification failed; artifacts preserved and worker deleted \u00b7 next attempt 2026-12-01T15:26:23.495116+00:00",
+    "next_run_at": "2026-12-01T15:26:23.495116+00:00",
     "path": ".factory/pipeline.sqlite3",
     "prediction_time": "Quarter-end 23:59, for example 2022-09-30T23:59:59, using only fields in the same quarter-end extract. The portal file is published after quarter end, so this is a retrospective research construction and not a claim that analysts had the file at the quarter-end instant.",
     "question": "Given a community pharmacy premises on NHS England's consolidated pharmaceutical list at the end of a quarter, will that premises still be listed 12 months later?",
@@ -1441,12 +1441,12 @@
     "dataset": "ntsb-aviation-investigation-completion",
     "domain": "Modern factory",
     "id": "source-000224",
-    "next_action": "Stage build: Worker running \u00b7 next attempt 2026-12-01T14:52:33.545665+00:00",
-    "next_run_at": "2026-12-01T14:52:33.545665+00:00",
+    "next_action": "Stage build: Construction/qualification failed; artifacts preserved and worker deleted \u00b7 next attempt 2026-12-01T14:54:23.985436+00:00",
+    "next_run_at": "2026-12-01T14:54:23.985436+00:00",
     "path": ".factory/pipeline.sqlite3",
     "prediction_time": "At initial notification and preliminary-report entry, after ev_date and before the factual or final report; only event-time circumstances and aircraft/operation attributes are used. Current-snapshot availability is assumed, not a historical forecasting feed.",
     "question": "Will this U.S. civil aviation accident investigation be documented as final within 24 months of the accident?",
-    "reason": "Worker running",
+    "reason": "Construction/qualification failed; artifacts preserved and worker deleted",
     "release_baseline": {},
     "release_splits": {},
     "sources": [],
@@ -1460,8 +1460,8 @@
     "dataset": "nyc-street-pavement-below-7",
     "domain": "Modern factory",
     "id": "source-000225",
-    "next_action": "Stage build: Construction/qualification failed; artifacts preserved and worker deleted \u00b7 next attempt 2026-12-01T10:12:32.652873+00:00",
-    "next_run_at": "2026-12-01T10:12:32.652873+00:00",
+    "next_action": "Stage build: Construction/qualification failed; artifacts preserved and worker deleted \u00b7 next attempt 2026-12-01T15:00:24.562214+00:00",
+    "next_run_at": "2026-12-01T15:00:24.562214+00:00",
     "path": ".factory/pipeline.sqlite3",
     "prediction_time": "At the decision inspection date stored as decision_date, before the follow-up inspection.",
     "question": "Will this good-rated New York City street segment fall below 7.00 on the 1-10 pavement rating at its next inspection?",
@@ -1479,8 +1479,8 @@
     "dataset": "usitc-337-violation",
     "domain": "Modern factory",
     "id": "source-000226",
-    "next_action": "Stage build: Construction/qualification failed; artifacts preserved and worker deleted \u00b7 next attempt 2026-12-01T10:18:29.208637+00:00",
-    "next_run_at": "2026-12-01T10:18:29.208637+00:00",
+    "next_action": "Stage build: Construction/qualification failed; artifacts preserved and worker deleted \u00b7 next attempt 2026-12-01T15:10:24.313764+00:00",
+    "next_run_at": "2026-12-01T15:10:24.313764+00:00",
     "path": ".factory/pipeline.sqlite3",
     "prediction_time": "The Federal Register Notice of Investigation publication date, using only Unfair Act, participant, intellectual-property and participation entries whose Active Date is on or before the NOI date. The current-vintage IDS snapshot may still reflect later amendments and does not prove historical notice-time availability.",
     "question": "Will the U.S. International Trade Commission find a violation in a newly instituted Section 337 unfair-import investigation?",
@@ -1498,12 +1498,12 @@
     "dataset": "fhwa-nti-tunnel-deterioration",
     "domain": "Modern factory",
     "id": "source-000227",
-    "next_action": "Stage build: Construction descriptor lacks time_column \u00b7 next attempt 2026-12-01T10:19:23.066417+00:00",
-    "next_run_at": "2026-12-01T10:19:23.066417+00:00",
+    "next_action": "Stage build: Construction/qualification failed; artifacts preserved and worker deleted \u00b7 next attempt 2026-12-01T15:14:23.848620+00:00",
+    "next_run_at": "2026-12-01T15:14:23.848620+00:00",
     "path": ".factory/pipeline.sqlite3",
-    "prediction_time": "The date of the tunnel's prior routine inspection, as recorded in the earlier annual NTI workbook; only inventory attributes and element condition-state quantities from that inspection are available.",
+    "prediction_time": "The tunnel prior routine inspection date recorded in the earlier annual NTI workbook. Only inventory attributes and element condition-state quantities from that earlier workbook are available as features. The later inspection date is used only for the label and the chronological split.",
     "question": "Will at least one element of this tunnel be in a worse condition state at its next routine inspection than at its prior routine inspection?",
-    "reason": "Construction descriptor lacks time_column",
+    "reason": "Construction/qualification failed; artifacts preserved and worker deleted",
     "release_baseline": {},
     "release_splits": {},
     "sources": [],
@@ -1517,17 +1517,34 @@
     "dataset": "noaa-incidentnews-shoreline-cleanup",
     "domain": "Modern factory",
     "id": "source-000228",
-    "next_action": "Stage build: Construction/qualification failed; artifacts preserved and worker deleted \u00b7 next attempt 2026-12-01T10:53:29.728074+00:00",
-    "next_run_at": "2026-12-01T10:53:29.728074+00:00",
+    "next_action": "Stage publish: Worker running \u00b7 next attempt 2026-12-01T15:51:27.007232+00:00",
+    "next_run_at": "2026-12-01T15:51:27.007232+00:00",
     "path": ".factory/pipeline.sqlite3",
     "prediction_time": "At the notification date open_date, before response measures are recorded.",
     "question": "At first notification to NOAA OR&R, will this oil spill later be recorded as having shoreline cleanup applied?",
-    "reason": "Construction/qualification failed; artifacts preserved and worker deleted",
-    "release_baseline": {},
-    "release_splits": {},
-    "sources": [],
+    "reason": "Worker running",
+    "release_baseline": {
+     "display": "See versioned evaluation.json; public validation only"
+    },
+    "release_splits": {
+     "eval": {
+      "rows": 56
+     },
+     "holdout": {
+      "rows": 65
+     },
+     "train": {
+      "rows": 112
+     }
+    },
+    "sources": [
+     {
+      "name": "National Oceanic and Atmospheric Administration (NOAA), Office of Response and Restoration, National Ocean Service",
+      "url": "https://incidentnews.noaa.gov/raw/index"
+     }
+    ],
     "split_strategy": "Train: open_date 1990-01-01 to 2012-12-31. Eval: 2013-01-01 to 2018-12-31. Holdout: 2019-01-01 to 2025-12-31. No embargo: outcomes are incident-specific and no feature uses another incident's outcome or a rolling history.",
-    "status": "build",
+    "status": "publish",
     "target": "1 if is_measure_shore is true in the snapshot (shoreline cleanup used as a countermeasure), 0 if false; rows with a blank or non-boolean response value are excluded. If the source maps 'unknown/not applicable' to 0, the negative class means 'not recorded as applied'.",
     "workflow": "modern"
    },
@@ -1536,10 +1553,10 @@
     "dataset": "nyc-fisp-facade-new-unsafe",
     "domain": "Modern factory",
     "id": "source-000230",
-    "next_action": "Stage build: Construction/qualification failed; artifacts preserved and worker deleted \u00b7 next attempt 2026-12-01T10:40:39.005762+00:00",
-    "next_run_at": "2026-12-01T10:40:39.005762+00:00",
+    "next_action": "Stage build: Construction/qualification failed; artifacts preserved and worker deleted \u00b7 next attempt 2026-12-01T15:33:22.253538+00:00",
+    "next_run_at": "2026-12-01T15:33:22.253538+00:00",
     "path": ".factory/pipeline.sqlite3",
-    "prediction_time": "The opening of the building cycle-C sub-cycle filing window. Cycle starts are 21 February of 2010, 2015, 2020 and 2025 for cycles 7 to 10; sub-cycle offset is 0, 1 or 2 years from the last digit of BLOCK, with 0-3 mapped to A, 4-6 to B and 7-9 to C. The CSV time column records this decision instant. The cycle-C filing date is internal only and is used to require the filing to fall inside its two-year sub-cycle window.",
+    "prediction_time": "The opening of the building cycle-C sub-cycle filing window. Cycle starts are 21 February of 2010, 2015, 2020 and 2025 for cycles 7 to 10; sub-cycle offset is 0, 1 or 2 years from the last digit of BLOCK, with 0-3 mapped to A, 4-6 to B and 7-9 to C. The CSV time column records this decision instant; the prior filing date is shipped as the declared event key for day clusters. The cycle-C filing date is internal only and is used to require the filing to fall inside its two-year sub-cycle window.",
     "question": "Will a New York City building whose previous facade inspection was classified Safe be classified Unsafe at its next five-year inspection?",
     "reason": "Construction/qualification failed; artifacts preserved and worker deleted",
     "release_baseline": {},
@@ -4865,12 +4882,12 @@
     "dataset": "irish-company-five-year-survival",
     "domain": "Modern factory",
     "id": "source-000150",
-    "next_action": "Stage build: Construction/qualification failed; artifacts preserved and worker deleted \u00b7 next attempt 2026-12-01T10:47:39.243604+00:00",
-    "next_run_at": "2026-12-01T10:47:39.243604+00:00",
+    "next_action": "Stage build: Retained evidence resolves the prior date-encoding finding: company_reg_date is now an ISO YYYY-MM-DD string, evaluation.json by_year is ['2019'] and calendar_identity (AUC 0.514159, Brier 0.119665) is no longer identical to majority_prior ",
+    "next_run_at": null,
     "path": ".factory/pipeline.sqlite3",
-    "prediction_time": "T0 is company_reg_date, the date the company is entered on the CRO register. This build is retrospective current-snapshot research: current company_type, address, NACE code and name may reflect post-registration changes, and the build treats historical T0 availability as unverified rather than proven. The shipped company_reg_date is an int64 nanosecond Unix-epoch timestamp at midnight, which pandas decodes exactly to the registration day and which the frozen numeric consumer accepts; this preserves day-level granularity and fixes the earlier YYYYMMDD integer that pandas read as a 1970 nanosecond timestamp.",
+    "prediction_time": "T0 is company_reg_date, the date the company is entered on the CRO register. This build is retrospective current-snapshot research: current company_type, address, NACE code and name may reflect post-registration changes, and the build treats historical T0 availability as unverified rather than proven. company_reg_date is shipped as an ISO-8601 date string YYYY-MM-DD. The qualification gate slices the first ten characters for actual split ranges and event-day clusters, and pandas parses the same string to the correct registration day. The earlier YYYYMMDD integer and nanosecond integer encodings were removed because they were misparsed as 1970 or blocked actual range computation.",
     "question": "Will a company incorporated in Ireland be dissolved from the register within five years of its incorporation date?",
-    "reason": "Construction/qualification failed; artifacts preserved and worker deleted",
+    "reason": "Retained evidence resolves the prior date-encoding finding: company_reg_date is now an ISO YYYY-MM-DD string, evaluation.json by_year is ['2019'] and calendar_identity (AUC 0.514159, Brier 0.119665) is no longer identical to majority_prior ",
     "release_baseline": {
      "display": "See versioned evaluation.json; public validation only"
     },
@@ -5699,12 +5716,12 @@
     "dataset": "austin-animal-adoption-90d",
     "domain": "Modern factory",
     "id": "source-000193",
-    "next_action": "Stage build: Construction/qualification failed; artifacts preserved and worker deleted \u00b7 next attempt 2026-12-01T11:01:44.614152+00:00",
-    "next_run_at": "2026-12-01T11:01:44.614152+00:00",
+    "next_action": "Stage build: An active or interrupted job exists; reconcile it before launching another \u00b7 next attempt 2026-12-01T15:58:01.780166+00:00",
+    "next_run_at": "2026-12-01T15:58:01.780166+00:00",
     "path": ".factory/pipeline.sqlite3",
     "prediction_time": "At the intake timestamp, after the animal is registered and its intake attributes are recorded, before any placement or outcome decision.",
     "question": "At intake, will this dog or cat be adopted within 90 days rather than leave by transfer, return to owner, euthanasia, death, or another outcome?",
-    "reason": "Construction/qualification failed; artifacts preserved and worker deleted",
+    "reason": "An active or interrupted job exists; reconcile it before launching another",
     "release_baseline": {},
     "release_splits": {},
     "sources": [],
@@ -6263,8 +6280,8 @@
     "dataset": "usace-lock-unavailability",
     "domain": "Modern factory",
     "id": "source-000220",
-    "next_action": "Stage build: Construction/qualification failed; artifacts preserved and worker deleted \u00b7 next attempt 2026-12-01T10:26:48.443305+00:00",
-    "next_run_at": "2026-12-01T10:26:48.443305+00:00",
+    "next_action": "Stage build: Construction/qualification failed; artifacts preserved and worker deleted \u00b7 next attempt 2026-12-01T15:21:22.458522+00:00",
+    "next_run_at": "2026-12-01T15:21:22.458522+00:00",
     "path": ".factory/pipeline.sqlite3",
     "prediction_time": "1 July of year t+1, using completed calendar-year t annual unavailability and usage tables; the outcome covers calendar year t+2. Historical release timing is assumed and undocumented.",
     "question": "Will a U.S. Army Corps of Engineers navigation lock accumulate at least 168 hours of unscheduled unavailability in the next full calendar year after the feature year?",
@@ -6320,8 +6337,8 @@
     "dataset": "nhs-pharmacy-premises-12m-survival",
     "domain": "Modern factory",
     "id": "source-000223",
-    "next_action": "Stage build: Construction/qualification failed; artifacts preserved and worker deleted \u00b7 next attempt 2026-12-01T10:34:44.703548+00:00",
-    "next_run_at": "2026-12-01T10:34:44.703548+00:00",
+    "next_action": "Stage build: Construction/qualification failed; artifacts preserved and worker deleted \u00b7 next attempt 2026-12-01T15:26:23.495116+00:00",
+    "next_run_at": "2026-12-01T15:26:23.495116+00:00",
     "path": ".factory/pipeline.sqlite3",
     "prediction_time": "Quarter-end 23:59, for example 2022-09-30T23:59:59, using only fields in the same quarter-end extract. The portal file is published after quarter end, so this is a retrospective research construction and not a claim that analysts had the file at the quarter-end instant.",
     "question": "Given a community pharmacy premises on NHS England's consolidated pharmaceutical list at the end of a quarter, will that premises still be listed 12 months later?",
@@ -6339,12 +6356,12 @@
     "dataset": "ntsb-aviation-investigation-completion",
     "domain": "Modern factory",
     "id": "source-000224",
-    "next_action": "Stage build: Worker running \u00b7 next attempt 2026-12-01T14:52:33.545665+00:00",
-    "next_run_at": "2026-12-01T14:52:33.545665+00:00",
+    "next_action": "Stage build: Construction/qualification failed; artifacts preserved and worker deleted \u00b7 next attempt 2026-12-01T14:54:23.985436+00:00",
+    "next_run_at": "2026-12-01T14:54:23.985436+00:00",
     "path": ".factory/pipeline.sqlite3",
     "prediction_time": "At initial notification and preliminary-report entry, after ev_date and before the factual or final report; only event-time circumstances and aircraft/operation attributes are used. Current-snapshot availability is assumed, not a historical forecasting feed.",
     "question": "Will this U.S. civil aviation accident investigation be documented as final within 24 months of the accident?",
-    "reason": "Worker running",
+    "reason": "Construction/qualification failed; artifacts preserved and worker deleted",
     "release_baseline": {},
     "release_splits": {},
     "sources": [],
@@ -6358,8 +6375,8 @@
     "dataset": "nyc-street-pavement-below-7",
     "domain": "Modern factory",
     "id": "source-000225",
-    "next_action": "Stage build: Construction/qualification failed; artifacts preserved and worker deleted \u00b7 next attempt 2026-12-01T10:12:32.652873+00:00",
-    "next_run_at": "2026-12-01T10:12:32.652873+00:00",
+    "next_action": "Stage build: Construction/qualification failed; artifacts preserved and worker deleted \u00b7 next attempt 2026-12-01T15:00:24.562214+00:00",
+    "next_run_at": "2026-12-01T15:00:24.562214+00:00",
     "path": ".factory/pipeline.sqlite3",
     "prediction_time": "At the decision inspection date stored as decision_date, before the follow-up inspection.",
     "question": "Will this good-rated New York City street segment fall below 7.00 on the 1-10 pavement rating at its next inspection?",
@@ -6377,8 +6394,8 @@
     "dataset": "usitc-337-violation",
     "domain": "Modern factory",
     "id": "source-000226",
-    "next_action": "Stage build: Construction/qualification failed; artifacts preserved and worker deleted \u00b7 next attempt 2026-12-01T10:18:29.208637+00:00",
-    "next_run_at": "2026-12-01T10:18:29.208637+00:00",
+    "next_action": "Stage build: Construction/qualification failed; artifacts preserved and worker deleted \u00b7 next attempt 2026-12-01T15:10:24.313764+00:00",
+    "next_run_at": "2026-12-01T15:10:24.313764+00:00",
     "path": ".factory/pipeline.sqlite3",
     "prediction_time": "The Federal Register Notice of Investigation publication date, using only Unfair Act, participant, intellectual-property and participation entries whose Active Date is on or before the NOI date. The current-vintage IDS snapshot may still reflect later amendments and does not prove historical notice-time availability.",
     "question": "Will the U.S. International Trade Commission find a violation in a newly instituted Section 337 unfair-import investigation?",
@@ -6396,12 +6413,12 @@
     "dataset": "fhwa-nti-tunnel-deterioration",
     "domain": "Modern factory",
     "id": "source-000227",
-    "next_action": "Stage build: Construction descriptor lacks time_column \u00b7 next attempt 2026-12-01T10:19:23.066417+00:00",
-    "next_run_at": "2026-12-01T10:19:23.066417+00:00",
+    "next_action": "Stage build: Construction/qualification failed; artifacts preserved and worker deleted \u00b7 next attempt 2026-12-01T15:14:23.848620+00:00",
+    "next_run_at": "2026-12-01T15:14:23.848620+00:00",
     "path": ".factory/pipeline.sqlite3",
-    "prediction_time": "The date of the tunnel's prior routine inspection, as recorded in the earlier annual NTI workbook; only inventory attributes and element condition-state quantities from that inspection are available.",
+    "prediction_time": "The tunnel prior routine inspection date recorded in the earlier annual NTI workbook. Only inventory attributes and element condition-state quantities from that earlier workbook are available as features. The later inspection date is used only for the label and the chronological split.",
     "question": "Will at least one element of this tunnel be in a worse condition state at its next routine inspection than at its prior routine inspection?",
-    "reason": "Construction descriptor lacks time_column",
+    "reason": "Construction/qualification failed; artifacts preserved and worker deleted",
     "release_baseline": {},
     "release_splits": {},
     "sources": [],
@@ -6415,17 +6432,34 @@
     "dataset": "noaa-incidentnews-shoreline-cleanup",
     "domain": "Modern factory",
     "id": "source-000228",
-    "next_action": "Stage build: Construction/qualification failed; artifacts preserved and worker deleted \u00b7 next attempt 2026-12-01T10:53:29.728074+00:00",
-    "next_run_at": "2026-12-01T10:53:29.728074+00:00",
+    "next_action": "Stage publish: Worker running \u00b7 next attempt 2026-12-01T15:51:27.007232+00:00",
+    "next_run_at": "2026-12-01T15:51:27.007232+00:00",
     "path": ".factory/pipeline.sqlite3",
     "prediction_time": "At the notification date open_date, before response measures are recorded.",
     "question": "At first notification to NOAA OR&R, will this oil spill later be recorded as having shoreline cleanup applied?",
-    "reason": "Construction/qualification failed; artifacts preserved and worker deleted",
-    "release_baseline": {},
-    "release_splits": {},
-    "sources": [],
+    "reason": "Worker running",
+    "release_baseline": {
+     "display": "See versioned evaluation.json; public validation only"
+    },
+    "release_splits": {
+     "eval": {
+      "rows": 56
+     },
+     "holdout": {
+      "rows": 65
+     },
+     "train": {
+      "rows": 112
+     }
+    },
+    "sources": [
+     {
+      "name": "National Oceanic and Atmospheric Administration (NOAA), Office of Response and Restoration, National Ocean Service",
+      "url": "https://incidentnews.noaa.gov/raw/index"
+     }
+    ],
     "split_strategy": "Train: open_date 1990-01-01 to 2012-12-31. Eval: 2013-01-01 to 2018-12-31. Holdout: 2019-01-01 to 2025-12-31. No embargo: outcomes are incident-specific and no feature uses another incident's outcome or a rolling history.",
-    "status": "build",
+    "status": "publish",
     "target": "1 if is_measure_shore is true in the snapshot (shoreline cleanup used as a countermeasure), 0 if false; rows with a blank or non-boolean response value are excluded. If the source maps 'unknown/not applicable' to 0, the negative class means 'not recorded as applied'.",
     "workflow": "modern"
    },
@@ -6453,10 +6487,10 @@
     "dataset": "nyc-fisp-facade-new-unsafe",
     "domain": "Modern factory",
     "id": "source-000230",
-    "next_action": "Stage build: Construction/qualification failed; artifacts preserved and worker deleted \u00b7 next attempt 2026-12-01T10:40:39.005762+00:00",
-    "next_run_at": "2026-12-01T10:40:39.005762+00:00",
+    "next_action": "Stage build: Construction/qualification failed; artifacts preserved and worker deleted \u00b7 next attempt 2026-12-01T15:33:22.253538+00:00",
+    "next_run_at": "2026-12-01T15:33:22.253538+00:00",
     "path": ".factory/pipeline.sqlite3",
-    "prediction_time": "The opening of the building cycle-C sub-cycle filing window. Cycle starts are 21 February of 2010, 2015, 2020 and 2025 for cycles 7 to 10; sub-cycle offset is 0, 1 or 2 years from the last digit of BLOCK, with 0-3 mapped to A, 4-6 to B and 7-9 to C. The CSV time column records this decision instant. The cycle-C filing date is internal only and is used to require the filing to fall inside its two-year sub-cycle window.",
+    "prediction_time": "The opening of the building cycle-C sub-cycle filing window. Cycle starts are 21 February of 2010, 2015, 2020 and 2025 for cycles 7 to 10; sub-cycle offset is 0, 1 or 2 years from the last digit of BLOCK, with 0-3 mapped to A, 4-6 to B and 7-9 to C. The CSV time column records this decision instant; the prior filing date is shipped as the declared event key for day clusters. The cycle-C filing date is internal only and is used to require the filing to fall inside its two-year sub-cycle window.",
     "question": "Will a New York City building whose previous facade inspection was classified Safe be classified Unsafe at its next five-year inspection?",
     "reason": "Construction/qualification failed; artifacts preserved and worker deleted",
     "release_baseline": {},
@@ -9935,7 +9969,7 @@
     "workflow": "legacy"
    },
    {
-    "age_hours": 595.6,
+    "age_hours": 596.6,
     "awaiting_operator": false,
     "baseline": {},
     "country": "IN",
@@ -10765,7 +10799,7 @@
     "workflow": "legacy"
    },
    {
-    "age_hours": 652.0,
+    "age_hours": 653.0,
     "awaiting_operator": false,
     "baseline": {},
     "country": "GB",
@@ -17047,7 +17081,7 @@
     "workflow": "legacy"
    },
    {
-    "age_hours": 792.6,
+    "age_hours": 793.6,
     "awaiting_operator": false,
     "baseline": {},
     "country": "CA",
@@ -21071,7 +21105,7 @@
     "workflow": "legacy"
    },
    {
-    "age_hours": 641.8,
+    "age_hours": 642.8,
     "awaiting_operator": false,
     "baseline": {},
     "country": "ZA",
@@ -21527,10 +21561,10 @@
     "failure_streak": 0,
     "id": "e80975eddd4a",
     "last_error": "",
-    "last_run_at": "2026-12-01T14:50:01.678197+00:00",
+    "last_run_at": "2026-12-01T15:50:02.160130+00:00",
     "last_status": "ok",
     "name": "scout-secondary-cleanup-sweep",
-    "next_run_at": "2026-12-01T15:00:00+00:00",
+    "next_run_at": "2026-12-01T16:00:00+00:00",
     "no_agent": true,
     "schedule": "*/10 * * * *"
    },
@@ -21611,10 +21645,10 @@
     "failure_streak": 0,
     "id": "4d8053a69ed2",
     "last_error": "",
-    "last_run_at": "2026-12-01T13:54:52.946337+00:00",
+    "last_run_at": "2026-12-01T14:54:52.321729+00:00",
     "last_status": "ok",
     "name": "scout-dashboard-refresh",
-    "next_run_at": "2026-12-01T15:50:00+00:00",
+    "next_run_at": "2026-12-01T16:50:00+00:00",
     "no_agent": true,
     "schedule": "50 * * * *"
    },
@@ -21623,10 +21657,10 @@
     "failure_streak": 0,
     "id": "ba4c8610edf8",
     "last_error": "",
-    "last_run_at": "2026-12-01T13:55:01.273662+00:00",
+    "last_run_at": "2026-12-01T14:55:01.152842+00:00",
     "last_status": "ok",
     "name": "scout-release-notify",
-    "next_run_at": "2026-12-01T14:55:00+00:00",
+    "next_run_at": "2026-12-01T15:55:00+00:00",
     "no_agent": true,
     "schedule": "55 * * * *"
    },
@@ -21671,10 +21705,10 @@
     "failure_streak": 0,
     "id": "07d6f8be3783",
     "last_error": "",
-    "last_run_at": "2026-12-01T14:52:03.604627+00:00",
+    "last_run_at": "2026-12-01T15:53:01.838966+00:00",
     "last_status": "ok",
     "name": "scout-factory-tick",
-    "next_run_at": "2026-12-01T14:54:00+00:00",
+    "next_run_at": "2026-12-01T15:54:00+00:00",
     "no_agent": true,
     "schedule": "* * * * *"
    },
@@ -21715,9 +21749,9 @@
     "schedule": "once at 2026-11-16 07:00"
    }
   ],
-  "updated_at": "2026-12-01T14:53:00.659910+00:00"
+  "updated_at": "2026-12-01T15:53:01.844665+00:00"
  },
- "generated_at": "2026-12-01T14:53:17+00:00",
+ "generated_at": "2026-12-01T15:53:27+00:00",
  "health": {
   "checks": {
    "ok": true,
@@ -21745,14 +21779,6 @@
   }
  },
  "history": [
-  {
-   "at": "2026-11-10T12:50:01+00:00",
-   "live": 21,
-   "published": 14,
-   "qualified": 0,
-   "sessions_7d": 310,
-   "tokens_7d": 49349865
-  },
   {
    "at": "2026-11-10T13:50:01+00:00",
    "live": 21,
@@ -26698,6 +26724,16 @@
    "sessions_7d": 207,
    "tokens_7d": 14160595,
    "workflow": "modern"
+  },
+  {
+   "at": "2026-12-01T15:53:27+00:00",
+   "live": 75,
+   "published": 37,
+   "published_scope": "all_workflows",
+   "qualified": 0,
+   "sessions_7d": 218,
+   "tokens_7d": 14817426,
+   "workflow": "modern"
   }
  ],
  "modern": {
@@ -29277,19 +29313,19 @@
    },
    {
     "attempt": {
-     "id": "rw-2a299db19023-build-3",
-     "ordinal": 3,
-     "stage": "build",
-     "status": "retry"
+     "id": "rw-2a299db19023-evaluate-2",
+     "ordinal": 2,
+     "stage": "evaluate",
+     "status": "repair"
     },
     "created_at": "2026-11-22T17:52:01.972898+00:00",
     "dataset": "irish-company-five-year-survival",
     "id": "source-000150",
-    "next_run_at": "2026-12-01T10:47:39.243604+00:00",
+    "next_run_at": null,
     "published_verified": false,
     "running": false,
     "stage": "build",
-    "updated_at": "2026-12-01T10:46:39.243604+00:00"
+    "updated_at": "2026-12-01T15:41:39.226013+00:00"
    },
    {
     "attempt": {
@@ -29965,19 +30001,19 @@
    },
    {
     "attempt": {
-     "id": "rw-fdf7b067e087-build-3",
-     "ordinal": 3,
+     "id": "rw-fdf7b067e087-build-4",
+     "ordinal": 4,
      "stage": "build",
-     "status": "retry"
+     "status": "running"
     },
     "created_at": "2026-11-30T09:13:16.174402+00:00",
     "dataset": "austin-animal-adoption-90d",
     "id": "source-000193",
-    "next_run_at": "2026-12-01T11:01:44.614152+00:00",
+    "next_run_at": "2026-12-01T15:58:01.780166+00:00",
     "published_verified": false,
-    "running": false,
+    "running": true,
     "stage": "build",
-    "updated_at": "2026-12-01T11:00:44.614152+00:00"
+    "updated_at": "2026-12-01T15:53:01.780166+00:00"
    },
    {
     "attempt": {
@@ -30415,19 +30451,19 @@
    },
    {
     "attempt": {
-     "id": "rw-351aa4b95bc0-build-2",
-     "ordinal": 2,
+     "id": "rw-351aa4b95bc0-build-3",
+     "ordinal": 3,
      "stage": "build",
      "status": "retry"
     },
     "created_at": "2026-11-30T13:22:22.010485+00:00",
     "dataset": "usace-lock-unavailability",
     "id": "source-000220",
-    "next_run_at": "2026-12-01T10:26:48.443305+00:00",
+    "next_run_at": "2026-12-01T15:21:22.458522+00:00",
     "published_verified": false,
     "running": false,
     "stage": "build",
-    "updated_at": "2026-12-01T10:25:48.443305+00:00"
+    "updated_at": "2026-12-01T15:20:22.458522+00:00"
    },
    {
     "attempt": {
@@ -30463,99 +30499,99 @@
    },
    {
     "attempt": {
-     "id": "rw-e3fae5342c87-build-2",
-     "ordinal": 2,
+     "id": "rw-e3fae5342c87-build-3",
+     "ordinal": 3,
      "stage": "build",
      "status": "retry"
     },
     "created_at": "2026-11-30T13:22:22.012561+00:00",
     "dataset": "nhs-pharmacy-premises-12m-survival",
     "id": "source-000223",
-    "next_run_at": "2026-12-01T10:34:44.703548+00:00",
+    "next_run_at": "2026-12-01T15:26:23.495116+00:00",
     "published_verified": false,
     "running": false,
     "stage": "build",
-    "updated_at": "2026-12-01T10:33:44.703548+00:00"
+    "updated_at": "2026-12-01T15:25:23.495116+00:00"
    },
    {
     "attempt": {
      "id": "rw-2a3f46d4553a-build-3",
      "ordinal": 3,
      "stage": "build",
-     "status": "running"
+     "status": "retry"
     },
     "created_at": "2026-11-30T13:22:22.013208+00:00",
     "dataset": "ntsb-aviation-investigation-completion",
     "id": "source-000224",
-    "next_run_at": "2026-12-01T14:52:33.545665+00:00",
+    "next_run_at": "2026-12-01T14:54:23.985436+00:00",
     "published_verified": false,
-    "running": true,
+    "running": false,
     "stage": "build",
-    "updated_at": "2026-12-01T14:53:01.649028+00:00"
+    "updated_at": "2026-12-01T14:53:23.985436+00:00"
    },
    {
     "attempt": {
-     "id": "rw-b40fe5004211-build-2",
-     "ordinal": 2,
+     "id": "rw-b40fe5004211-build-3",
+     "ordinal": 3,
      "stage": "build",
      "status": "retry"
     },
     "created_at": "2026-11-30T13:22:22.013536+00:00",
     "dataset": "nyc-street-pavement-below-7",
     "id": "source-000225",
-    "next_run_at": "2026-12-01T10:12:32.652873+00:00",
+    "next_run_at": "2026-12-01T15:00:24.562214+00:00",
     "published_verified": false,
     "running": false,
     "stage": "build",
-    "updated_at": "2026-12-01T10:11:32.652873+00:00"
+    "updated_at": "2026-12-01T14:59:24.562214+00:00"
    },
    {
     "attempt": {
-     "id": "rw-a00ef3b2fcf3-build-2",
-     "ordinal": 2,
+     "id": "rw-a00ef3b2fcf3-build-3",
+     "ordinal": 3,
      "stage": "build",
      "status": "retry"
     },
     "created_at": "2026-11-30T13:22:22.013883+00:00",
     "dataset": "usitc-337-violation",
     "id": "source-000226",
-    "next_run_at": "2026-12-01T10:18:29.208637+00:00",
+    "next_run_at": "2026-12-01T15:10:24.313764+00:00",
     "published_verified": false,
     "running": false,
     "stage": "build",
-    "updated_at": "2026-12-01T10:17:29.208637+00:00"
+    "updated_at": "2026-12-01T15:09:24.313764+00:00"
    },
    {
     "attempt": {
-     "id": "rw-73d426fce152-build-2",
-     "ordinal": 2,
+     "id": "rw-73d426fce152-build-3",
+     "ordinal": 3,
      "stage": "build",
      "status": "retry"
     },
     "created_at": "2026-11-30T13:22:22.014129+00:00",
     "dataset": "fhwa-nti-tunnel-deterioration",
     "id": "source-000227",
-    "next_run_at": "2026-12-01T10:19:23.066417+00:00",
+    "next_run_at": "2026-12-01T15:14:23.848620+00:00",
     "published_verified": false,
     "running": false,
     "stage": "build",
-    "updated_at": "2026-12-01T10:18:23.066417+00:00"
+    "updated_at": "2026-12-01T15:13:23.848620+00:00"
    },
    {
     "attempt": {
-     "id": "rw-432d1246d920-build-2",
-     "ordinal": 2,
-     "stage": "build",
-     "status": "retry"
+     "id": "rw-432d1246d920-publish-1",
+     "ordinal": 1,
+     "stage": "publish",
+     "status": "running"
     },
     "created_at": "2026-11-30T13:22:22.014496+00:00",
     "dataset": "noaa-incidentnews-shoreline-cleanup",
     "id": "source-000228",
-    "next_run_at": "2026-12-01T10:53:29.728074+00:00",
+    "next_run_at": "2026-12-01T15:51:27.007232+00:00",
     "published_verified": false,
-    "running": false,
-    "stage": "build",
-    "updated_at": "2026-12-01T10:52:29.728074+00:00"
+    "running": true,
+    "stage": "publish",
+    "updated_at": "2026-12-01T15:50:57.007232+00:00"
    },
    {
     "attempt": {
@@ -30575,29 +30611,30 @@
    },
    {
     "attempt": {
-     "id": "rw-3727cef7348a-build-2",
-     "ordinal": 2,
+     "id": "rw-3727cef7348a-build-3",
+     "ordinal": 3,
      "stage": "build",
      "status": "retry"
     },
     "created_at": "2026-11-30T13:22:22.014929+00:00",
     "dataset": "nyc-fisp-facade-new-unsafe",
     "id": "source-000230",
-    "next_run_at": "2026-12-01T10:40:39.005762+00:00",
+    "next_run_at": "2026-12-01T15:33:22.253538+00:00",
     "published_verified": false,
     "running": false,
     "stage": "build",
-    "updated_at": "2026-12-01T10:39:39.005762+00:00"
+    "updated_at": "2026-12-01T15:32:22.253538+00:00"
    }
   ],
   "counts": {
-   "build": 41,
+   "build": 40,
    "deferred": 124,
    "discover": 34,
+   "publish": 1,
    "published": 23,
    "rejected": 8
   },
-  "observed_at": "2026-12-01T14:53:17.898412+00:00",
+  "observed_at": "2026-12-01T15:53:27.201356+00:00",
   "source": ".factory/pipeline.sqlite3",
   "status": "ok"
  },
@@ -30605,7 +30642,7 @@
  "panels": {
   "budget": {
    "age_minutes": 1.3,
-   "as_of": "2026-12-01T14:53:17+00:00",
+   "as_of": "2026-12-01T15:53:27+00:00",
    "expected": null,
    "note": null,
    "source": "scripts/research-budget.py --json",
@@ -30615,7 +30652,7 @@
   },
   "candidates": {
    "age_minutes": 1.3,
-   "as_of": "2026-12-01T14:53:17+00:00",
+   "as_of": "2026-12-01T15:53:27+00:00",
    "expected": null,
    "note": null,
    "source": "Modern factory",
@@ -30625,7 +30662,7 @@
   },
   "releases": {
    "age_minutes": 1.3,
-   "as_of": "2026-12-01T14:53:17+00:00",
+   "as_of": "2026-12-01T15:53:27+00:00",
    "expected": null,
    "note": null,
    "source": "publication receipts and legacy manifests",
@@ -32255,19 +32292,19 @@
  },
  "resources": {
   "admission_accounting": {
-   "charged_eur": "8.48",
-   "completed_estimate_eur": "8.48",
-   "completed_jobs": 106,
-   "reserved_jobs": 0,
-   "retained_reservations_eur": "0"
+   "charged_eur": "9.36",
+   "completed_estimate_eur": "9.12",
+   "completed_jobs": 114,
+   "reserved_jobs": 1,
+   "retained_reservations_eur": "0.24"
   },
   "ceiling_eur": 20.0,
   "errors": [],
-  "eur_per_release": 1.24,
+  "eur_per_release": 1.25,
   "histogram": {
    "bins": [
     {
-     "count": 597,
+     "count": 605,
      "hi": 0.01,
      "lo": 0.001
     },
@@ -32314,10 +32351,10 @@
    ],
    "max": 2.2448,
    "median": 0.0051,
-   "n": 772,
+   "n": 780,
    "p90": 0.0217,
    "ref_rate": 0.05868,
-   "total": 10.96
+   "total": 10.98
   },
   "jobs": [
    {
@@ -35789,6 +35826,18 @@
     "status": "deleted"
    },
    {
+    "created_at": "2026-12-01T15:35:11.112253+00:00",
+    "deleted_at": "2026-12-01T15:39:17.175806+00:00",
+    "eur": 0.05868,
+    "hours": 0.068,
+    "id": "rw-2a299db19023-build-4",
+    "location": "hel1",
+    "normalised_eur": 0.004,
+    "rate_eur": 0.05868,
+    "server_type": "cpx32",
+    "status": "deleted"
+   },
+   {
     "created_at": "2026-12-01T04:39:18.117097+00:00",
     "deleted_at": "2026-12-01T04:42:16.416337+00:00",
     "eur": 0.05868,
@@ -36209,6 +36258,18 @@
     "status": "deleted"
    },
    {
+    "created_at": "2026-12-01T15:17:37.870241+00:00",
+    "deleted_at": "2026-12-01T15:20:18.357016+00:00",
+    "eur": 0.05868,
+    "hours": 0.045,
+    "id": "rw-351aa4b95bc0-build-3",
+    "location": "hel1",
+    "normalised_eur": 0.0026,
+    "rate_eur": 0.05868,
+    "server_type": "cpx32",
+    "status": "deleted"
+   },
+   {
     "created_at": "2026-11-14T02:36:05.006269+00:00",
     "deleted_at": "2026-11-14T02:39:13.556006+00:00",
     "eur": 0.05868,
@@ -36444,6 +36505,18 @@
     "id": "rw-3727cef7348a-build-2",
     "location": "hel1",
     "normalised_eur": 0.0048,
+    "rate_eur": 0.05868,
+    "server_type": "cpx32",
+    "status": "deleted"
+   },
+   {
+    "created_at": "2026-12-01T15:29:04.934299+00:00",
+    "deleted_at": "2026-12-01T15:32:17.543589+00:00",
+    "eur": 0.05868,
+    "hours": 0.054,
+    "id": "rw-3727cef7348a-build-3",
+    "location": "hel1",
+    "normalised_eur": 0.0032,
     "rate_eur": 0.05868,
     "server_type": "cpx32",
     "status": "deleted"
@@ -36903,6 +36976,30 @@
     "rate_eur": 0.05868,
     "server_type": "cpx32",
     "status": "deleted"
+   },
+   {
+    "created_at": "2026-12-01T15:42:29.213488+00:00",
+    "deleted_at": "2026-12-01T15:46:17.665252+00:00",
+    "eur": 0.05868,
+    "hours": 0.063,
+    "id": "rw-432d1246d920-build-3",
+    "location": "hel1",
+    "normalised_eur": 0.0037,
+    "rate_eur": 0.05868,
+    "server_type": "cpx32",
+    "status": "deleted"
+   },
+   {
+    "created_at": "2026-12-01T15:50:05.466540+00:00",
+    "deleted_at": null,
+    "eur": null,
+    "hours": null,
+    "id": "rw-432d1246d920-publish-1",
+    "location": "hel1",
+    "normalised_eur": null,
+    "rate_eur": 0.05868,
+    "server_type": "cpx32",
+    "status": "running"
    },
    {
     "created_at": "2026-11-16T01:45:02.150681+00:00",
@@ -38033,6 +38130,18 @@
     "status": "deleted"
    },
    {
+    "created_at": "2026-12-01T15:10:27.504138+00:00",
+    "deleted_at": "2026-12-01T15:13:20.380491+00:00",
+    "eur": 0.05868,
+    "hours": 0.048,
+    "id": "rw-73d426fce152-build-3",
+    "location": "hel1",
+    "normalised_eur": 0.0028,
+    "rate_eur": 0.05868,
+    "server_type": "cpx32",
+    "status": "deleted"
+   },
+   {
     "created_at": "2026-11-13T20:36:06.197736+00:00",
     "deleted_at": "2026-11-13T20:40:14.156063+00:00",
     "eur": 0.05868,
@@ -38801,6 +38910,18 @@
     "status": "deleted"
    },
    {
+    "created_at": "2026-12-01T15:06:16.337594+00:00",
+    "deleted_at": "2026-12-01T15:09:16.570372+00:00",
+    "eur": 0.05868,
+    "hours": 0.05,
+    "id": "rw-a00ef3b2fcf3-build-3",
+    "location": "hel1",
+    "normalised_eur": 0.0029,
+    "rate_eur": 0.05868,
+    "server_type": "cpx32",
+    "status": "deleted"
+   },
+   {
     "created_at": "2026-11-13T03:14:42.937469+00:00",
     "deleted_at": "2026-11-13T03:16:16.275081+00:00",
     "eur": 0.05868,
@@ -39516,6 +39637,18 @@
     "id": "rw-b40fe5004211-build-2",
     "location": "hel1",
     "normalised_eur": 0.0045,
+    "rate_eur": 0.05868,
+    "server_type": "cpx32",
+    "status": "deleted"
+   },
+   {
+    "created_at": "2026-12-01T14:55:14.543797+00:00",
+    "deleted_at": "2026-12-01T14:59:18.742272+00:00",
+    "eur": 0.05868,
+    "hours": 0.068,
+    "id": "rw-b40fe5004211-build-3",
+    "location": "hel1",
+    "normalised_eur": 0.004,
     "rate_eur": 0.05868,
     "server_type": "cpx32",
     "status": "deleted"
@@ -40601,6 +40734,18 @@
     "status": "deleted"
    },
    {
+    "created_at": "2026-12-01T15:22:18.485463+00:00",
+    "deleted_at": "2026-12-01T15:25:19.797130+00:00",
+    "eur": 0.05868,
+    "hours": 0.05,
+    "id": "rw-e3fae5342c87-build-3",
+    "location": "hel1",
+    "normalised_eur": 0.0029,
+    "rate_eur": 0.05868,
+    "server_type": "cpx32",
+    "status": "deleted"
+   },
+   {
     "created_at": "2026-11-16T15:43:28.365116+00:00",
     "deleted_at": "2026-11-16T15:48:17.752315+00:00",
     "eur": 0.05868,
@@ -41585,19 +41730,19 @@
     "status": "deleted"
    }
   ],
-  "jobs_this_month": 106,
-  "jobs_total": 772,
-  "lifetime_eur": 45.91,
+  "jobs_this_month": 114,
+  "jobs_total": 781,
+  "lifetime_eur": 46.38,
   "live": {
-   "checked_at": "2026-12-01T14:54:36+00:00",
+   "checked_at": "2026-12-01T15:54:43+00:00",
    "error": null,
-   "primary_ips": 0,
-   "primary_ips_total": 0,
-   "servers": 0,
-   "servers_total": 0
+   "primary_ips": 1,
+   "primary_ips_total": 1,
+   "servers": 1,
+   "servers_total": 1
   },
-  "month_hours": 8.5,
-  "month_to_date": 6.22,
+  "month_hours": 8.9,
+  "month_to_date": 6.69,
   "months": [
    {
     "eur": 5.02,
@@ -41618,13 +41763,13 @@
     "month": "2026-11"
    },
    {
-    "eur": 6.2201,
-    "hours": 8.48,
-    "jobs": 106,
+    "eur": 6.6895,
+    "hours": 8.92,
+    "jobs": 114,
     "month": "2026-12"
    }
   ],
-  "projected_month_eur": 192.82,
+  "projected_month_eur": 207.38,
   "release_reserve_eur": 5.0
  },
  "runtime": {
@@ -41653,13 +41798,13 @@
   "total": 1
  },
  "sites": {
-  "observed_at": "2026-12-01T14:50:01.003773+00:00",
+  "observed_at": "2026-12-01T15:50:01.829543+00:00",
   "releases": [
    {
     "bundle": "80b341ef2eae23ce196747ae",
     "candidate": "source-000194",
     "dataset": "ontario-spill-consequence",
-    "observed_at": "2026-12-01T14:50:01.160832+00:00",
+    "observed_at": "2026-12-01T15:50:01.981790+00:00",
     "plan_sha256": "df211444ed5fa6eaf38d1a018c80880f25605d1a7d1af219a1d0e7482a94dfcb",
     "status": "complete",
     "version": "v-76a7f3596fde4d9b"
@@ -41668,7 +41813,7 @@
     "bundle": "df2bb6464f35631d4e2413ce",
     "candidate": "source-000196",
     "dataset": "epa-icis-civil-penalty",
-    "observed_at": "2026-12-01T14:50:08.691009+00:00",
+    "observed_at": "2026-12-01T15:50:11.038296+00:00",
     "plan_sha256": "6b51544b4e6b047ae024bcf4997df956224ffd8526920c71f3a2b7a1a58d499a",
     "status": "complete",
     "version": "v-6c4bc1d6697f6334"
@@ -41677,7 +41822,7 @@
     "bundle": "722a4c64c78b0e7e7b669ebb",
     "candidate": "source-000127",
     "dataset": "ca-beach-advisory-duration",
-    "observed_at": "2026-12-01T14:50:16.218750+00:00",
+    "observed_at": "2026-12-01T15:50:19.550548+00:00",
     "plan_sha256": "acf34a2536f92c8ccbab55f46cfdfa4355b27d990ad94c6091058c9e4e6b1aae",
     "status": "complete",
     "version": "v-2cdf2a6e0df3956f"
@@ -41686,7 +41831,7 @@
     "bundle": "cefd3d3d41775a17aeee8fb4",
     "candidate": "source-000119",
     "dataset": "usgs-streamgage-record-survival",
-    "observed_at": "2026-12-01T14:50:24.149487+00:00",
+    "observed_at": "2026-12-01T15:50:29.496363+00:00",
     "plan_sha256": "dd4b7530f275e1cc4b9e81bf84ea4662e4090e551020f9a3992a9e6fe273dc88",
     "status": "complete",
     "version": "v-75d63061fc7d7395"
@@ -41695,7 +41840,7 @@
     "bundle": "d10e05f52d1eb74210a93b25",
     "candidate": "source-000107",
     "dataset": "sdwis-lcr-lead-action-level-next-period",
-    "observed_at": "2026-12-01T14:50:32.775239+00:00",
+    "observed_at": "2026-12-01T15:50:41.142542+00:00",
     "plan_sha256": "5c4e1d475d95b9909d6b850d653f8f23ac39566b3d28f4a007f8e0d92b686d64",
     "status": "complete",
     "version": "v-5917644e4c46057e"
@@ -41704,24 +41849,25 @@
     "bundle": "aa6a43f243713c68b0d35cb4",
     "candidate": "source-000099",
     "dataset": "fra-form54-hazmat-release",
-    "observed_at": "2026-12-01T14:50:41.549911+00:00",
+    "observed_at": "2026-12-01T15:50:52.866577+00:00",
     "plan_sha256": "20a77f8fbc5c6a21f9844d1befc0efcc15eb8a403fc82d8d16088b06356ac404",
     "status": "complete",
     "version": "v-c59d614ee9c4ce97"
    },
    {
+    "bundle": "2e22aecc0868a441c362537c",
     "candidate": "source-000100",
     "dataset": "seattle-building-permit-completion",
-    "error": "FactoryError",
-    "observed_at": "2026-12-01T14:50:48.886757+00:00",
-    "status": "failed",
+    "observed_at": "2026-12-01T15:51:03.277351+00:00",
+    "plan_sha256": "091541b8ecd58e8e07653a2e15847f9108b77b26b3d15ffc1dc0cca082b1a101",
+    "status": "complete",
     "version": "v-67a46c698fa813cc"
    },
    {
     "bundle": "ef18cc02f31026fc146f25a1",
     "candidate": "source-000096",
     "dataset": "faa-wildlife-strike-substantial-damage",
-    "observed_at": "2026-12-01T14:50:57.111487+00:00",
+    "observed_at": "2026-12-01T15:51:15.844126+00:00",
     "plan_sha256": "62f4c3450ae5c267889e21bccc409e4b8ad2f85327307c6281b9b46090b65939",
     "status": "complete",
     "version": "v-d654c9f4ddfcf60c"
@@ -41730,7 +41876,7 @@
     "bundle": "3ddd5f05944a2e3ef0e94845",
     "candidate": "source-000083",
     "dataset": "wser-effluent-exceedance",
-    "observed_at": "2026-12-01T14:51:05.384418+00:00",
+    "observed_at": "2026-12-01T15:51:25.998655+00:00",
     "plan_sha256": "edd78fa8ffe359c90aedb0d3b07c24a52da0967526cd80a80ea618101b09b9f1",
     "status": "complete",
     "version": "v-3ceae5479cda761c"
@@ -41739,7 +41885,7 @@
     "bundle": "b5fa95c50e2409546408cff8",
     "candidate": "source-000079",
     "dataset": "caa-fce-hpv-escalation",
-    "observed_at": "2026-12-01T14:51:12.661199+00:00",
+    "observed_at": "2026-12-01T15:51:36.201776+00:00",
     "plan_sha256": "f8e4e5f5e545adea1ba12a8ea1694e8d9ad6a77e4b1377f98ad59acd8b0339f3",
     "status": "complete",
     "version": "v-fd86cbb0bc96aaca"
@@ -41748,7 +41894,7 @@
     "bundle": "65eea01262c0af87a0d3e3e5",
     "candidate": "source-000072",
     "dataset": "sbir-phase1-to-phase2-conversion",
-    "observed_at": "2026-12-01T14:51:19.970924+00:00",
+    "observed_at": "2026-12-01T15:51:46.005311+00:00",
     "plan_sha256": "2319b30597850cff16acde54798c0da78f2e745173811e50c38e6a19b1446581",
     "status": "complete",
     "version": "v-0d2e623e604ecf78"
@@ -41757,7 +41903,7 @@
     "bundle": "b7089854fc5f1a64ee2c193d",
     "candidate": "source-000068",
     "dataset": "t100-new-route-survival",
-    "observed_at": "2026-12-01T14:51:30.001542+00:00",
+    "observed_at": "2026-12-01T15:51:53.872822+00:00",
     "plan_sha256": "1322a94c19e3f0a4429bb5a62163a1b844a6293f3b75de1057f1daeea35b62ec",
     "status": "complete",
     "version": "v-d32decf32c315be4"
@@ -41766,7 +41912,7 @@
     "bundle": "f04b3ab5e15416612113d2b3",
     "candidate": "source-000064",
     "dataset": "fda-510k-five-year-recall",
-    "observed_at": "2026-12-01T14:51:40.020139+00:00",
+    "observed_at": "2026-12-01T15:52:03.424141+00:00",
     "plan_sha256": "9e8aa019f25b2ef22940a67264e2731f2a091f3df555b22eac452450f31f9179",
     "status": "complete",
     "version": "v-68e59a5ac91ad404"
@@ -41775,7 +41921,7 @@
     "bundle": "d048da314724175dbae591e1",
     "candidate": "source-000055",
     "dataset": "phmsa-pipeline-penalty-reduction",
-    "observed_at": "2026-12-01T14:51:50.201647+00:00",
+    "observed_at": "2026-12-01T15:52:12.541846+00:00",
     "plan_sha256": "45cb9be15360c140ea105ab5e37da7a19b69ff2eb452c2e383707e8c836bbc67",
     "status": "complete",
     "version": "v-bbc08f68dbbd24b5"
@@ -41784,7 +41930,7 @@
     "bundle": "f175afd3bd06f87831ea4b1f",
     "candidate": "source-000053",
     "dataset": "eia861-reliability-deterioration",
-    "observed_at": "2026-12-01T14:51:59.644360+00:00",
+    "observed_at": "2026-12-01T15:52:22.305991+00:00",
     "plan_sha256": "9e1c126c48a44cb7169cad510d1a25bef9f7c26587268e879d7bcdc0d2444a80",
     "status": "complete",
     "version": "v-498e55482c3ed94b"
@@ -41793,7 +41939,7 @@
     "bundle": "dd8c337603c2079724163025",
     "candidate": "source-000048",
     "dataset": "fjc-civil-trial-36m",
-    "observed_at": "2026-12-01T14:52:07.821191+00:00",
+    "observed_at": "2026-12-01T15:52:30.025675+00:00",
     "plan_sha256": "a417c495c8e0b446593efed71268d8d474b1e8e42ab379059f27b8e4e5b4e0f4",
     "status": "complete",
     "version": "v-86c6129e8102da78"
@@ -41802,7 +41948,7 @@
     "bundle": "a82045f66d0b4ac89b1d1a8f",
     "candidate": "source-000039",
     "dataset": "lust-release-longterm-status",
-    "observed_at": "2026-12-01T14:52:15.557396+00:00",
+    "observed_at": "2026-12-01T15:52:37.776123+00:00",
     "plan_sha256": "4dbb7ba48081b0c062e43bdaed53d3d225fa1241fbfaaf1c0986c4c5270e7caf",
     "status": "complete",
     "version": "v-ce3ea7150377f6a6"
@@ -41811,7 +41957,7 @@
     "bundle": "d33b55967abdaddb84894f91",
     "candidate": "source-000036",
     "dataset": "charity-register-five-year-exit",
-    "observed_at": "2026-12-01T14:52:23.462548+00:00",
+    "observed_at": "2026-12-01T15:52:44.571702+00:00",
     "plan_sha256": "1ad2ed28fdca8f1a1855c7a6ea8dfe8e1b16975ea25cbf9efeeffe477fb1c465",
     "status": "complete",
     "version": "v-6e90da65ff14dfeb"
@@ -41820,7 +41966,7 @@
     "bundle": "806f6700153989ee79a9f7e9",
     "candidate": "source-000013",
     "dataset": "ucmr5-first-sample-pfas",
-    "observed_at": "2026-12-01T14:52:33.774836+00:00",
+    "observed_at": "2026-12-01T15:52:51.342286+00:00",
     "plan_sha256": "bd5a8cec7ba05247d49a4cebcee7854e6df04d9cab0d10101df353c6edebd066",
     "status": "complete",
     "version": "v-4a630108a6e75a6b"
@@ -41829,7 +41975,7 @@
     "bundle": "deabe31adbe25e1077f7e265",
     "candidate": "source-000018",
     "dataset": "cfpb-bank-account-monetary-relief",
-    "observed_at": "2026-12-01T14:52:41.622276+00:00",
+    "observed_at": "2026-12-01T15:52:58.481490+00:00",
     "plan_sha256": "f98790f4e560a3434e1200df39f5bcde386f7f3b6eb73b77ac001f6831b5f0d5",
     "status": "complete",
     "version": "v-fa7df05b0fd096d9"
@@ -41838,7 +41984,7 @@
     "bundle": "09ed4ea2b976cb86b65434d2",
     "candidate": "source-000020",
     "dataset": "nhtsa-pe-recall",
-    "observed_at": "2026-12-01T14:52:48.611912+00:00",
+    "observed_at": "2026-12-01T15:53:04.949341+00:00",
     "plan_sha256": "54691a14461a2423c77ba27b4533227d1083d95872d24e578628c7347ceeb088",
     "status": "complete",
     "version": "v-76d064ad7e164c41"
@@ -41847,7 +41993,7 @@
     "bundle": "8c565caf3073c8f556b7e49b",
     "candidate": "source-000024",
     "dataset": "fdic-bank-branch-closure",
-    "observed_at": "2026-12-01T14:52:56.096916+00:00",
+    "observed_at": "2026-12-01T15:53:12.617099+00:00",
     "plan_sha256": "dbda01cbedd3e22d0ba725abae347a0ff7b4a422b5d6195cee2f1522a760c0e8",
     "status": "complete",
     "version": "v-94c52a9299cf0424"
@@ -41856,12 +42002,12 @@
     "bundle": "3adfb5e92ebc3912dc92da06",
     "candidate": "source-000028",
     "dataset": "nih-r01-competing-renewal",
-    "observed_at": "2026-12-01T14:53:09.133160+00:00",
+    "observed_at": "2026-12-01T15:53:19.205042+00:00",
     "plan_sha256": "12ba6ae878687c5728bcd8f337f3864677eeb5dc85ab64af3b9ad1c1adebd8e7",
     "status": "complete",
     "version": "v-a00c2ae77f5ae167"
    }
   ],
-  "status": "failed"
+  "status": "ok"
  }
 }
