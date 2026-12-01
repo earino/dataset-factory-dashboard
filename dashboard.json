@@ -18,24 +18,22 @@
   "decision": {
    "accounting_available": true,
    "allowance_usd": 30.0,
-   "allowed": false,
+   "allowed": true,
    "development_runs_last_7_days": 49,
    "development_token_exemption_active": false,
    "development_tokens_last_7_days": 12557111,
-   "moment": "2026-12-01T01:52:10.354828+00:00",
-   "normal_operation_runs_last_7_days": 39,
-   "normal_operation_runs_weighted_last_7_days": 39,
-   "normal_operation_tokens_last_7_days": 5841506,
+   "moment": "2026-12-01T02:52:09.671293+00:00",
+   "normal_operation_runs_last_7_days": 48,
+   "normal_operation_runs_weighted_last_7_days": 48,
+   "normal_operation_tokens_last_7_days": 6551351,
    "period_start": "2026-12-01T00:00:00+00:00",
    "pricing_available": false,
-   "reasons": [
-    "lock held for 4s by scout-research"
-   ],
+   "reasons": [],
    "research_cost_usd": null,
-   "research_tokens_last_7_days": 18398617,
-   "runs_last_7_days": 88,
-   "runs_weighted_last_7_days": 88,
-   "session_admission_weighted": 39,
+   "research_tokens_last_7_days": 19108462,
+   "runs_last_7_days": 97,
+   "runs_weighted_last_7_days": 97,
+   "session_admission_weighted": 48,
    "session_cap_per_week": 200,
    "session_count_reset_at": null,
    "sessions_over_token_cap": 0,
@@ -46,13 +44,13 @@
    },
    "usage": {
     "research": {
-     "calls": 8,
+     "calls": 17,
      "cost_status": [
       "unknown"
      ],
      "cost_usd": null,
-     "input_tokens": 54069,
-     "output_tokens": 560920,
+     "input_tokens": 117963,
+     "output_tokens": 1206871,
      "pricing_available": false
     }
    },
@@ -505,12 +503,12 @@
     "dataset": "fsis-livestock-humane-handling-nr",
     "domain": "Modern factory",
     "id": "source-000174",
-    "next_action": "Stage build: An active or interrupted job exists; reconcile it before launching another \u00b7 next attempt 2026-12-01T01:55:03.018357+00:00",
-    "next_run_at": "2026-12-01T01:55:03.018357+00:00",
+    "next_action": "Stage build: Construction/qualification failed; artifacts preserved and worker deleted \u00b7 next attempt 2026-12-01T02:18:19.410468+00:00",
+    "next_run_at": "2026-12-01T02:18:19.410468+00:00",
     "path": ".factory/pipeline.sqlite3",
     "prediction_time": "Start of the scheduled verification task, before the inspector observes animals or unloading. Inputs are the task record and strictly earlier task records only.",
     "question": "Will this livestock humane-handling verification task (inspection task code 04C02) result in at least one noncompliance record?",
-    "reason": "An active or interrupted job exists; reconcile it before launching another",
+    "reason": "Construction/qualification failed; artifacts preserved and worker deleted",
     "release_baseline": {},
     "release_splits": {},
     "sources": [],
@@ -999,12 +997,12 @@
     "dataset": "usac-erate-frn-denial-risk",
     "domain": "Modern factory",
     "id": "source-000200",
-    "next_action": "Stage build: Harvested ready source from turn-cap experiment (probe-turncap-012)",
-    "next_run_at": null,
+    "next_action": "Stage build: Construction/qualification failed; artifacts preserved and worker deleted \u00b7 next attempt 2026-12-01T01:59:20.525613+00:00",
+    "next_run_at": "2026-12-01T01:59:20.525613+00:00",
     "path": ".factory/pipeline.sqlite3",
-    "prediction_time": "The published close of that funding year's FCC Form 471 filing window, by which every in-window certification is fixed (typically late March of the funding year). Only fields present on the certified original form as of that moment are used.",
+    "prediction_time": "The published close of that funding year FCC Form 471 filing window, when the certified Original form is fixed. Prior-history features use only labels from training years 2017-2021 that closed before the scored row; no eval or holdout label is used.",
     "question": "Will USAC deny a certified E-Rate funding request (one Funding Request Number on an FCC Form 471) submitted by a school, school district, library, library system or consortium?",
-    "reason": "Harvested ready source from turn-cap experiment (probe-turncap-012)",
+    "reason": "Construction/qualification failed; artifacts preserved and worker deleted",
     "release_baseline": {},
     "release_splits": {},
     "sources": [],
@@ -1018,12 +1016,12 @@
     "dataset": "npdes-sso-30d-recurrence",
     "domain": "Modern factory",
     "id": "source-000201",
-    "next_action": "Stage build: Harvested ready source from turn-cap experiment (probe-turncap-015)",
-    "next_run_at": null,
+    "next_action": "Stage build: Construction/qualification failed; artifacts preserved and worker deleted \u00b7 next attempt 2026-12-01T02:06:20.610976+00:00",
+    "next_run_at": "2026-12-01T02:06:20.610976+00:00",
     "path": ".factory/pipeline.sqlite3",
-    "prediction_time": "At receipt of the first SSO event report for a permit (PROGRAM_REPORT_RECEIVED_DATE), using only fields present on that report; no later report is observed.",
+    "prediction_time": "At receipt of the first SSO event report for a permit (PROGRAM_REPORT_RECEIVED_DATE), using only fields present on that report and static permit attributes; no later report is observed.",
     "question": "Will a newly reported U.S. sanitary sewer overflow be followed by another sanitary sewer overflow at the same NPDES permit within 30 days?",
-    "reason": "Harvested ready source from turn-cap experiment (probe-turncap-015)",
+    "reason": "Construction/qualification failed; artifacts preserved and worker deleted",
     "release_baseline": {},
     "release_splits": {},
     "sources": [],
@@ -1037,12 +1035,12 @@
     "dataset": "sec-reg-cf-offering-withdrawal",
     "domain": "Modern factory",
     "id": "source-000202",
-    "next_action": "Stage build: Harvested ready source from turn-cap experiment (probe-turncap-016)",
-    "next_run_at": null,
+    "next_action": "Stage build: Construction declarations fail existing qualification checks: [{\"check\": \"timing.every_feature_documented\", \"ok\": false, \"detail\": \"features documented as available None\", \"evidence\": {\"features_documented_at\": null}}] \u00b7 next attempt 2026-12-01T02:11:22.995402+00:00",
+    "next_run_at": "2026-12-01T02:11:22.995402+00:00",
     "path": ".factory/pipeline.sqlite3",
     "prediction_time": "At the initial Form C filing date, before any C/A amendment, C-U progress update, or C-W withdrawal.",
     "question": "Will a new Regulation Crowdfunding offering be withdrawn within 12 months of its initial Form C filing?",
-    "reason": "Harvested ready source from turn-cap experiment (probe-turncap-016)",
+    "reason": "Construction declarations fail existing qualification checks: [{\"check\": \"timing.every_feature_documented\", \"ok\": false, \"detail\": \"features documented as available None\", \"evidence\": {\"features_documented_at\": null}}]",
     "release_baseline": {},
     "release_splits": {},
     "sources": [],
@@ -1056,12 +1054,12 @@
     "dataset": "fema-declaration-request-denial",
     "domain": "Modern factory",
     "id": "source-000203",
-    "next_action": "Stage build: Harvested ready source from turn-cap experiment (probe-turncap-008)",
-    "next_run_at": null,
+    "next_action": "Stage build: Construction descriptor lacks split_windows \u00b7 next attempt 2026-12-01T02:17:22.231350+00:00",
+    "next_run_at": "2026-12-01T02:17:22.231350+00:00",
     "path": ".factory/pipeline.sqlite3",
     "prediction_time": "Close of the declaration request date (declarationRequestDate), after the joint Preliminary Damage Assessment has been completed but before FEMA's recommendation and the President's decision. Only fields recorded on the request and strictly earlier request/declaration history are used.",
     "question": "Will this request for a U.S. major disaster or emergency declaration be denied?",
-    "reason": "Harvested ready source from turn-cap experiment (probe-turncap-008)",
+    "reason": "Construction descriptor lacks split_windows",
     "release_baseline": {},
     "release_splits": {},
     "sources": [],
@@ -1075,12 +1073,12 @@
     "dataset": "bsee-offshore-complex-inc",
     "domain": "Modern factory",
     "id": "source-000204",
-    "next_action": "Stage build: Harvested ready source from turn-cap experiment (probe-turncap-009)",
-    "next_run_at": null,
+    "next_action": "Stage build: Construction/qualification failed; artifacts preserved and worker deleted \u00b7 next attempt 2026-12-01T02:30:20.290241+00:00",
+    "next_run_at": "2026-12-01T02:30:20.290241+00:00",
     "path": ".factory/pipeline.sqlite3",
-    "prediction_time": "00:00 UTC on 1 January of the complex's assigned cohort year (2011 through 2021).",
+    "prediction_time": "00:00 UTC on 1 January of the complex's hash-assigned cohort year (2011-2021); only records dated strictly before that instant are used for features.",
     "question": "Will a U.S. offshore oil and gas complex be cited for at least one Incident of Non-Compliance (INC) in the 12 months after a fixed decision date?",
-    "reason": "Harvested ready source from turn-cap experiment (probe-turncap-009)",
+    "reason": "Construction/qualification failed; artifacts preserved and worker deleted",
     "release_baseline": {},
     "release_splits": {},
     "sources": [],
@@ -1094,12 +1092,12 @@
     "dataset": "epa-icis-judicial-penalty",
     "domain": "Modern factory",
     "id": "source-000205",
-    "next_action": "Stage build: Harvested ready source from turn-cap experiment (probe-turncap-011)",
-    "next_run_at": null,
+    "next_action": "Stage build: An active or interrupted job exists; reconcile it before launching another \u00b7 next attempt 2026-12-01T02:56:02.167069+00:00",
+    "next_run_at": "2026-12-01T02:56:02.167069+00:00",
     "path": ".factory/pipeline.sqlite3",
-    "prediction_time": "The date the complaint is filed in federal court, taken from the 'Filed' entry in CASE_MILESTONES.csv for the case's ACTIVITY_ID. Only case attributes recorded up to that date are inputs.",
+    "prediction_time": "The complaint filing date, the ACTUAL_DATE of the earliest Filed entry in CASE_MILESTONES.csv for the case ACTIVITY_ID. Inputs are case attributes and complaint-stage table counts; no settlement, penalty, conclusion status or post-filing outcome is a feature.",
     "question": "When EPA files a civil judicial environmental enforcement complaint, will the case be resolved with a federal civil penalty assessed against the defendant within five years of filing?",
-    "reason": "Harvested ready source from turn-cap experiment (probe-turncap-011)",
+    "reason": "An active or interrupted job exists; reconcile it before launching another",
     "release_baseline": {},
     "release_splits": {},
     "sources": [],
@@ -1113,12 +1111,12 @@
     "dataset": "acres-brownfield-cleanup",
     "domain": "Modern factory",
     "id": "source-000206",
-    "next_action": "Stage build: Harvested ready source from turn-cap experiment (probe-turncap-017)",
-    "next_run_at": null,
+    "next_action": "Stage build: Construction/qualification failed; artifacts preserved and worker deleted \u00b7 next attempt 2026-12-01T02:38:19.723975+00:00",
+    "next_run_at": "2026-12-01T02:38:19.723975+00:00",
     "path": ".factory/pipeline.sqlite3",
-    "prediction_time": "The Phase II or supplemental assessment completion date recorded in ACRES (the index assessment date), after characterization and before any cleanup start or completion is observed.",
+    "prediction_time": "At the recorded completion date of the earliest qualifying Phase II or Supplemental assessment, after characterization and before any cleanup start or completion is observed. Property-profile values come from the current Envirofacts snapshot and may reflect later edits; this is retrospective administrative-record research, not a historical forecasting claim.",
     "question": "Will a U.S. brownfield property that has completed a Phase II or supplemental environmental assessment record a cleanup completion within five years?",
-    "reason": "Harvested ready source from turn-cap experiment (probe-turncap-017)",
+    "reason": "Construction/qualification failed; artifacts preserved and worker deleted",
     "release_baseline": {},
     "release_splits": {},
     "sources": [],
@@ -1132,12 +1130,12 @@
     "dataset": "nyc-fisp-unsafe-escalation",
     "domain": "Modern factory",
     "id": "source-000207",
-    "next_action": "Stage build: Harvested ready source from turn-cap experiment (probe-turncap-018)",
-    "next_run_at": null,
+    "next_action": "Stage build: Construction/qualification failed; artifacts preserved and worker deleted \u00b7 next attempt 2026-12-01T02:46:20.799847+00:00",
+    "next_run_at": "2026-12-01T02:46:20.799847+00:00",
     "path": ".factory/pipeline.sqlite3",
-    "prediction_time": "At the start of the building's current five-year FISP cycle, after the prior cycle's published status is available and before the current cycle's field inspection.",
+    "prediction_time": "At the constructed start of the building's first eligible five-year FISP cycle, after the prior cycle's published status and filing date are available and before the current cycle's initial filing outcome is known. The cycle_start_date is a calendar index, not the exact inspection deadline.",
     "question": "For a New York City building with a published prior-cycle Fa\u00e7ade Inspection Safety Program (FISP) status, will its next required initial facade filing be classified UNSAFE?",
-    "reason": "Harvested ready source from turn-cap experiment (probe-turncap-018)",
+    "reason": "Construction/qualification failed; artifacts preserved and worker deleted",
     "release_baseline": {},
     "release_splits": {},
     "sources": [],
@@ -1151,12 +1149,12 @@
     "dataset": "usace-levee-periodic-to-routine-deterioration",
     "domain": "Modern factory",
     "id": "source-000208",
-    "next_action": "Stage build: Harvested ready source from turn-cap experiment (probe-turncap-021)",
-    "next_run_at": null,
+    "next_action": "Stage build: Worker running \u00b7 next attempt 2026-12-01T02:51:12.955378+00:00",
+    "next_run_at": "2026-12-01T02:51:12.955378+00:00",
     "path": ".factory/pipeline.sqlite3",
-    "prediction_time": "The date of the segment's lastPeriodicInspectionDate, when the periodic rating and the segment's physical and institutional attributes are known.",
+    "prediction_time": "At the date of the segment lastPeriodicInspectionDate, when the periodic rating and static physical and institutional attributes are known.",
     "question": "Will a U.S. levee segment's condition rating worsen between its most recent periodic inspection and its next routine inspection?",
-    "reason": "Harvested ready source from turn-cap experiment (probe-turncap-021)",
+    "reason": "Worker running",
     "release_baseline": {},
     "release_splits": {},
     "sources": [],
@@ -5354,12 +5352,12 @@
     "dataset": "fsis-livestock-humane-handling-nr",
     "domain": "Modern factory",
     "id": "source-000174",
-    "next_action": "Stage build: An active or interrupted job exists; reconcile it before launching another \u00b7 next attempt 2026-12-01T01:55:03.018357+00:00",
-    "next_run_at": "2026-12-01T01:55:03.018357+00:00",
+    "next_action": "Stage build: Construction/qualification failed; artifacts preserved and worker deleted \u00b7 next attempt 2026-12-01T02:18:19.410468+00:00",
+    "next_run_at": "2026-12-01T02:18:19.410468+00:00",
     "path": ".factory/pipeline.sqlite3",
     "prediction_time": "Start of the scheduled verification task, before the inspector observes animals or unloading. Inputs are the task record and strictly earlier task records only.",
     "question": "Will this livestock humane-handling verification task (inspection task code 04C02) result in at least one noncompliance record?",
-    "reason": "An active or interrupted job exists; reconcile it before launching another",
+    "reason": "Construction/qualification failed; artifacts preserved and worker deleted",
     "release_baseline": {},
     "release_splits": {},
     "sources": [],
@@ -5848,12 +5846,12 @@
     "dataset": "usac-erate-frn-denial-risk",
     "domain": "Modern factory",
     "id": "source-000200",
-    "next_action": "Stage build: Harvested ready source from turn-cap experiment (probe-turncap-012)",
-    "next_run_at": null,
+    "next_action": "Stage build: Construction/qualification failed; artifacts preserved and worker deleted \u00b7 next attempt 2026-12-01T01:59:20.525613+00:00",
+    "next_run_at": "2026-12-01T01:59:20.525613+00:00",
     "path": ".factory/pipeline.sqlite3",
-    "prediction_time": "The published close of that funding year's FCC Form 471 filing window, by which every in-window certification is fixed (typically late March of the funding year). Only fields present on the certified original form as of that moment are used.",
+    "prediction_time": "The published close of that funding year FCC Form 471 filing window, when the certified Original form is fixed. Prior-history features use only labels from training years 2017-2021 that closed before the scored row; no eval or holdout label is used.",
     "question": "Will USAC deny a certified E-Rate funding request (one Funding Request Number on an FCC Form 471) submitted by a school, school district, library, library system or consortium?",
-    "reason": "Harvested ready source from turn-cap experiment (probe-turncap-012)",
+    "reason": "Construction/qualification failed; artifacts preserved and worker deleted",
     "release_baseline": {},
     "release_splits": {},
     "sources": [],
@@ -5867,12 +5865,12 @@
     "dataset": "npdes-sso-30d-recurrence",
     "domain": "Modern factory",
     "id": "source-000201",
-    "next_action": "Stage build: Harvested ready source from turn-cap experiment (probe-turncap-015)",
-    "next_run_at": null,
+    "next_action": "Stage build: Construction/qualification failed; artifacts preserved and worker deleted \u00b7 next attempt 2026-12-01T02:06:20.610976+00:00",
+    "next_run_at": "2026-12-01T02:06:20.610976+00:00",
     "path": ".factory/pipeline.sqlite3",
-    "prediction_time": "At receipt of the first SSO event report for a permit (PROGRAM_REPORT_RECEIVED_DATE), using only fields present on that report; no later report is observed.",
+    "prediction_time": "At receipt of the first SSO event report for a permit (PROGRAM_REPORT_RECEIVED_DATE), using only fields present on that report and static permit attributes; no later report is observed.",
     "question": "Will a newly reported U.S. sanitary sewer overflow be followed by another sanitary sewer overflow at the same NPDES permit within 30 days?",
-    "reason": "Harvested ready source from turn-cap experiment (probe-turncap-015)",
+    "reason": "Construction/qualification failed; artifacts preserved and worker deleted",
     "release_baseline": {},
     "release_splits": {},
     "sources": [],
@@ -5886,12 +5884,12 @@
     "dataset": "sec-reg-cf-offering-withdrawal",
     "domain": "Modern factory",
     "id": "source-000202",
-    "next_action": "Stage build: Harvested ready source from turn-cap experiment (probe-turncap-016)",
-    "next_run_at": null,
+    "next_action": "Stage build: Construction declarations fail existing qualification checks: [{\"check\": \"timing.every_feature_documented\", \"ok\": false, \"detail\": \"features documented as available None\", \"evidence\": {\"features_documented_at\": null}}] \u00b7 next attempt 2026-12-01T02:11:22.995402+00:00",
+    "next_run_at": "2026-12-01T02:11:22.995402+00:00",
     "path": ".factory/pipeline.sqlite3",
     "prediction_time": "At the initial Form C filing date, before any C/A amendment, C-U progress update, or C-W withdrawal.",
     "question": "Will a new Regulation Crowdfunding offering be withdrawn within 12 months of its initial Form C filing?",
-    "reason": "Harvested ready source from turn-cap experiment (probe-turncap-016)",
+    "reason": "Construction declarations fail existing qualification checks: [{\"check\": \"timing.every_feature_documented\", \"ok\": false, \"detail\": \"features documented as available None\", \"evidence\": {\"features_documented_at\": null}}]",
     "release_baseline": {},
     "release_splits": {},
     "sources": [],
@@ -5905,12 +5903,12 @@
     "dataset": "fema-declaration-request-denial",
     "domain": "Modern factory",
     "id": "source-000203",
-    "next_action": "Stage build: Harvested ready source from turn-cap experiment (probe-turncap-008)",
-    "next_run_at": null,
+    "next_action": "Stage build: Construction descriptor lacks split_windows \u00b7 next attempt 2026-12-01T02:17:22.231350+00:00",
+    "next_run_at": "2026-12-01T02:17:22.231350+00:00",
     "path": ".factory/pipeline.sqlite3",
     "prediction_time": "Close of the declaration request date (declarationRequestDate), after the joint Preliminary Damage Assessment has been completed but before FEMA's recommendation and the President's decision. Only fields recorded on the request and strictly earlier request/declaration history are used.",
     "question": "Will this request for a U.S. major disaster or emergency declaration be denied?",
-    "reason": "Harvested ready source from turn-cap experiment (probe-turncap-008)",
+    "reason": "Construction descriptor lacks split_windows",
     "release_baseline": {},
     "release_splits": {},
     "sources": [],
@@ -5924,12 +5922,12 @@
     "dataset": "bsee-offshore-complex-inc",
     "domain": "Modern factory",
     "id": "source-000204",
-    "next_action": "Stage build: Harvested ready source from turn-cap experiment (probe-turncap-009)",
-    "next_run_at": null,
+    "next_action": "Stage build: Construction/qualification failed; artifacts preserved and worker deleted \u00b7 next attempt 2026-12-01T02:30:20.290241+00:00",
+    "next_run_at": "2026-12-01T02:30:20.290241+00:00",
     "path": ".factory/pipeline.sqlite3",
-    "prediction_time": "00:00 UTC on 1 January of the complex's assigned cohort year (2011 through 2021).",
+    "prediction_time": "00:00 UTC on 1 January of the complex's hash-assigned cohort year (2011-2021); only records dated strictly before that instant are used for features.",
     "question": "Will a U.S. offshore oil and gas complex be cited for at least one Incident of Non-Compliance (INC) in the 12 months after a fixed decision date?",
-    "reason": "Harvested ready source from turn-cap experiment (probe-turncap-009)",
+    "reason": "Construction/qualification failed; artifacts preserved and worker deleted",
     "release_baseline": {},
     "release_splits": {},
     "sources": [],
@@ -5943,12 +5941,12 @@
     "dataset": "epa-icis-judicial-penalty",
     "domain": "Modern factory",
     "id": "source-000205",
-    "next_action": "Stage build: Harvested ready source from turn-cap experiment (probe-turncap-011)",
-    "next_run_at": null,
+    "next_action": "Stage build: An active or interrupted job exists; reconcile it before launching another \u00b7 next attempt 2026-12-01T02:56:02.167069+00:00",
+    "next_run_at": "2026-12-01T02:56:02.167069+00:00",
     "path": ".factory/pipeline.sqlite3",
-    "prediction_time": "The date the complaint is filed in federal court, taken from the 'Filed' entry in CASE_MILESTONES.csv for the case's ACTIVITY_ID. Only case attributes recorded up to that date are inputs.",
+    "prediction_time": "The complaint filing date, the ACTUAL_DATE of the earliest Filed entry in CASE_MILESTONES.csv for the case ACTIVITY_ID. Inputs are case attributes and complaint-stage table counts; no settlement, penalty, conclusion status or post-filing outcome is a feature.",
     "question": "When EPA files a civil judicial environmental enforcement complaint, will the case be resolved with a federal civil penalty assessed against the defendant within five years of filing?",
-    "reason": "Harvested ready source from turn-cap experiment (probe-turncap-011)",
+    "reason": "An active or interrupted job exists; reconcile it before launching another",
     "release_baseline": {},
     "release_splits": {},
     "sources": [],
@@ -5962,12 +5960,12 @@
     "dataset": "acres-brownfield-cleanup",
     "domain": "Modern factory",
     "id": "source-000206",
-    "next_action": "Stage build: Harvested ready source from turn-cap experiment (probe-turncap-017)",
-    "next_run_at": null,
+    "next_action": "Stage build: Construction/qualification failed; artifacts preserved and worker deleted \u00b7 next attempt 2026-12-01T02:38:19.723975+00:00",
+    "next_run_at": "2026-12-01T02:38:19.723975+00:00",
     "path": ".factory/pipeline.sqlite3",
-    "prediction_time": "The Phase II or supplemental assessment completion date recorded in ACRES (the index assessment date), after characterization and before any cleanup start or completion is observed.",
+    "prediction_time": "At the recorded completion date of the earliest qualifying Phase II or Supplemental assessment, after characterization and before any cleanup start or completion is observed. Property-profile values come from the current Envirofacts snapshot and may reflect later edits; this is retrospective administrative-record research, not a historical forecasting claim.",
     "question": "Will a U.S. brownfield property that has completed a Phase II or supplemental environmental assessment record a cleanup completion within five years?",
-    "reason": "Harvested ready source from turn-cap experiment (probe-turncap-017)",
+    "reason": "Construction/qualification failed; artifacts preserved and worker deleted",
     "release_baseline": {},
     "release_splits": {},
     "sources": [],
@@ -5981,12 +5979,12 @@
     "dataset": "nyc-fisp-unsafe-escalation",
     "domain": "Modern factory",
     "id": "source-000207",
-    "next_action": "Stage build: Harvested ready source from turn-cap experiment (probe-turncap-018)",
-    "next_run_at": null,
+    "next_action": "Stage build: Construction/qualification failed; artifacts preserved and worker deleted \u00b7 next attempt 2026-12-01T02:46:20.799847+00:00",
+    "next_run_at": "2026-12-01T02:46:20.799847+00:00",
     "path": ".factory/pipeline.sqlite3",
-    "prediction_time": "At the start of the building's current five-year FISP cycle, after the prior cycle's published status is available and before the current cycle's field inspection.",
+    "prediction_time": "At the constructed start of the building's first eligible five-year FISP cycle, after the prior cycle's published status and filing date are available and before the current cycle's initial filing outcome is known. The cycle_start_date is a calendar index, not the exact inspection deadline.",
     "question": "For a New York City building with a published prior-cycle Fa\u00e7ade Inspection Safety Program (FISP) status, will its next required initial facade filing be classified UNSAFE?",
-    "reason": "Harvested ready source from turn-cap experiment (probe-turncap-018)",
+    "reason": "Construction/qualification failed; artifacts preserved and worker deleted",
     "release_baseline": {},
     "release_splits": {},
     "sources": [],
@@ -6000,12 +5998,12 @@
     "dataset": "usace-levee-periodic-to-routine-deterioration",
     "domain": "Modern factory",
     "id": "source-000208",
-    "next_action": "Stage build: Harvested ready source from turn-cap experiment (probe-turncap-021)",
-    "next_run_at": null,
+    "next_action": "Stage build: Worker running \u00b7 next attempt 2026-12-01T02:51:12.955378+00:00",
+    "next_run_at": "2026-12-01T02:51:12.955378+00:00",
     "path": ".factory/pipeline.sqlite3",
-    "prediction_time": "The date of the segment's lastPeriodicInspectionDate, when the periodic rating and the segment's physical and institutional attributes are known.",
+    "prediction_time": "At the date of the segment lastPeriodicInspectionDate, when the periodic rating and static physical and institutional attributes are known.",
     "question": "Will a U.S. levee segment's condition rating worsen between its most recent periodic inspection and its next routine inspection?",
-    "reason": "Harvested ready source from turn-cap experiment (probe-turncap-021)",
+    "reason": "Worker running",
     "release_baseline": {},
     "release_splits": {},
     "sources": [],
@@ -9900,7 +9898,7 @@
     "workflow": "legacy"
    },
    {
-    "age_hours": 582.5,
+    "age_hours": 583.5,
     "awaiting_operator": false,
     "baseline": {},
     "country": "IN",
@@ -10730,7 +10728,7 @@
     "workflow": "legacy"
    },
    {
-    "age_hours": 639.0,
+    "age_hours": 640.0,
     "awaiting_operator": false,
     "baseline": {},
     "country": "GB",
@@ -17012,7 +17010,7 @@
     "workflow": "legacy"
    },
    {
-    "age_hours": 779.6,
+    "age_hours": 780.6,
     "awaiting_operator": false,
     "baseline": {},
     "country": "CA",
@@ -21036,7 +21034,7 @@
     "workflow": "legacy"
    },
    {
-    "age_hours": 628.8,
+    "age_hours": 629.8,
     "awaiting_operator": false,
     "baseline": {},
     "country": "ZA",
@@ -21492,10 +21490,10 @@
     "failure_streak": 0,
     "id": "e80975eddd4a",
     "last_error": "",
-    "last_run_at": "2026-12-01T01:50:02.186832+00:00",
+    "last_run_at": "2026-12-01T02:50:02.012136+00:00",
     "last_status": "ok",
     "name": "scout-secondary-cleanup-sweep",
-    "next_run_at": "2026-12-01T02:00:00+00:00",
+    "next_run_at": "2026-12-01T03:00:00+00:00",
     "no_agent": true,
     "schedule": "*/10 * * * *"
    },
@@ -21576,10 +21574,10 @@
     "failure_streak": 0,
     "id": "4d8053a69ed2",
     "last_error": "",
-    "last_run_at": "2026-12-01T00:53:34.828032+00:00",
+    "last_run_at": "2026-12-01T01:53:37.858830+00:00",
     "last_status": "ok",
     "name": "scout-dashboard-refresh",
-    "next_run_at": "2026-12-01T02:50:00+00:00",
+    "next_run_at": "2026-12-01T03:50:00+00:00",
     "no_agent": true,
     "schedule": "50 * * * *"
    },
@@ -21588,10 +21586,10 @@
     "failure_streak": 0,
     "id": "ba4c8610edf8",
     "last_error": "",
-    "last_run_at": "2026-12-01T00:55:01.056492+00:00",
+    "last_run_at": "2026-12-01T01:55:01.338805+00:00",
     "last_status": "ok",
     "name": "scout-release-notify",
-    "next_run_at": "2026-12-01T01:55:00+00:00",
+    "next_run_at": "2026-12-01T02:55:00+00:00",
     "no_agent": true,
     "schedule": "55 * * * *"
    },
@@ -21636,10 +21634,10 @@
     "failure_streak": 0,
     "id": "07d6f8be3783",
     "last_error": "",
-    "last_run_at": "2026-12-01T01:51:19.926772+00:00",
+    "last_run_at": "2026-12-01T02:51:02.219902+00:00",
     "last_status": "ok",
     "name": "scout-factory-tick",
-    "next_run_at": "2026-12-01T01:53:00+00:00",
+    "next_run_at": "2026-12-01T02:53:00+00:00",
     "no_agent": true,
     "schedule": "* * * * *"
    },
@@ -21680,9 +21678,9 @@
     "schedule": "once at 2026-11-16 07:00"
    }
   ],
-  "updated_at": "2026-12-01T01:52:01.342096+00:00"
+  "updated_at": "2026-12-01T02:52:01.437481+00:00"
  },
- "generated_at": "2026-12-01T01:52:09+00:00",
+ "generated_at": "2026-12-01T02:52:08+00:00",
  "health": {
   "checks": {
    "ok": true,
@@ -21710,14 +21708,6 @@
   }
  },
  "history": [
-  {
-   "at": "2026-11-09T23:50:01+00:00",
-   "live": 21,
-   "published": 14,
-   "qualified": 0,
-   "sessions_7d": 247,
-   "tokens_7d": 45038297
-  },
   {
    "at": "2026-11-10T00:50:01+00:00",
    "live": 21,
@@ -26637,6 +26627,16 @@
    "sessions_7d": 88,
    "tokens_7d": 5841506,
    "workflow": "modern"
+  },
+  {
+   "at": "2026-12-01T02:52:08+00:00",
+   "live": 79,
+   "published": 35,
+   "published_scope": "all_workflows",
+   "qualified": 0,
+   "sessions_7d": 97,
+   "tokens_7d": 6551351,
+   "workflow": "modern"
   }
  ],
  "modern": {
@@ -29603,16 +29603,16 @@
      "id": "rw-d81afc0a551a-build-1",
      "ordinal": 1,
      "stage": "build",
-     "status": "running"
+     "status": "retry"
     },
     "created_at": "2026-11-29T09:57:01.518352+00:00",
     "dataset": "fsis-livestock-humane-handling-nr",
     "id": "source-000174",
-    "next_run_at": "2026-12-01T01:55:03.018357+00:00",
+    "next_run_at": "2026-12-01T02:18:19.410468+00:00",
     "published_verified": false,
-    "running": true,
+    "running": false,
     "stage": "build",
-    "updated_at": "2026-12-01T01:50:03.018357+00:00"
+    "updated_at": "2026-12-01T02:17:19.410468+00:00"
    },
    {
     "attempt": {
@@ -30019,144 +30019,144 @@
      "id": "rw-710133cbdf95-build-1",
      "ordinal": 1,
      "stage": "build",
-     "status": "running"
+     "status": "retry"
     },
     "created_at": "2026-11-30T09:13:16.176453+00:00",
     "dataset": "usac-erate-frn-denial-risk",
     "id": "source-000200",
-    "next_run_at": null,
+    "next_run_at": "2026-12-01T01:59:20.525613+00:00",
     "published_verified": false,
-    "running": true,
+    "running": false,
     "stage": "build",
-    "updated_at": "2026-11-30T09:13:16.176453+00:00"
+    "updated_at": "2026-12-01T01:58:20.525613+00:00"
    },
    {
     "attempt": {
-     "id": null,
-     "ordinal": null,
-     "stage": null,
-     "status": null
+     "id": "rw-b5c4ee8e9f7f-build-1",
+     "ordinal": 1,
+     "stage": "build",
+     "status": "retry"
     },
     "created_at": "2026-11-30T09:13:16.177071+00:00",
     "dataset": "npdes-sso-30d-recurrence",
     "id": "source-000201",
-    "next_run_at": null,
+    "next_run_at": "2026-12-01T02:06:20.610976+00:00",
     "published_verified": false,
     "running": false,
     "stage": "build",
-    "updated_at": "2026-11-30T09:13:16.177071+00:00"
+    "updated_at": "2026-12-01T02:05:20.610976+00:00"
    },
    {
     "attempt": {
-     "id": null,
-     "ordinal": null,
-     "stage": null,
-     "status": null
+     "id": "rw-7226968c2cc1-build-1",
+     "ordinal": 1,
+     "stage": "build",
+     "status": "retry"
     },
     "created_at": "2026-11-30T09:13:16.177307+00:00",
     "dataset": "sec-reg-cf-offering-withdrawal",
     "id": "source-000202",
-    "next_run_at": null,
+    "next_run_at": "2026-12-01T02:11:22.995402+00:00",
     "published_verified": false,
     "running": false,
     "stage": "build",
-    "updated_at": "2026-11-30T09:13:16.177307+00:00"
+    "updated_at": "2026-12-01T02:10:22.995402+00:00"
    },
    {
     "attempt": {
-     "id": null,
-     "ordinal": null,
-     "stage": null,
-     "status": null
+     "id": "rw-1e69a1f144f7-build-1",
+     "ordinal": 1,
+     "stage": "build",
+     "status": "retry"
     },
     "created_at": "2026-11-30T13:22:21.993889+00:00",
     "dataset": "fema-declaration-request-denial",
     "id": "source-000203",
-    "next_run_at": null,
+    "next_run_at": "2026-12-01T02:17:22.231350+00:00",
     "published_verified": false,
     "running": false,
     "stage": "build",
-    "updated_at": "2026-11-30T13:22:21.993889+00:00"
+    "updated_at": "2026-12-01T02:16:22.231350+00:00"
    },
    {
     "attempt": {
-     "id": null,
-     "ordinal": null,
-     "stage": null,
-     "status": null
+     "id": "rw-bc4f25ce7185-build-1",
+     "ordinal": 1,
+     "stage": "build",
+     "status": "retry"
     },
     "created_at": "2026-11-30T13:22:21.994680+00:00",
     "dataset": "bsee-offshore-complex-inc",
     "id": "source-000204",
-    "next_run_at": null,
+    "next_run_at": "2026-12-01T02:30:20.290241+00:00",
     "published_verified": false,
     "running": false,
     "stage": "build",
-    "updated_at": "2026-11-30T13:22:21.994680+00:00"
+    "updated_at": "2026-12-01T02:29:20.290241+00:00"
    },
    {
     "attempt": {
-     "id": null,
-     "ordinal": null,
-     "stage": null,
-     "status": null
+     "id": "rw-a909730a79c1-build-1",
+     "ordinal": 1,
+     "stage": "build",
+     "status": "running"
     },
     "created_at": "2026-11-30T13:22:21.995819+00:00",
     "dataset": "epa-icis-judicial-penalty",
     "id": "source-000205",
-    "next_run_at": null,
+    "next_run_at": "2026-12-01T02:56:02.167069+00:00",
     "published_verified": false,
-    "running": false,
+    "running": true,
     "stage": "build",
-    "updated_at": "2026-11-30T13:22:21.995819+00:00"
+    "updated_at": "2026-12-01T02:51:02.167069+00:00"
    },
    {
     "attempt": {
-     "id": null,
-     "ordinal": null,
-     "stage": null,
-     "status": null
+     "id": "rw-17badfb28a35-build-1",
+     "ordinal": 1,
+     "stage": "build",
+     "status": "retry"
     },
     "created_at": "2026-11-30T13:22:21.999475+00:00",
     "dataset": "acres-brownfield-cleanup",
     "id": "source-000206",
-    "next_run_at": null,
+    "next_run_at": "2026-12-01T02:38:19.723975+00:00",
     "published_verified": false,
     "running": false,
     "stage": "build",
-    "updated_at": "2026-11-30T13:22:21.999475+00:00"
+    "updated_at": "2026-12-01T02:37:19.723975+00:00"
    },
    {
     "attempt": {
-     "id": null,
-     "ordinal": null,
-     "stage": null,
-     "status": null
+     "id": "rw-4774114c4cdc-build-1",
+     "ordinal": 1,
+     "stage": "build",
+     "status": "retry"
     },
     "created_at": "2026-11-30T13:22:22.000179+00:00",
     "dataset": "nyc-fisp-unsafe-escalation",
     "id": "source-000207",
-    "next_run_at": null,
+    "next_run_at": "2026-12-01T02:46:20.799847+00:00",
     "published_verified": false,
     "running": false,
     "stage": "build",
-    "updated_at": "2026-11-30T13:22:22.000179+00:00"
+    "updated_at": "2026-12-01T02:45:20.799847+00:00"
    },
    {
     "attempt": {
-     "id": null,
-     "ordinal": null,
-     "stage": null,
-     "status": null
+     "id": "rw-127074f1801b-build-1",
+     "ordinal": 1,
+     "stage": "build",
+     "status": "running"
     },
     "created_at": "2026-11-30T13:22:22.001898+00:00",
     "dataset": "usace-levee-periodic-to-routine-deterioration",
     "id": "source-000208",
-    "next_run_at": null,
+    "next_run_at": "2026-12-01T02:51:12.955378+00:00",
     "published_verified": false,
-    "running": false,
+    "running": true,
     "stage": "build",
-    "updated_at": "2026-11-30T13:22:22.001898+00:00"
+    "updated_at": "2026-12-01T02:52:01.886645+00:00"
    },
    {
     "attempt": {
@@ -30518,17 +30518,15 @@
    "published": 21,
    "rejected": 7
   },
-  "observed_at": "2026-12-01T01:52:09.046636+00:00",
+  "observed_at": "2026-12-01T02:52:08.413066+00:00",
   "source": ".factory/pipeline.sqlite3",
   "status": "ok"
  },
- "notices": [
-  "A research session is running: lock held for 4s by scout-research"
- ],
+ "notices": [],
  "panels": {
   "budget": {
    "age_minutes": 1.2,
-   "as_of": "2026-12-01T01:52:09+00:00",
+   "as_of": "2026-12-01T02:52:08+00:00",
    "expected": null,
    "note": null,
    "source": "scripts/research-budget.py --json",
@@ -30538,7 +30536,7 @@
   },
   "candidates": {
    "age_minutes": 1.2,
-   "as_of": "2026-12-01T01:52:09+00:00",
+   "as_of": "2026-12-01T02:52:08+00:00",
    "expected": null,
    "note": null,
    "source": "Modern factory",
@@ -30548,7 +30546,7 @@
   },
   "releases": {
    "age_minutes": 1.2,
-   "as_of": "2026-12-01T01:52:09+00:00",
+   "as_of": "2026-12-01T02:52:08+00:00",
    "expected": null,
    "note": null,
    "source": "publication receipts and legacy manifests",
@@ -32112,19 +32110,19 @@
  },
  "resources": {
   "admission_accounting": {
-   "charged_eur": "0.80",
-   "completed_estimate_eur": "0.80",
-   "completed_jobs": 10,
+   "charged_eur": "1.36",
+   "completed_estimate_eur": "1.36",
+   "completed_jobs": 17,
    "reserved_jobs": 0,
    "retained_reservations_eur": "0"
   },
   "ceiling_eur": 20.0,
   "errors": [],
-  "eur_per_release": 1.15,
+  "eur_per_release": 1.16,
   "histogram": {
    "bins": [
     {
-     "count": 505,
+     "count": 512,
      "hi": 0.01,
      "lo": 0.001
     },
@@ -32171,10 +32169,10 @@
    ],
    "max": 2.2448,
    "median": 0.0058,
-   "n": 676,
-   "p90": 0.0238,
+   "n": 683,
+   "p90": 0.0234,
    "ref_rate": 0.05868,
-   "total": 10.53
+   "total": 10.56
   },
   "jobs": [
    {
@@ -35130,6 +35128,18 @@
     "status": "deleted"
    },
    {
+    "created_at": "2026-12-01T02:49:48.814337+00:00",
+    "deleted_at": "2026-12-01T02:52:20.299588+00:00",
+    "eur": 0.05868,
+    "hours": 0.042,
+    "id": "rw-127074f1801b-build-1",
+    "location": "hel1",
+    "normalised_eur": 0.0025,
+    "rate_eur": 0.05868,
+    "server_type": "cpx32",
+    "status": "deleted"
+   },
+   {
     "created_at": "2026-11-13T06:52:01.556165+00:00",
     "deleted_at": "2026-11-13T06:54:19.607462+00:00",
     "eur": 0.05868,
@@ -35282,6 +35292,18 @@
     "location": "hel1",
     "normalised_eur": 0.0114,
     "rate_eur": 0.06924,
+    "server_type": "cpx32",
+    "status": "deleted"
+   },
+   {
+    "created_at": "2026-12-01T02:34:27.675901+00:00",
+    "deleted_at": "2026-12-01T02:37:16.971471+00:00",
+    "eur": 0.05868,
+    "hours": 0.047,
+    "id": "rw-17badfb28a35-build-1",
+    "location": "hel1",
+    "normalised_eur": 0.0028,
+    "rate_eur": 0.05868,
     "server_type": "cpx32",
     "status": "deleted"
    },
@@ -36330,6 +36352,18 @@
     "status": "deleted"
    },
    {
+    "created_at": "2026-12-01T02:42:10.690377+00:00",
+    "deleted_at": "2026-12-01T02:45:17.604270+00:00",
+    "eur": 0.05868,
+    "hours": 0.052,
+    "id": "rw-4774114c4cdc-build-1",
+    "location": "hel1",
+    "normalised_eur": 0.0031,
+    "rate_eur": 0.05868,
+    "server_type": "cpx32",
+    "status": "deleted"
+   },
+   {
     "created_at": "2026-11-16T12:44:00.245422+00:00",
     "deleted_at": "2026-11-16T12:48:17.246904+00:00",
     "eur": 0.05868,
@@ -37177,6 +37211,18 @@
     "id": "rw-7048eece2e81-publish-1",
     "location": "hel1",
     "normalised_eur": 0.006,
+    "rate_eur": 0.05868,
+    "server_type": "cpx32",
+    "status": "deleted"
+   },
+   {
+    "created_at": "2026-12-01T01:55:28.109694+00:00",
+    "deleted_at": "2026-12-01T01:58:17.439427+00:00",
+    "eur": 0.05868,
+    "hours": 0.047,
+    "id": "rw-710133cbdf95-build-1",
+    "location": "hel1",
+    "normalised_eur": 0.0028,
     "rate_eur": 0.05868,
     "server_type": "cpx32",
     "status": "deleted"
@@ -38670,6 +38716,18 @@
     "status": "deleted"
    },
    {
+    "created_at": "2026-12-01T02:02:55.025097+00:00",
+    "deleted_at": "2026-12-01T02:05:17.574505+00:00",
+    "eur": 0.05868,
+    "hours": 0.04,
+    "id": "rw-b5c4ee8e9f7f-build-1",
+    "location": "hel1",
+    "normalised_eur": 0.0023,
+    "rate_eur": 0.05868,
+    "server_type": "cpx32",
+    "status": "deleted"
+   },
+   {
     "created_at": "2026-11-14T04:56:55.784729+00:00",
     "deleted_at": "2026-11-14T05:05:13.587596+00:00",
     "eur": 0.05868,
@@ -38905,6 +38963,18 @@
     "id": "rw-bae7d4036d95-build-6",
     "location": "hel1",
     "normalised_eur": 0.0022,
+    "rate_eur": 0.05868,
+    "server_type": "cpx32",
+    "status": "deleted"
+   },
+   {
+    "created_at": "2026-12-01T02:23:53.525704+00:00",
+    "deleted_at": "2026-12-01T02:29:16.867390+00:00",
+    "eur": 0.05868,
+    "hours": 0.09,
+    "id": "rw-bc4f25ce7185-build-1",
+    "location": "hel1",
+    "normalised_eur": 0.0053,
     "rate_eur": 0.05868,
     "server_type": "cpx32",
     "status": "deleted"
@@ -39241,6 +39311,18 @@
     "id": "rw-d5055b6671fa-build-5",
     "location": "hel1",
     "normalised_eur": 0.004,
+    "rate_eur": 0.05868,
+    "server_type": "cpx32",
+    "status": "deleted"
+   },
+   {
+    "created_at": "2026-12-01T02:11:01.642485+00:00",
+    "deleted_at": "2026-12-01T02:17:16.664953+00:00",
+    "eur": 0.05868,
+    "hours": 0.104,
+    "id": "rw-d81afc0a551a-build-1",
+    "location": "hel1",
+    "normalised_eur": 0.0061,
     "rate_eur": 0.05868,
     "server_type": "cpx32",
     "status": "deleted"
@@ -40290,19 +40372,19 @@
     "status": "deleted"
    }
   ],
-  "jobs_this_month": 10,
-  "jobs_total": 676,
-  "lifetime_eur": 40.28,
+  "jobs_this_month": 17,
+  "jobs_total": 683,
+  "lifetime_eur": 40.69,
   "live": {
-   "checked_at": "2026-12-01T01:53:22+00:00",
+   "checked_at": "2026-12-01T02:53:23+00:00",
    "error": null,
    "primary_ips": 0,
    "primary_ips_total": 0,
    "servers": 0,
    "servers_total": 0
   },
-  "month_hours": 1.3,
-  "month_to_date": 0.59,
+  "month_hours": 1.7,
+  "month_to_date": 1.0,
   "months": [
    {
     "eur": 5.02,
@@ -40323,13 +40405,13 @@
     "month": "2026-11"
    },
    {
-    "eur": 0.5868,
-    "hours": 1.26,
-    "jobs": 10,
+    "eur": 0.9976,
+    "hours": 1.68,
+    "jobs": 17,
     "month": "2026-12"
    }
   ],
-  "projected_month_eur": 18.19,
+  "projected_month_eur": 30.92,
   "release_reserve_eur": 5.0
  },
  "runtime": {
@@ -40358,13 +40440,13 @@
   "total": 1
  },
  "sites": {
-  "observed_at": "2026-12-01T01:50:01.935775+00:00",
+  "observed_at": "2026-12-01T02:50:02.030414+00:00",
   "releases": [
    {
     "bundle": "722a4c64c78b0e7e7b669ebb",
     "candidate": "source-000127",
     "dataset": "ca-beach-advisory-duration",
-    "observed_at": "2026-12-01T01:50:02.058067+00:00",
+    "observed_at": "2026-12-01T02:50:02.154855+00:00",
     "plan_sha256": "acf34a2536f92c8ccbab55f46cfdfa4355b27d990ad94c6091058c9e4e6b1aae",
     "status": "complete",
     "version": "v-2cdf2a6e0df3956f"
@@ -40373,7 +40455,7 @@
     "bundle": "cefd3d3d41775a17aeee8fb4",
     "candidate": "source-000119",
     "dataset": "usgs-streamgage-record-survival",
-    "observed_at": "2026-12-01T01:50:08.430302+00:00",
+    "observed_at": "2026-12-01T02:50:08.673260+00:00",
     "plan_sha256": "dd4b7530f275e1cc4b9e81bf84ea4662e4090e551020f9a3992a9e6fe273dc88",
     "status": "complete",
     "version": "v-75d63061fc7d7395"
@@ -40382,7 +40464,7 @@
     "bundle": "d10e05f52d1eb74210a93b25",
     "candidate": "source-000107",
     "dataset": "sdwis-lcr-lead-action-level-next-period",
-    "observed_at": "2026-12-01T01:50:15.110035+00:00",
+    "observed_at": "2026-12-01T02:50:14.617725+00:00",
     "plan_sha256": "5c4e1d475d95b9909d6b850d653f8f23ac39566b3d28f4a007f8e0d92b686d64",
     "status": "complete",
     "version": "v-5917644e4c46057e"
@@ -40391,7 +40473,7 @@
     "bundle": "aa6a43f243713c68b0d35cb4",
     "candidate": "source-000099",
     "dataset": "fra-form54-hazmat-release",
-    "observed_at": "2026-12-01T01:50:21.123490+00:00",
+    "observed_at": "2026-12-01T02:50:20.322337+00:00",
     "plan_sha256": "20a77f8fbc5c6a21f9844d1befc0efcc15eb8a403fc82d8d16088b06356ac404",
     "status": "complete",
     "version": "v-c59d614ee9c4ce97"
@@ -40400,7 +40482,7 @@
     "bundle": "2e22aecc0868a441c362537c",
     "candidate": "source-000100",
     "dataset": "seattle-building-permit-completion",
-    "observed_at": "2026-12-01T01:50:26.848977+00:00",
+    "observed_at": "2026-12-01T02:50:26.266611+00:00",
     "plan_sha256": "091541b8ecd58e8e07653a2e15847f9108b77b26b3d15ffc1dc0cca082b1a101",
     "status": "complete",
     "version": "v-67a46c698fa813cc"
@@ -40409,7 +40491,7 @@
     "bundle": "ef18cc02f31026fc146f25a1",
     "candidate": "source-000096",
     "dataset": "faa-wildlife-strike-substantial-damage",
-    "observed_at": "2026-12-01T01:50:33.920180+00:00",
+    "observed_at": "2026-12-01T02:50:32.318456+00:00",
     "plan_sha256": "62f4c3450ae5c267889e21bccc409e4b8ad2f85327307c6281b9b46090b65939",
     "status": "complete",
     "version": "v-d654c9f4ddfcf60c"
@@ -40418,7 +40500,7 @@
     "bundle": "3ddd5f05944a2e3ef0e94845",
     "candidate": "source-000083",
     "dataset": "wser-effluent-exceedance",
-    "observed_at": "2026-12-01T01:50:39.771927+00:00",
+    "observed_at": "2026-12-01T02:50:38.418161+00:00",
     "plan_sha256": "edd78fa8ffe359c90aedb0d3b07c24a52da0967526cd80a80ea618101b09b9f1",
     "status": "complete",
     "version": "v-3ceae5479cda761c"
@@ -40427,7 +40509,7 @@
     "bundle": "b5fa95c50e2409546408cff8",
     "candidate": "source-000079",
     "dataset": "caa-fce-hpv-escalation",
-    "observed_at": "2026-12-01T01:50:45.529852+00:00",
+    "observed_at": "2026-12-01T02:50:44.439432+00:00",
     "plan_sha256": "f8e4e5f5e545adea1ba12a8ea1694e8d9ad6a77e4b1377f98ad59acd8b0339f3",
     "status": "complete",
     "version": "v-fd86cbb0bc96aaca"
@@ -40436,7 +40518,7 @@
     "bundle": "65eea01262c0af87a0d3e3e5",
     "candidate": "source-000072",
     "dataset": "sbir-phase1-to-phase2-conversion",
-    "observed_at": "2026-12-01T01:50:51.822865+00:00",
+    "observed_at": "2026-12-01T02:50:50.478993+00:00",
     "plan_sha256": "2319b30597850cff16acde54798c0da78f2e745173811e50c38e6a19b1446581",
     "status": "complete",
     "version": "v-0d2e623e604ecf78"
@@ -40445,7 +40527,7 @@
     "bundle": "b7089854fc5f1a64ee2c193d",
     "candidate": "source-000068",
     "dataset": "t100-new-route-survival",
-    "observed_at": "2026-12-01T01:50:58.031735+00:00",
+    "observed_at": "2026-12-01T02:50:56.287092+00:00",
     "plan_sha256": "1322a94c19e3f0a4429bb5a62163a1b844a6293f3b75de1057f1daeea35b62ec",
     "status": "complete",
     "version": "v-d32decf32c315be4"
@@ -40454,7 +40536,7 @@
     "bundle": "f04b3ab5e15416612113d2b3",
     "candidate": "source-000064",
     "dataset": "fda-510k-five-year-recall",
-    "observed_at": "2026-12-01T01:51:03.691311+00:00",
+    "observed_at": "2026-12-01T02:51:01.977052+00:00",
     "plan_sha256": "9e8aa019f25b2ef22940a67264e2731f2a091f3df555b22eac452450f31f9179",
     "status": "complete",
     "version": "v-68e59a5ac91ad404"
@@ -40463,7 +40545,7 @@
     "bundle": "d048da314724175dbae591e1",
     "candidate": "source-000055",
     "dataset": "phmsa-pipeline-penalty-reduction",
-    "observed_at": "2026-12-01T01:51:09.465598+00:00",
+    "observed_at": "2026-12-01T02:51:07.964829+00:00",
     "plan_sha256": "45cb9be15360c140ea105ab5e37da7a19b69ff2eb452c2e383707e8c836bbc67",
     "status": "complete",
     "version": "v-bbc08f68dbbd24b5"
@@ -40472,7 +40554,7 @@
     "bundle": "f175afd3bd06f87831ea4b1f",
     "candidate": "source-000053",
     "dataset": "eia861-reliability-deterioration",
-    "observed_at": "2026-12-01T01:51:15.540981+00:00",
+    "observed_at": "2026-12-01T02:51:13.961714+00:00",
     "plan_sha256": "9e1c126c48a44cb7169cad510d1a25bef9f7c26587268e879d7bcdc0d2444a80",
     "status": "complete",
     "version": "v-498e55482c3ed94b"
@@ -40481,7 +40563,7 @@
     "bundle": "dd8c337603c2079724163025",
     "candidate": "source-000048",
     "dataset": "fjc-civil-trial-36m",
-    "observed_at": "2026-12-01T01:51:21.319055+00:00",
+    "observed_at": "2026-12-01T02:51:20.200468+00:00",
     "plan_sha256": "a417c495c8e0b446593efed71268d8d474b1e8e42ab379059f27b8e4e5b4e0f4",
     "status": "complete",
     "version": "v-86c6129e8102da78"
@@ -40490,7 +40572,7 @@
     "bundle": "a82045f66d0b4ac89b1d1a8f",
     "candidate": "source-000039",
     "dataset": "lust-release-longterm-status",
-    "observed_at": "2026-12-01T01:51:27.268813+00:00",
+    "observed_at": "2026-12-01T02:51:26.475047+00:00",
     "plan_sha256": "4dbb7ba48081b0c062e43bdaed53d3d225fa1241fbfaaf1c0986c4c5270e7caf",
     "status": "complete",
     "version": "v-ce3ea7150377f6a6"
@@ -40499,7 +40581,7 @@
     "bundle": "d33b55967abdaddb84894f91",
     "candidate": "source-000036",
     "dataset": "charity-register-five-year-exit",
-    "observed_at": "2026-12-01T01:51:33.131604+00:00",
+    "observed_at": "2026-12-01T02:51:32.588708+00:00",
     "plan_sha256": "1ad2ed28fdca8f1a1855c7a6ea8dfe8e1b16975ea25cbf9efeeffe477fb1c465",
     "status": "complete",
     "version": "v-6e90da65ff14dfeb"
@@ -40508,7 +40590,7 @@
     "bundle": "806f6700153989ee79a9f7e9",
     "candidate": "source-000013",
     "dataset": "ucmr5-first-sample-pfas",
-    "observed_at": "2026-12-01T01:51:38.914400+00:00",
+    "observed_at": "2026-12-01T02:51:38.145311+00:00",
     "plan_sha256": "bd5a8cec7ba05247d49a4cebcee7854e6df04d9cab0d10101df353c6edebd066",
     "status": "complete",
     "version": "v-4a630108a6e75a6b"
@@ -40517,7 +40599,7 @@
     "bundle": "deabe31adbe25e1077f7e265",
     "candidate": "source-000018",
     "dataset": "cfpb-bank-account-monetary-relief",
-    "observed_at": "2026-12-01T01:51:44.770882+00:00",
+    "observed_at": "2026-12-01T02:51:43.916897+00:00",
     "plan_sha256": "f98790f4e560a3434e1200df39f5bcde386f7f3b6eb73b77ac001f6831b5f0d5",
     "status": "complete",
     "version": "v-fa7df05b0fd096d9"
@@ -40526,7 +40608,7 @@
     "bundle": "09ed4ea2b976cb86b65434d2",
     "candidate": "source-000020",
     "dataset": "nhtsa-pe-recall",
-    "observed_at": "2026-12-01T01:51:50.749820+00:00",
+    "observed_at": "2026-12-01T02:51:49.802059+00:00",
     "plan_sha256": "54691a14461a2423c77ba27b4533227d1083d95872d24e578628c7347ceeb088",
     "status": "complete",
     "version": "v-76d064ad7e164c41"
@@ -40535,7 +40617,7 @@
     "bundle": "8c565caf3073c8f556b7e49b",
     "candidate": "source-000024",
     "dataset": "fdic-bank-branch-closure",
-    "observed_at": "2026-12-01T01:51:56.923331+00:00",
+    "observed_at": "2026-12-01T02:51:55.276740+00:00",
     "plan_sha256": "dbda01cbedd3e22d0ba725abae347a0ff7b4a422b5d6195cee2f1522a760c0e8",
     "status": "complete",
     "version": "v-94c52a9299cf0424"
@@ -40544,7 +40626,7 @@
     "bundle": "3adfb5e92ebc3912dc92da06",
     "candidate": "source-000028",
     "dataset": "nih-r01-competing-renewal",
-    "observed_at": "2026-12-01T01:52:02.566021+00:00",
+    "observed_at": "2026-12-01T02:52:01.244279+00:00",
     "plan_sha256": "12ba6ae878687c5728bcd8f337f3864677eeb5dc85ab64af3b9ad1c1adebd8e7",
     "status": "complete",
     "version": "v-a00c2ae77f5ae167"
