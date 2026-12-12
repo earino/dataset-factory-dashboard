@@ -22,20 +22,20 @@
    "development_runs_last_7_days": 0,
    "development_token_exemption_active": false,
    "development_tokens_last_7_days": 0,
-   "moment": "2026-12-12T15:53:08.103069+00:00",
-   "normal_operation_runs_last_7_days": 109,
-   "normal_operation_runs_weighted_last_7_days": 109,
-   "normal_operation_tokens_last_7_days": 17390489,
+   "moment": "2026-12-12T16:52:57.081783+00:00",
+   "normal_operation_runs_last_7_days": 115,
+   "normal_operation_runs_weighted_last_7_days": 115,
+   "normal_operation_tokens_last_7_days": 18957755,
    "period_start": "2026-12-01T00:00:00+00:00",
    "pricing_available": false,
    "reasons": [
-    "lock held for 178s by scout-research"
+    "lock held for 228s by scout-research"
    ],
    "research_cost_usd": null,
-   "research_tokens_last_7_days": 17390489,
-   "runs_last_7_days": 109,
-   "runs_weighted_last_7_days": 109,
-   "session_admission_weighted": 109,
+   "research_tokens_last_7_days": 18957755,
+   "runs_last_7_days": 115,
+   "runs_weighted_last_7_days": 115,
+   "session_admission_weighted": 115,
    "session_cap_per_week": 10000,
    "session_count_reset_at": null,
    "sessions_over_token_cap": 0,
@@ -66,13 +66,13 @@
      "pricing_available": false
     },
     "research": {
-     "calls": 1989,
+     "calls": 2072,
      "cost_status": [
       "unknown"
      ],
      "cost_usd": null,
-     "input_tokens": 23851208,
-     "output_tokens": 23749911,
+     "input_tokens": 24848793,
+     "output_tokens": 24319592,
      "pricing_available": false
     }
    },
@@ -85,8 +85,8 @@
  "candidates": {
   "countries": {},
   "counts": {
-   "build": 83,
-   "deferred": 141,
+   "build": 85,
+   "deferred": 142,
    "discover": 39,
    "evaluate": 1,
    "published": 32,
@@ -1936,12 +1936,12 @@
     "dataset": "imf-mona-final-review-timeliness",
     "domain": "Modern factory",
     "id": "source-000272",
-    "next_action": "Stage build: Source researched with access, terms and task evidence",
-    "next_run_at": null,
+    "next_action": "Stage build: Construction/qualification failed: TermsEvidenceError \u00b7 next attempt 2026-12-12T15:57:20.138579+00:00",
+    "next_run_at": "2026-12-12T15:57:20.138579+00:00",
     "path": ".factory/pipeline.sqlite3",
-    "prediction_time": "The date of IMF Executive Board approval of the arrangement (the R0/initial program approval record), before any review of the arrangement has occurred.",
+    "prediction_time": "The R0 approval date of the arrangement, before any review. Only program design and the original review schedule fixed at approval are used as features.",
     "question": "Will a new IMF-supported arrangement complete its final originally scheduled program review on or before the date originally scheduled for that review?",
-    "reason": "Source researched with access, terms and task evidence",
+    "reason": "Construction/qualification failed: TermsEvidenceError",
     "release_baseline": {},
     "release_splits": {},
     "sources": [],
@@ -1952,40 +1952,21 @@
    },
    {
     "country": "unknown",
-    "dataset": null,
-    "domain": "Modern factory",
-    "id": "source-000273",
-    "next_action": "Stage discover",
-    "next_run_at": null,
-    "path": ".factory/pipeline.sqlite3",
-    "prediction_time": "",
-    "question": "",
-    "reason": "",
-    "release_baseline": {},
-    "release_splits": {},
-    "sources": [],
-    "split_strategy": "",
-    "status": "discover",
-    "target": "",
-    "workflow": "modern"
-   },
-   {
-    "country": "unknown",
-    "dataset": null,
+    "dataset": "nyc-dob-job-filing-first-permit",
     "domain": "Modern factory",
     "id": "source-000274",
-    "next_action": "Stage discover",
-    "next_run_at": null,
+    "next_action": "Stage build: Construction descriptor lacks timing \u00b7 next attempt 2026-12-12T16:29:24.188461+00:00",
+    "next_run_at": "2026-12-12T16:29:24.188461+00:00",
     "path": ".factory/pipeline.sqlite3",
-    "prediction_time": "",
-    "question": "",
-    "reason": "",
+    "prediction_time": "The job filing date (filing_date). Only fields recorded on the filing at or before filing_date are used; all post-filing status and date fields are excluded.",
+    "question": "Will a newly filed New York City DOB NOW job application reach its first permit within 12 months of filing?",
+    "reason": "Construction descriptor lacks timing",
     "release_baseline": {},
     "release_splits": {},
     "sources": [],
-    "split_strategy": "",
-    "status": "discover",
-    "target": "",
+    "split_strategy": "Fixed chronological boundaries by filing_date: train 2016-01-01 through 2018-12-31; eval 2019-01-01 through 2020-12-31; holdout 2021-01-01 through 2023-12-31. No random shuffling and no filing-date overlap. Because the label horizon is 12 months, require a snapshot at or after 2024-12-31 for the latest holdout filing; the observed snapshot is December 2026. Freeze these boundaries before measuring performance.",
+    "status": "build",
+    "target": "y = 1 if first_permit_date is non-null and (first_permit_date - filing_date) is at most 365 days; y = 0 otherwise, including withdrawn, disapproved, or still-unpermitted filings at 12 months.",
     "workflow": "modern"
    },
    {
@@ -1993,12 +1974,12 @@
     "dataset": null,
     "domain": "Modern factory",
     "id": "source-000275",
-    "next_action": "Stage discover",
-    "next_run_at": null,
+    "next_action": "Stage discover: Missing source evidence: attribution \u00b7 next attempt 2026-12-12T16:40:32.328443+00:00",
+    "next_run_at": "2026-12-12T16:40:32.328443+00:00",
     "path": ".factory/pipeline.sqlite3",
     "prediction_time": "",
     "question": "",
-    "reason": "",
+    "reason": "Missing source evidence: attribution",
     "release_baseline": {},
     "release_splits": {},
     "sources": [],
@@ -2009,21 +1990,21 @@
    },
    {
     "country": "unknown",
-    "dataset": null,
+    "dataset": "nyc-dob-boiler-defects",
     "domain": "Modern factory",
     "id": "source-000276",
-    "next_action": "Stage discover",
+    "next_action": "Stage build: Source researched with access, terms and task evidence",
     "next_run_at": null,
     "path": ".factory/pipeline.sqlite3",
-    "prediction_time": "",
-    "question": "",
-    "reason": "",
+    "prediction_time": "At the start of the annual compliance cycle (January 1 of the inspection year), using only information recorded in earlier filings.",
+    "question": "Will this New York City boiler's next initial annual compliance inspection find at least one defect?",
+    "reason": "Source researched with access, terms and task evidence",
     "release_baseline": {},
     "release_splits": {},
     "sources": [],
-    "split_strategy": "",
-    "status": "discover",
-    "target": "",
+    "split_strategy": "Chronological by inspection date: train 2018-01-01 to 2021-12-31; eval 2023-01-01 to 2023-12-31; holdout 2025-01-01 to 2025-12-31. Use 2022 and 2024 as 12-month embargo years: rows in those years are excluded from model fitting and evaluation but may be used as strictly earlier prior-history inputs. Freeze before any performance measurement.",
+    "status": "build",
+    "target": "1 if defects_exist == 'Yes' on the boiler's next initial annual compliance inspection; 0 if 'No'.",
     "workflow": "modern"
    },
    {
@@ -2544,6 +2525,63 @@
     "dataset": null,
     "domain": "Modern factory",
     "id": "source-000304",
+    "next_action": "Stage discover",
+    "next_run_at": null,
+    "path": ".factory/pipeline.sqlite3",
+    "prediction_time": "",
+    "question": "",
+    "reason": "",
+    "release_baseline": {},
+    "release_splits": {},
+    "sources": [],
+    "split_strategy": "",
+    "status": "discover",
+    "target": "",
+    "workflow": "modern"
+   },
+   {
+    "country": "unknown",
+    "dataset": null,
+    "domain": "Modern factory",
+    "id": "source-000305",
+    "next_action": "Stage discover",
+    "next_run_at": null,
+    "path": ".factory/pipeline.sqlite3",
+    "prediction_time": "",
+    "question": "",
+    "reason": "",
+    "release_baseline": {},
+    "release_splits": {},
+    "sources": [],
+    "split_strategy": "",
+    "status": "discover",
+    "target": "",
+    "workflow": "modern"
+   },
+   {
+    "country": "unknown",
+    "dataset": null,
+    "domain": "Modern factory",
+    "id": "source-000306",
+    "next_action": "Stage discover",
+    "next_run_at": null,
+    "path": ".factory/pipeline.sqlite3",
+    "prediction_time": "",
+    "question": "",
+    "reason": "",
+    "release_baseline": {},
+    "release_splits": {},
+    "sources": [],
+    "split_strategy": "",
+    "status": "discover",
+    "target": "",
+    "workflow": "modern"
+   },
+   {
+    "country": "unknown",
+    "dataset": null,
+    "domain": "Modern factory",
+    "id": "source-000307",
     "next_action": "Stage discover",
     "next_run_at": null,
     "path": ".factory/pipeline.sqlite3",
@@ -8514,12 +8552,12 @@
     "dataset": "imf-mona-final-review-timeliness",
     "domain": "Modern factory",
     "id": "source-000272",
-    "next_action": "Stage build: Source researched with access, terms and task evidence",
-    "next_run_at": null,
+    "next_action": "Stage build: Construction/qualification failed: TermsEvidenceError \u00b7 next attempt 2026-12-12T15:57:20.138579+00:00",
+    "next_run_at": "2026-12-12T15:57:20.138579+00:00",
     "path": ".factory/pipeline.sqlite3",
-    "prediction_time": "The date of IMF Executive Board approval of the arrangement (the R0/initial program approval record), before any review of the arrangement has occurred.",
+    "prediction_time": "The R0 approval date of the arrangement, before any review. Only program design and the original review schedule fixed at approval are used as features.",
     "question": "Will a new IMF-supported arrangement complete its final originally scheduled program review on or before the date originally scheduled for that review?",
-    "reason": "Source researched with access, terms and task evidence",
+    "reason": "Construction/qualification failed: TermsEvidenceError",
     "release_baseline": {},
     "release_splits": {},
     "sources": [],
@@ -8533,37 +8571,37 @@
     "dataset": null,
     "domain": "Modern factory",
     "id": "source-000273",
-    "next_action": "Stage discover",
+    "next_action": "Stage deferred: The best-fitting fresh source I could verify \u2014 the California State Water Resources Control Board's eWRIMS water-rights files on data.ca.gov (a per-application LIST plus a date-stamped Status History that supports a real forward label) \u2014 is",
     "next_run_at": null,
     "path": ".factory/pipeline.sqlite3",
     "prediction_time": "",
     "question": "",
-    "reason": "",
+    "reason": "The best-fitting fresh source I could verify \u2014 the California State Water Resources Control Board's eWRIMS water-rights files on data.ca.gov (a per-application LIST plus a date-stamped Status History that supports a real forward label) \u2014 is",
     "release_baseline": {},
     "release_splits": {},
     "sources": [],
     "split_strategy": "",
-    "status": "discover",
+    "status": "deferred",
     "target": "",
     "workflow": "modern"
    },
    {
     "country": "unknown",
-    "dataset": null,
+    "dataset": "nyc-dob-job-filing-first-permit",
     "domain": "Modern factory",
     "id": "source-000274",
-    "next_action": "Stage discover",
-    "next_run_at": null,
+    "next_action": "Stage build: Construction descriptor lacks timing \u00b7 next attempt 2026-12-12T16:29:24.188461+00:00",
+    "next_run_at": "2026-12-12T16:29:24.188461+00:00",
     "path": ".factory/pipeline.sqlite3",
-    "prediction_time": "",
-    "question": "",
-    "reason": "",
+    "prediction_time": "The job filing date (filing_date). Only fields recorded on the filing at or before filing_date are used; all post-filing status and date fields are excluded.",
+    "question": "Will a newly filed New York City DOB NOW job application reach its first permit within 12 months of filing?",
+    "reason": "Construction descriptor lacks timing",
     "release_baseline": {},
     "release_splits": {},
     "sources": [],
-    "split_strategy": "",
-    "status": "discover",
-    "target": "",
+    "split_strategy": "Fixed chronological boundaries by filing_date: train 2016-01-01 through 2018-12-31; eval 2019-01-01 through 2020-12-31; holdout 2021-01-01 through 2023-12-31. No random shuffling and no filing-date overlap. Because the label horizon is 12 months, require a snapshot at or after 2024-12-31 for the latest holdout filing; the observed snapshot is December 2026. Freeze these boundaries before measuring performance.",
+    "status": "build",
+    "target": "y = 1 if first_permit_date is non-null and (first_permit_date - filing_date) is at most 365 days; y = 0 otherwise, including withdrawn, disapproved, or still-unpermitted filings at 12 months.",
     "workflow": "modern"
    },
    {
@@ -8571,12 +8609,12 @@
     "dataset": null,
     "domain": "Modern factory",
     "id": "source-000275",
-    "next_action": "Stage discover",
-    "next_run_at": null,
+    "next_action": "Stage discover: Missing source evidence: attribution \u00b7 next attempt 2026-12-12T16:40:32.328443+00:00",
+    "next_run_at": "2026-12-12T16:40:32.328443+00:00",
     "path": ".factory/pipeline.sqlite3",
     "prediction_time": "",
     "question": "",
-    "reason": "",
+    "reason": "Missing source evidence: attribution",
     "release_baseline": {},
     "release_splits": {},
     "sources": [],
@@ -8587,21 +8625,21 @@
    },
    {
     "country": "unknown",
-    "dataset": null,
+    "dataset": "nyc-dob-boiler-defects",
     "domain": "Modern factory",
     "id": "source-000276",
-    "next_action": "Stage discover",
+    "next_action": "Stage build: Source researched with access, terms and task evidence",
     "next_run_at": null,
     "path": ".factory/pipeline.sqlite3",
-    "prediction_time": "",
-    "question": "",
-    "reason": "",
+    "prediction_time": "At the start of the annual compliance cycle (January 1 of the inspection year), using only information recorded in earlier filings.",
+    "question": "Will this New York City boiler's next initial annual compliance inspection find at least one defect?",
+    "reason": "Source researched with access, terms and task evidence",
     "release_baseline": {},
     "release_splits": {},
     "sources": [],
-    "split_strategy": "",
-    "status": "discover",
-    "target": "",
+    "split_strategy": "Chronological by inspection date: train 2018-01-01 to 2021-12-31; eval 2023-01-01 to 2023-12-31; holdout 2025-01-01 to 2025-12-31. Use 2022 and 2024 as 12-month embargo years: rows in those years are excluded from model fitting and evaluation but may be used as strictly earlier prior-history inputs. Freeze before any performance measurement.",
+    "status": "build",
+    "target": "1 if defects_exist == 'Yes' on the boiler's next initial annual compliance inspection; 0 if 'No'.",
     "workflow": "modern"
    },
    {
@@ -9122,6 +9160,63 @@
     "dataset": null,
     "domain": "Modern factory",
     "id": "source-000304",
+    "next_action": "Stage discover",
+    "next_run_at": null,
+    "path": ".factory/pipeline.sqlite3",
+    "prediction_time": "",
+    "question": "",
+    "reason": "",
+    "release_baseline": {},
+    "release_splits": {},
+    "sources": [],
+    "split_strategy": "",
+    "status": "discover",
+    "target": "",
+    "workflow": "modern"
+   },
+   {
+    "country": "unknown",
+    "dataset": null,
+    "domain": "Modern factory",
+    "id": "source-000305",
+    "next_action": "Stage discover",
+    "next_run_at": null,
+    "path": ".factory/pipeline.sqlite3",
+    "prediction_time": "",
+    "question": "",
+    "reason": "",
+    "release_baseline": {},
+    "release_splits": {},
+    "sources": [],
+    "split_strategy": "",
+    "status": "discover",
+    "target": "",
+    "workflow": "modern"
+   },
+   {
+    "country": "unknown",
+    "dataset": null,
+    "domain": "Modern factory",
+    "id": "source-000306",
+    "next_action": "Stage discover",
+    "next_run_at": null,
+    "path": ".factory/pipeline.sqlite3",
+    "prediction_time": "",
+    "question": "",
+    "reason": "",
+    "release_baseline": {},
+    "release_splits": {},
+    "sources": [],
+    "split_strategy": "",
+    "status": "discover",
+    "target": "",
+    "workflow": "modern"
+   },
+   {
+    "country": "unknown",
+    "dataset": null,
+    "domain": "Modern factory",
+    "id": "source-000307",
     "next_action": "Stage discover",
     "next_run_at": null,
     "path": ".factory/pipeline.sqlite3",
@@ -12604,7 +12699,7 @@
     "workflow": "legacy"
    },
    {
-    "age_hours": 860.6,
+    "age_hours": 861.5,
     "awaiting_operator": false,
     "baseline": {},
     "country": "IN",
@@ -13434,7 +13529,7 @@
     "workflow": "legacy"
    },
    {
-    "age_hours": 917.0,
+    "age_hours": 918.0,
     "awaiting_operator": false,
     "baseline": {},
     "country": "GB",
@@ -19716,7 +19811,7 @@
     "workflow": "legacy"
    },
    {
-    "age_hours": 1057.6,
+    "age_hours": 1058.6,
     "awaiting_operator": false,
     "baseline": {},
     "country": "CA",
@@ -23740,7 +23835,7 @@
     "workflow": "legacy"
    },
    {
-    "age_hours": 906.8,
+    "age_hours": 907.8,
     "awaiting_operator": false,
     "baseline": {},
     "country": "ZA",
@@ -24196,10 +24291,10 @@
     "failure_streak": 0,
     "id": "e80975eddd4a",
     "last_error": "",
-    "last_run_at": "2026-12-12T15:50:02.059846+00:00",
+    "last_run_at": "2026-12-12T16:50:02.113251+00:00",
     "last_status": "ok",
     "name": "scout-secondary-cleanup-sweep",
-    "next_run_at": "2026-12-12T16:00:00+00:00",
+    "next_run_at": "2026-12-12T17:00:00+00:00",
     "no_agent": true,
     "schedule": "*/10 * * * *"
    },
@@ -24280,10 +24375,10 @@
     "failure_streak": 0,
     "id": "4d8053a69ed2",
     "last_error": "",
-    "last_run_at": "2026-12-12T14:54:37.877601+00:00",
+    "last_run_at": "2026-12-12T15:54:49.763015+00:00",
     "last_status": "ok",
     "name": "scout-dashboard-refresh",
-    "next_run_at": "2026-12-12T16:50:00+00:00",
+    "next_run_at": "2026-12-12T17:50:00+00:00",
     "no_agent": true,
     "schedule": "50 * * * *"
    },
@@ -24292,10 +24387,10 @@
     "failure_streak": 0,
     "id": "ba4c8610edf8",
     "last_error": "",
-    "last_run_at": "2026-12-12T14:55:00.880000+00:00",
+    "last_run_at": "2026-12-12T15:55:01.340068+00:00",
     "last_status": "ok",
     "name": "scout-release-notify",
-    "next_run_at": "2026-12-12T15:55:00+00:00",
+    "next_run_at": "2026-12-12T16:55:00+00:00",
     "no_agent": true,
     "schedule": "55 * * * *"
    },
@@ -24340,10 +24435,10 @@
     "failure_streak": 0,
     "id": "07d6f8be3783",
     "last_error": "",
-    "last_run_at": "2026-12-12T15:49:01.703413+00:00",
+    "last_run_at": "2026-12-12T16:48:23.581712+00:00",
     "last_status": "ok",
     "name": "scout-factory-tick",
-    "next_run_at": "2026-12-12T15:51:00+00:00",
+    "next_run_at": "2026-12-12T16:50:00+00:00",
     "no_agent": true,
     "schedule": "* * * * *"
    },
@@ -24384,9 +24479,9 @@
     "schedule": "once at 2026-11-16 07:00"
    }
   ],
-  "updated_at": "2026-12-12T15:53:01.096550+00:00"
+  "updated_at": "2026-12-12T16:52:00.796334+00:00"
  },
- "generated_at": "2026-12-12T15:53:06+00:00",
+ "generated_at": "2026-12-12T16:52:55+00:00",
  "health": {
   "checks": {
    "ok": true,
@@ -24414,16 +24509,6 @@
   }
  },
  "history": [
-  {
-   "at": "2026-11-21T20:52:03+00:00",
-   "live": 2,
-   "published": 35,
-   "published_scope": "all_workflows",
-   "qualified": 0,
-   "sessions_7d": 394,
-   "tokens_7d": 42867915,
-   "workflow": "modern"
-  },
   {
    "at": "2026-11-21T21:52:03+00:00",
    "live": 2,
@@ -29413,6 +29498,16 @@
    "sessions_7d": 109,
    "tokens_7d": 17390489,
    "workflow": "modern"
+  },
+  {
+   "at": "2026-12-12T16:52:55+00:00",
+   "live": 125,
+   "published": 46,
+   "published_scope": "all_workflows",
+   "qualified": 0,
+   "sessions_7d": 115,
+   "tokens_7d": 18957755,
+   "workflow": "modern"
   }
  ],
  "modern": {
@@ -34046,23 +34141,23 @@
      "id": "rw-0dbf9df09c47-build-1",
      "ordinal": 1,
      "stage": "build",
-     "status": "running"
+     "status": "retry"
     },
     "created_at": "2026-12-11T19:00:02.903660+00:00",
     "dataset": "imf-mona-final-review-timeliness",
     "id": "source-000272",
-    "next_run_at": null,
+    "next_run_at": "2026-12-12T15:57:20.138579+00:00",
     "published_verified": false,
-    "running": true,
+    "running": false,
     "stage": "build",
-    "updated_at": "2026-12-12T15:49:01.647434+00:00"
+    "updated_at": "2026-12-12T15:56:20.138579+00:00"
    },
    {
     "attempt": {
-     "id": null,
-     "ordinal": null,
-     "stage": null,
-     "status": null
+     "id": "rw-ce00e78c09fc-discover-1",
+     "ordinal": 1,
+     "stage": "discover",
+     "status": "defer"
     },
     "created_at": "2026-12-11T19:15:02.135573+00:00",
     "dataset": null,
@@ -34070,56 +34165,56 @@
     "next_run_at": null,
     "published_verified": false,
     "running": false,
-    "stage": "discover",
-    "updated_at": "2026-12-11T19:15:02.135573+00:00"
+    "stage": "deferred",
+    "updated_at": "2026-12-12T16:09:58.786145+00:00"
    },
    {
     "attempt": {
-     "id": null,
-     "ordinal": null,
-     "stage": null,
-     "status": null
+     "id": "rw-213f2cc6de38-build-1",
+     "ordinal": 1,
+     "stage": "build",
+     "status": "retry"
     },
     "created_at": "2026-12-11T19:26:01.915985+00:00",
-    "dataset": null,
+    "dataset": "nyc-dob-job-filing-first-permit",
     "id": "source-000274",
-    "next_run_at": null,
+    "next_run_at": "2026-12-12T16:29:24.188461+00:00",
     "published_verified": false,
     "running": false,
-    "stage": "discover",
-    "updated_at": "2026-12-11T19:26:01.915985+00:00"
+    "stage": "build",
+    "updated_at": "2026-12-12T16:28:24.188461+00:00"
    },
    {
     "attempt": {
-     "id": null,
-     "ordinal": null,
-     "stage": null,
-     "status": null
+     "id": "rw-286a3efc43f9-discover-1",
+     "ordinal": 1,
+     "stage": "discover",
+     "status": "retry"
     },
     "created_at": "2026-12-11T19:51:02.009839+00:00",
     "dataset": null,
     "id": "source-000275",
-    "next_run_at": null,
+    "next_run_at": "2026-12-12T16:40:32.328443+00:00",
     "published_verified": false,
     "running": false,
     "stage": "discover",
-    "updated_at": "2026-12-11T19:51:02.009839+00:00"
+    "updated_at": "2026-12-12T16:39:32.328443+00:00"
    },
    {
     "attempt": {
-     "id": null,
-     "ordinal": null,
-     "stage": null,
-     "status": null
+     "id": "rw-1b50e95e3645-build-1",
+     "ordinal": 1,
+     "stage": "build",
+     "status": "running"
     },
     "created_at": "2026-12-11T20:09:01.411600+00:00",
-    "dataset": null,
+    "dataset": "nyc-dob-boiler-defects",
     "id": "source-000276",
     "next_run_at": null,
     "published_verified": false,
-    "running": false,
-    "stage": "discover",
-    "updated_at": "2026-12-11T20:09:01.411600+00:00"
+    "running": true,
+    "stage": "build",
+    "updated_at": "2026-12-12T16:48:23.527017+00:00"
    },
    {
     "attempt": {
@@ -34568,27 +34663,75 @@
     "running": false,
     "stage": "discover",
     "updated_at": "2026-12-12T15:50:01.571462+00:00"
+   },
+   {
+    "attempt": {
+     "id": null,
+     "ordinal": null,
+     "stage": null,
+     "status": null
+    },
+    "created_at": "2026-12-12T16:10:01.547691+00:00",
+    "dataset": null,
+    "id": "source-000305",
+    "next_run_at": null,
+    "published_verified": false,
+    "running": false,
+    "stage": "discover",
+    "updated_at": "2026-12-12T16:10:01.547691+00:00"
+   },
+   {
+    "attempt": {
+     "id": null,
+     "ordinal": null,
+     "stage": null,
+     "status": null
+    },
+    "created_at": "2026-12-12T16:24:01.874548+00:00",
+    "dataset": null,
+    "id": "source-000306",
+    "next_run_at": null,
+    "published_verified": false,
+    "running": false,
+    "stage": "discover",
+    "updated_at": "2026-12-12T16:24:01.874548+00:00"
+   },
+   {
+    "attempt": {
+     "id": null,
+     "ordinal": null,
+     "stage": null,
+     "status": null
+    },
+    "created_at": "2026-12-12T16:49:01.482526+00:00",
+    "dataset": null,
+    "id": "source-000307",
+    "next_run_at": null,
+    "published_verified": false,
+    "running": false,
+    "stage": "discover",
+    "updated_at": "2026-12-12T16:49:01.482526+00:00"
    }
   ],
   "counts": {
-   "build": 83,
-   "deferred": 141,
+   "build": 85,
+   "deferred": 142,
    "discover": 39,
    "evaluate": 1,
    "published": 32,
    "rejected": 8
   },
-  "observed_at": "2026-12-12T15:53:06.757386+00:00",
+  "observed_at": "2026-12-12T16:52:55.801489+00:00",
   "source": ".factory/pipeline.sqlite3",
   "status": "ok"
  },
  "notices": [
-  "A research session is running: lock held for 178s by scout-research"
+  "A research session is running: lock held for 228s by scout-research"
  ],
  "panels": {
   "budget": {
-   "age_minutes": 1.5,
-   "as_of": "2026-12-12T15:53:06+00:00",
+   "age_minutes": 1.4,
+   "as_of": "2026-12-12T16:52:55+00:00",
    "expected": null,
    "note": null,
    "source": "scripts/research-budget.py --json",
@@ -34597,18 +34740,18 @@
    "value": null
   },
   "candidates": {
-   "age_minutes": 1.5,
-   "as_of": "2026-12-12T15:53:06+00:00",
+   "age_minutes": 1.4,
+   "as_of": "2026-12-12T16:52:55+00:00",
    "expected": null,
    "note": null,
    "source": "Modern factory",
    "stale": false,
    "status": "ok",
-   "value": 123
+   "value": 125
   },
   "releases": {
-   "age_minutes": 1.5,
-   "as_of": "2026-12-12T15:53:06+00:00",
+   "age_minutes": 1.4,
+   "as_of": "2026-12-12T16:52:55+00:00",
    "expected": null,
    "note": null,
    "source": "publication receipts and legacy manifests",
@@ -36535,9 +36678,9 @@
  },
  "resources": {
   "admission_accounting": {
-   "charged_eur": "25.44",
-   "completed_estimate_eur": "25.28",
-   "completed_jobs": 312,
+   "charged_eur": "25.52",
+   "completed_estimate_eur": "25.36",
+   "completed_jobs": 313,
    "reserved_jobs": 1,
    "retained_reservations_eur": "0.16"
   },
@@ -36547,7 +36690,7 @@
   "histogram": {
    "bins": [
     {
-     "count": 759,
+     "count": 760,
      "hi": 0.01,
      "lo": 0.001
     },
@@ -36594,7 +36737,7 @@
    ],
    "max": 2.2448,
    "median": 0.005,
-   "n": 978,
+   "n": 979,
    "p90": 0.0201,
    "ref_rate": 0.05868,
    "total": 12.66
@@ -39494,15 +39637,15 @@
    },
    {
     "created_at": "2026-12-12T15:53:19.623798+00:00",
-    "deleted_at": null,
-    "eur": null,
-    "hours": null,
+    "deleted_at": "2026-12-12T15:56:17.288464+00:00",
+    "eur": 0.05868,
+    "hours": 0.049,
     "id": "rw-0dbf9df09c47-build-1",
     "location": "hel1",
-    "normalised_eur": null,
+    "normalised_eur": 0.0029,
     "rate_eur": 0.05868,
     "server_type": "cpx32",
-    "status": "running"
+    "status": "deleted"
    },
    {
     "created_at": "2026-11-15T17:17:09.320907+00:00",
@@ -40091,6 +40234,18 @@
     "rate_eur": 0.05868,
     "server_type": "cpx32",
     "status": "deleted"
+   },
+   {
+    "created_at": "2026-12-12T16:53:54.078132+00:00",
+    "deleted_at": null,
+    "eur": null,
+    "hours": null,
+    "id": "rw-1b50e95e3645-build-1",
+    "location": "hel1",
+    "normalised_eur": null,
+    "rate_eur": 0.05868,
+    "server_type": "cpx32",
+    "status": "provisioning"
    },
    {
     "created_at": "2026-12-04T16:40:24.040302+00:00",
@@ -48349,19 +48504,19 @@
     "status": "deleted"
    }
   ],
-  "jobs_this_month": 312,
-  "jobs_total": 979,
-  "lifetime_eur": 58.23,
+  "jobs_this_month": 313,
+  "jobs_total": 980,
+  "lifetime_eur": 58.29,
   "live": {
-   "checked_at": "2026-12-12T15:54:39+00:00",
+   "checked_at": "2026-12-12T16:54:21+00:00",
    "error": null,
    "primary_ips": 1,
    "primary_ips_total": 1,
    "servers": 1,
    "servers_total": 1
   },
-  "month_hours": 37.5,
-  "month_to_date": 18.54,
+  "month_hours": 37.6,
+  "month_to_date": 18.6,
   "months": [
    {
     "eur": 5.02,
@@ -48382,13 +48537,13 @@
     "month": "2026-11"
    },
    {
-    "eur": 18.5429,
-    "hours": 37.54,
-    "jobs": 312,
+    "eur": 18.6016,
+    "hours": 37.59,
+    "jobs": 313,
     "month": "2026-12"
    }
   ],
-  "projected_month_eur": 47.9,
+  "projected_month_eur": 48.05,
   "release_reserve_eur": 5.0
  },
  "runtime": {
@@ -48417,13 +48572,13 @@
   "total": 1
  },
  "sites": {
-  "observed_at": "2026-12-12T15:50:01.731788+00:00",
+  "observed_at": "2026-12-12T16:50:01.387979+00:00",
   "releases": [
    {
     "bundle": "750ccc1319d7609547b1699b",
     "candidate": "source-000212",
     "dataset": "usda-secretarial-disaster-contiguous-upgrade",
-    "observed_at": "2026-12-12T15:50:01.939890+00:00",
+    "observed_at": "2026-12-12T16:50:01.600386+00:00",
     "plan_sha256": "ff369c0b90f45dc554f195daa7cf5984a0f9bd975467d8406c9836944829096a",
     "status": "complete",
     "version": "v-c8653ad597fc31da"
@@ -48432,7 +48587,7 @@
     "bundle": "6dae9cc95981da1fb8c2633c",
     "candidate": "source-000231",
     "dataset": "noaa-storm-events-tornado-ef2",
-    "observed_at": "2026-12-12T15:50:09.224562+00:00",
+    "observed_at": "2026-12-12T16:50:07.761136+00:00",
     "plan_sha256": "561317b781d0c14da77ecdb24617bf8adf9237b18589daaf8417c74d3baac869",
     "status": "complete",
     "version": "v-ad2053fc8667430c"
@@ -48441,7 +48596,7 @@
     "bundle": "240d05372e843594347b42a8",
     "candidate": "source-000225",
     "dataset": "nyc-street-pavement-below-7",
-    "observed_at": "2026-12-12T15:50:14.858340+00:00",
+    "observed_at": "2026-12-12T16:50:13.034672+00:00",
     "plan_sha256": "e99d511cc5c8f8865736e1b5bbc361eedb9959115e7aecd7e009bebae6dae525",
     "status": "complete",
     "version": "v-edf40adf831d1692"
@@ -48450,7 +48605,7 @@
     "bundle": "929ba89b779bba9f1049e9b5",
     "candidate": "source-000166",
     "dataset": "ofqual-new-vocational-qualification-takeup",
-    "observed_at": "2026-12-12T15:50:20.452761+00:00",
+    "observed_at": "2026-12-12T16:50:18.414967+00:00",
     "plan_sha256": "6a4cf4e4551ff7d626ac1347433c6427a32737d95917d82a9ac8569cbf4aecba",
     "status": "complete",
     "version": "v-23fe993b8e95d660"
@@ -48459,7 +48614,7 @@
     "bundle": "3adfb5e92ebc3912dc92da06",
     "candidate": "source-000028",
     "dataset": "nih-r01-competing-renewal",
-    "observed_at": "2026-12-12T15:50:26.129091+00:00",
+    "observed_at": "2026-12-12T16:50:24.752334+00:00",
     "plan_sha256": "12ba6ae878687c5728bcd8f337f3864677eeb5dc85ab64af3b9ad1c1adebd8e7",
     "status": "complete",
     "version": "v-a00c2ae77f5ae167"
@@ -48468,7 +48623,7 @@
     "bundle": "ee455cff3289ebee792dacaf",
     "candidate": "source-000204",
     "dataset": "bsee-offshore-complex-inc",
-    "observed_at": "2026-12-12T15:50:31.913849+00:00",
+    "observed_at": "2026-12-12T16:50:30.602869+00:00",
     "plan_sha256": "784124cf92e6c9e1fa13e5f67cc847a245872ddaeb84eeef7a751185b8d04ebe",
     "status": "complete",
     "version": "v-2e9876ad45fa36c0"
@@ -48477,7 +48632,7 @@
     "bundle": "865be7c258cc1c8bbacf7a0d",
     "candidate": "source-000215",
     "dataset": "fmcsa-new-carrier-crash-24m",
-    "observed_at": "2026-12-12T15:50:37.591775+00:00",
+    "observed_at": "2026-12-12T16:50:35.850829+00:00",
     "plan_sha256": "46ac413231a603755780597e332e217c92e346c3f0ece3d61be8f861378f813a",
     "status": "complete",
     "version": "v-1d5ca74e6ee24ae3"
@@ -48486,7 +48641,7 @@
     "bundle": "75064c96a02a21b244582680",
     "candidate": "source-000193",
     "dataset": "austin-animal-adoption-90d",
-    "observed_at": "2026-12-12T15:50:43.571945+00:00",
+    "observed_at": "2026-12-12T16:50:41.300644+00:00",
     "plan_sha256": "ba543540a5c8f55ca081b9568050ff4b19460b5df6785719b41b9191d6e38498",
     "status": "complete",
     "version": "v-eb8c4a5d01416b7a"
@@ -48495,7 +48650,7 @@
     "bundle": "59fa90fb2d0fa2ccde6f0e96",
     "candidate": "source-000199",
     "dataset": "fdic-de-novo-bank-failure-10y",
-    "observed_at": "2026-12-12T15:50:49.166715+00:00",
+    "observed_at": "2026-12-12T16:50:46.711034+00:00",
     "plan_sha256": "63dfec11122931fafbb6ac9696a34f1eab078e6b54a88e9221341e52b8e0ea40",
     "status": "complete",
     "version": "v-d76d516eaf95888d"
@@ -48504,7 +48659,7 @@
     "bundle": "09faf49600185faf5c636b38",
     "candidate": "source-000228",
     "dataset": "noaa-incidentnews-shoreline-cleanup",
-    "observed_at": "2026-12-12T15:50:54.541500+00:00",
+    "observed_at": "2026-12-12T16:50:52.051056+00:00",
     "plan_sha256": "22ddef63fae7d5ed66b76952ec72a0de1df9bc8f3be1dcad23b804405f3701e5",
     "status": "complete",
     "version": "v-9a379cf1c32da2fe"
@@ -48513,7 +48668,7 @@
     "bundle": "80b341ef2eae23ce196747ae",
     "candidate": "source-000194",
     "dataset": "ontario-spill-consequence",
-    "observed_at": "2026-12-12T15:51:00.064235+00:00",
+    "observed_at": "2026-12-12T16:50:57.305295+00:00",
     "plan_sha256": "df211444ed5fa6eaf38d1a018c80880f25605d1a7d1af219a1d0e7482a94dfcb",
     "status": "complete",
     "version": "v-76a7f3596fde4d9b"
@@ -48522,7 +48677,7 @@
     "bundle": "df2bb6464f35631d4e2413ce",
     "candidate": "source-000196",
     "dataset": "epa-icis-civil-penalty",
-    "observed_at": "2026-12-12T15:51:05.782649+00:00",
+    "observed_at": "2026-12-12T16:51:02.482222+00:00",
     "plan_sha256": "6b51544b4e6b047ae024bcf4997df956224ffd8526920c71f3a2b7a1a58d499a",
     "status": "complete",
     "version": "v-6c4bc1d6697f6334"
@@ -48531,7 +48686,7 @@
     "bundle": "722a4c64c78b0e7e7b669ebb",
     "candidate": "source-000127",
     "dataset": "ca-beach-advisory-duration",
-    "observed_at": "2026-12-12T15:51:11.598739+00:00",
+    "observed_at": "2026-12-12T16:51:07.832825+00:00",
     "plan_sha256": "acf34a2536f92c8ccbab55f46cfdfa4355b27d990ad94c6091058c9e4e6b1aae",
     "status": "complete",
     "version": "v-2cdf2a6e0df3956f"
@@ -48540,7 +48695,7 @@
     "bundle": "cefd3d3d41775a17aeee8fb4",
     "candidate": "source-000119",
     "dataset": "usgs-streamgage-record-survival",
-    "observed_at": "2026-12-12T15:51:17.305974+00:00",
+    "observed_at": "2026-12-12T16:51:13.027147+00:00",
     "plan_sha256": "dd4b7530f275e1cc4b9e81bf84ea4662e4090e551020f9a3992a9e6fe273dc88",
     "status": "complete",
     "version": "v-75d63061fc7d7395"
@@ -48549,7 +48704,7 @@
     "bundle": "d10e05f52d1eb74210a93b25",
     "candidate": "source-000107",
     "dataset": "sdwis-lcr-lead-action-level-next-period",
-    "observed_at": "2026-12-12T15:51:22.638707+00:00",
+    "observed_at": "2026-12-12T16:51:18.208627+00:00",
     "plan_sha256": "5c4e1d475d95b9909d6b850d653f8f23ac39566b3d28f4a007f8e0d92b686d64",
     "status": "complete",
     "version": "v-5917644e4c46057e"
@@ -48558,7 +48713,7 @@
     "bundle": "aa6a43f243713c68b0d35cb4",
     "candidate": "source-000099",
     "dataset": "fra-form54-hazmat-release",
-    "observed_at": "2026-12-12T15:51:28.535133+00:00",
+    "observed_at": "2026-12-12T16:51:23.721211+00:00",
     "plan_sha256": "20a77f8fbc5c6a21f9844d1befc0efcc15eb8a403fc82d8d16088b06356ac404",
     "status": "complete",
     "version": "v-c59d614ee9c4ce97"
@@ -48567,7 +48722,7 @@
     "bundle": "2e22aecc0868a441c362537c",
     "candidate": "source-000100",
     "dataset": "seattle-building-permit-completion",
-    "observed_at": "2026-12-12T15:51:34.132589+00:00",
+    "observed_at": "2026-12-12T16:51:29.189219+00:00",
     "plan_sha256": "091541b8ecd58e8e07653a2e15847f9108b77b26b3d15ffc1dc0cca082b1a101",
     "status": "complete",
     "version": "v-67a46c698fa813cc"
@@ -48576,7 +48731,7 @@
     "bundle": "ef18cc02f31026fc146f25a1",
     "candidate": "source-000096",
     "dataset": "faa-wildlife-strike-substantial-damage",
-    "observed_at": "2026-12-12T15:51:39.844579+00:00",
+    "observed_at": "2026-12-12T16:51:34.546686+00:00",
     "plan_sha256": "62f4c3450ae5c267889e21bccc409e4b8ad2f85327307c6281b9b46090b65939",
     "status": "complete",
     "version": "v-d654c9f4ddfcf60c"
@@ -48585,7 +48740,7 @@
     "bundle": "3ddd5f05944a2e3ef0e94845",
     "candidate": "source-000083",
     "dataset": "wser-effluent-exceedance",
-    "observed_at": "2026-12-12T15:51:45.916164+00:00",
+    "observed_at": "2026-12-12T16:51:39.768655+00:00",
     "plan_sha256": "edd78fa8ffe359c90aedb0d3b07c24a52da0967526cd80a80ea618101b09b9f1",
     "status": "complete",
     "version": "v-3ceae5479cda761c"
@@ -48594,7 +48749,7 @@
     "bundle": "b5fa95c50e2409546408cff8",
     "candidate": "source-000079",
     "dataset": "caa-fce-hpv-escalation",
-    "observed_at": "2026-12-12T15:51:51.550838+00:00",
+    "observed_at": "2026-12-12T16:51:45.021275+00:00",
     "plan_sha256": "f8e4e5f5e545adea1ba12a8ea1694e8d9ad6a77e4b1377f98ad59acd8b0339f3",
     "status": "complete",
     "version": "v-fd86cbb0bc96aaca"
@@ -48603,7 +48758,7 @@
     "bundle": "65eea01262c0af87a0d3e3e5",
     "candidate": "source-000072",
     "dataset": "sbir-phase1-to-phase2-conversion",
-    "observed_at": "2026-12-12T15:51:57.147909+00:00",
+    "observed_at": "2026-12-12T16:51:50.855695+00:00",
     "plan_sha256": "2319b30597850cff16acde54798c0da78f2e745173811e50c38e6a19b1446581",
     "status": "complete",
     "version": "v-0d2e623e604ecf78"
@@ -48612,7 +48767,7 @@
     "bundle": "b7089854fc5f1a64ee2c193d",
     "candidate": "source-000068",
     "dataset": "t100-new-route-survival",
-    "observed_at": "2026-12-12T15:52:03.113358+00:00",
+    "observed_at": "2026-12-12T16:51:56.228390+00:00",
     "plan_sha256": "1322a94c19e3f0a4429bb5a62163a1b844a6293f3b75de1057f1daeea35b62ec",
     "status": "complete",
     "version": "v-d32decf32c315be4"
@@ -48621,7 +48776,7 @@
     "bundle": "f04b3ab5e15416612113d2b3",
     "candidate": "source-000064",
     "dataset": "fda-510k-five-year-recall",
-    "observed_at": "2026-12-12T15:52:08.886449+00:00",
+    "observed_at": "2026-12-12T16:52:01.501321+00:00",
     "plan_sha256": "9e8aa019f25b2ef22940a67264e2731f2a091f3df555b22eac452450f31f9179",
     "status": "complete",
     "version": "v-68e59a5ac91ad404"
@@ -48630,7 +48785,7 @@
     "bundle": "d048da314724175dbae591e1",
     "candidate": "source-000055",
     "dataset": "phmsa-pipeline-penalty-reduction",
-    "observed_at": "2026-12-12T15:52:14.714762+00:00",
+    "observed_at": "2026-12-12T16:52:06.795754+00:00",
     "plan_sha256": "45cb9be15360c140ea105ab5e37da7a19b69ff2eb452c2e383707e8c836bbc67",
     "status": "complete",
     "version": "v-bbc08f68dbbd24b5"
@@ -48639,7 +48794,7 @@
     "bundle": "f175afd3bd06f87831ea4b1f",
     "candidate": "source-000053",
     "dataset": "eia861-reliability-deterioration",
-    "observed_at": "2026-12-12T15:52:20.407491+00:00",
+    "observed_at": "2026-12-12T16:52:12.173988+00:00",
     "plan_sha256": "9e1c126c48a44cb7169cad510d1a25bef9f7c26587268e879d7bcdc0d2444a80",
     "status": "complete",
     "version": "v-498e55482c3ed94b"
@@ -48648,7 +48803,7 @@
     "bundle": "dd8c337603c2079724163025",
     "candidate": "source-000048",
     "dataset": "fjc-civil-trial-36m",
-    "observed_at": "2026-12-12T15:52:26.160259+00:00",
+    "observed_at": "2026-12-12T16:52:17.519784+00:00",
     "plan_sha256": "a417c495c8e0b446593efed71268d8d474b1e8e42ab379059f27b8e4e5b4e0f4",
     "status": "complete",
     "version": "v-86c6129e8102da78"
@@ -48657,7 +48812,7 @@
     "bundle": "a82045f66d0b4ac89b1d1a8f",
     "candidate": "source-000039",
     "dataset": "lust-release-longterm-status",
-    "observed_at": "2026-12-12T15:52:31.817797+00:00",
+    "observed_at": "2026-12-12T16:52:22.860984+00:00",
     "plan_sha256": "4dbb7ba48081b0c062e43bdaed53d3d225fa1241fbfaaf1c0986c4c5270e7caf",
     "status": "complete",
     "version": "v-ce3ea7150377f6a6"
@@ -48666,7 +48821,7 @@
     "bundle": "d33b55967abdaddb84894f91",
     "candidate": "source-000036",
     "dataset": "charity-register-five-year-exit",
-    "observed_at": "2026-12-12T15:52:37.429668+00:00",
+    "observed_at": "2026-12-12T16:52:28.074630+00:00",
     "plan_sha256": "1ad2ed28fdca8f1a1855c7a6ea8dfe8e1b16975ea25cbf9efeeffe477fb1c465",
     "status": "complete",
     "version": "v-6e90da65ff14dfeb"
@@ -48675,7 +48830,7 @@
     "bundle": "806f6700153989ee79a9f7e9",
     "candidate": "source-000013",
     "dataset": "ucmr5-first-sample-pfas",
-    "observed_at": "2026-12-12T15:52:43.163623+00:00",
+    "observed_at": "2026-12-12T16:52:33.567917+00:00",
     "plan_sha256": "bd5a8cec7ba05247d49a4cebcee7854e6df04d9cab0d10101df353c6edebd066",
     "status": "complete",
     "version": "v-4a630108a6e75a6b"
@@ -48684,7 +48839,7 @@
     "bundle": "deabe31adbe25e1077f7e265",
     "candidate": "source-000018",
     "dataset": "cfpb-bank-account-monetary-relief",
-    "observed_at": "2026-12-12T15:52:48.815757+00:00",
+    "observed_at": "2026-12-12T16:52:38.628641+00:00",
     "plan_sha256": "f98790f4e560a3434e1200df39f5bcde386f7f3b6eb73b77ac001f6831b5f0d5",
     "status": "complete",
     "version": "v-fa7df05b0fd096d9"
@@ -48693,7 +48848,7 @@
     "bundle": "09ed4ea2b976cb86b65434d2",
     "candidate": "source-000020",
     "dataset": "nhtsa-pe-recall",
-    "observed_at": "2026-12-12T15:52:54.913470+00:00",
+    "observed_at": "2026-12-12T16:52:44.198499+00:00",
     "plan_sha256": "54691a14461a2423c77ba27b4533227d1083d95872d24e578628c7347ceeb088",
     "status": "complete",
     "version": "v-76d064ad7e164c41"
@@ -48702,7 +48857,7 @@
     "bundle": "8c565caf3073c8f556b7e49b",
     "candidate": "source-000024",
     "dataset": "fdic-bank-branch-closure",
-    "observed_at": "2026-12-12T15:53:00.568456+00:00",
+    "observed_at": "2026-12-12T16:52:49.841075+00:00",
     "plan_sha256": "dbda01cbedd3e22d0ba725abae347a0ff7b4a422b5d6195cee2f1522a760c0e8",
     "status": "complete",
     "version": "v-94c52a9299cf0424"
