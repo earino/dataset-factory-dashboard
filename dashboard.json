@@ -1,6 +1,7 @@
 {
  "alarms": [
-  "Token use at 83% of the weekly ceiling",
+  "Website charity-register-five-year-exit: failed; data publication is separate",
+  "Token use at 87% of the weekly ceiling",
   "Local test suite failed on 673e22b",
   "1 release(s) not fully verified"
  ],
@@ -23,20 +24,20 @@
    "development_runs_last_7_days": 0,
    "development_token_exemption_active": false,
    "development_tokens_last_7_days": 0,
-   "moment": "2026-12-13T03:53:00.489401+00:00",
-   "normal_operation_runs_last_7_days": 189,
-   "normal_operation_runs_weighted_last_7_days": 189,
-   "normal_operation_tokens_last_7_days": 33296353,
+   "moment": "2026-12-13T04:52:53.639803+00:00",
+   "normal_operation_runs_last_7_days": 196,
+   "normal_operation_runs_weighted_last_7_days": 196,
+   "normal_operation_tokens_last_7_days": 34671865,
    "period_start": "2026-12-01T00:00:00+00:00",
    "pricing_available": false,
    "reasons": [
-    "lock held for 350s by scout-research"
+    "lock held for 343s by scout-research"
    ],
    "research_cost_usd": null,
-   "research_tokens_last_7_days": 33296353,
-   "runs_last_7_days": 189,
-   "runs_weighted_last_7_days": 189,
-   "session_admission_weighted": 189,
+   "research_tokens_last_7_days": 34671865,
+   "runs_last_7_days": 196,
+   "runs_weighted_last_7_days": 196,
+   "session_admission_weighted": 196,
    "session_cap_per_week": 10000,
    "session_count_reset_at": null,
    "sessions_over_token_cap": 0,
@@ -67,13 +68,13 @@
      "pricing_available": false
     },
     "research": {
-     "calls": 2773,
+     "calls": 2857,
      "cost_status": [
       "unknown"
      ],
      "cost_usd": null,
-     "input_tokens": 33123196,
-     "output_tokens": 30383787,
+     "input_tokens": 33922150,
+     "output_tokens": 30960345,
      "pricing_available": false
     }
    },
@@ -86,7 +87,7 @@
  "candidates": {
   "countries": {},
   "counts": {
-   "build": 117,
+   "build": 120,
    "deferred": 146,
    "discover": 39,
    "evaluate": 1,
@@ -2697,12 +2698,12 @@
     "dataset": "toronto-rentsafeto-elevator-decline",
     "domain": "Modern factory",
     "id": "source-000317",
-    "next_action": "Stage build: Worker running \u00b7 next attempt 2026-12-13T03:47:21.796475+00:00",
-    "next_run_at": "2026-12-13T03:47:21.796475+00:00",
+    "next_action": "Stage build: Construction/qualification failed: AssertionError \u00b7 next attempt 2026-12-13T04:00:20.249137+00:00",
+    "next_run_at": "2026-12-13T04:00:20.249137+00:00",
     "path": ".factory/pipeline.sqlite3",
     "prediction_time": "At completion of the current RentSafeTO evaluation, using only the current evaluation row's scores and building attributes. The next evaluation's ELEVATORS score is the outcome and is never a feature.",
     "question": "At the completion of a RentSafeTO apartment-building evaluation, will the building's ELEVATORS condition score be lower at its next evaluation?",
-    "reason": "Worker running",
+    "reason": "Construction/qualification failed: AssertionError",
     "release_baseline": {},
     "release_splits": {},
     "sources": [],
@@ -2713,59 +2714,59 @@
    },
    {
     "country": "unknown",
-    "dataset": null,
+    "dataset": "ny-con-application-withdrawal",
     "domain": "Modern factory",
     "id": "source-000318",
-    "next_action": "Stage discover",
-    "next_run_at": null,
+    "next_action": "Stage build: Construction/qualification failed: TermsEvidenceError \u00b7 next attempt 2026-12-13T04:17:19.494996+00:00",
+    "next_run_at": "2026-12-13T04:17:19.494996+00:00",
     "path": ".factory/pipeline.sqlite3",
-    "prediction_time": "",
-    "question": "",
-    "reason": "",
+    "prediction_time": "23:59:59 on the last calendar day of the receipt month. Only filing-time fields and strictly earlier-application aggregates known by that instant are used; no council, director, revision, letter or construction fields.",
+    "question": "At the close of the monthly review cycle in which a substantive New York Certificate of Need application is filed, will the applicant withdraw the application before the project is approved and completed?",
+    "reason": "Construction/qualification failed: TermsEvidenceError",
     "release_baseline": {},
     "release_splits": {},
     "sources": [],
-    "split_strategy": "",
-    "status": "discover",
-    "target": "",
+    "split_strategy": "Fixed chronological boundaries on application_received_date: train 2011-01-01 to 2018-12-31; eval 2019-01-01 to 2020-12-31; holdout 2021-01-01 to 2022-12-31. A 90-day embargo follows each boundary and applications received inside it are dropped, so that prior-facility aggregates cannot straddle a split. Boundaries and the label rule are frozen before any modelling.",
+    "status": "build",
+    "target": "1 if project_status = 'Withdrawn' and project_status_date falls within 24 months of application_received_date; 0 if the application reached a non-withdrawal resolution recorded in project_status (for example 'Project Complete', 'Disapproval Finalized', 'Contingent Approval Letter Sent', 'Under Construction'). Rows whose project_status is still 'Under Review', 'Told To Contact Area Office', 'Received' or 'Application is Incomplete' at the extract date are dropped as censored, as are rows with a null resolution date.",
     "workflow": "modern"
    },
    {
     "country": "unknown",
-    "dataset": null,
+    "dataset": "ct-deep-spill-surface-water",
     "domain": "Modern factory",
     "id": "source-000319",
-    "next_action": "Stage discover",
-    "next_run_at": null,
+    "next_action": "Stage build: Construction/qualification failed: AssertionError \u00b7 next attempt 2026-12-13T04:30:20.191715+00:00",
+    "next_run_at": "2026-12-13T04:30:20.191715+00:00",
     "path": ".factory/pipeline.sqlite3",
-    "prediction_time": "",
-    "question": "",
-    "reason": "",
+    "prediction_time": "When the spill report is received at Date Reported Time Reported, before the final media-impact assessment. The current snapshot does not prove when Media Info was entered or finalized, so this is a retrospective prediction-time task.",
+    "question": "At the time a Connecticut spill incident is reported to CT DEEP, will the incident be recorded as affecting surface water?",
+    "reason": "Construction/qualification failed: AssertionError",
     "release_baseline": {},
     "release_splits": {},
     "sources": [],
-    "split_strategy": "",
-    "status": "discover",
-    "target": "",
+    "split_strategy": "Fixed chronological boundaries by date_reported_time_reported: train 1996-01-01 to 2015-12-31; eval 2016-01-01 to 2019-12-31; holdout 2020-01-01 to 2022-06-30. No embargo; each spill is an independent event.",
+    "status": "build",
+    "target": "Binary: 1 if the incident's mediainfo field contains 'Surface Water' (case-insensitive substring); 0 otherwise",
     "workflow": "modern"
    },
    {
     "country": "unknown",
-    "dataset": null,
+    "dataset": "england-dwelling-fire-casualty",
     "domain": "Modern factory",
     "id": "source-000320",
-    "next_action": "Stage discover",
-    "next_run_at": null,
+    "next_action": "Stage build: Construction/qualification failed: TermsEvidenceError \u00b7 next attempt 2026-12-13T04:47:17.643219+00:00",
+    "next_run_at": "2026-12-13T04:47:17.643219+00:00",
     "path": ".factory/pipeline.sqlite3",
-    "prediction_time": "",
-    "question": "",
-    "reason": "",
+    "prediction_time": "At the arrival of the first fire vehicle at the scene, after RESPONSE_TIME is known and before casualty, rescue, evacuation or damage outcomes are finalised.",
+    "question": "Will an attended primary dwelling fire in England involve at least one fire-related fatality or casualty, using only information observable at first-crew arrival?",
+    "reason": "Construction/qualification failed: TermsEvidenceError",
     "release_baseline": {},
     "release_splits": {},
     "sources": [],
-    "split_strategy": "",
-    "status": "discover",
-    "target": "",
+    "split_strategy": "Train FY2017/18\u2013FY2021/22; eval FY2022/23\u2013FY2023/24; holdout FY2024/25. Fixed chronological boundaries by FINANCIAL_YEAR; no shuffling; exclude partial FY2025/26 rows. No embargo: each row is an independent incident, features are contemporaneous with first-crew arrival, and no lagged or rolling target history is used.",
+    "status": "build",
+    "target": "1 if FATALITY_CASUALTY records at least one fire-related fatality or at least one casualty from the fire (the published variable combines fire-related fatalities with casualties in the fire, whether fire-related or not); 0 if it records none; rows with missing or unknown FATALITY_CASUALTY are excluded.",
     "workflow": "modern"
    },
    {
@@ -2773,12 +2774,12 @@
     "dataset": null,
     "domain": "Modern factory",
     "id": "source-000321",
-    "next_action": "Stage discover",
-    "next_run_at": null,
+    "next_action": "Stage discover: Model response is not JSON: Expecting value at line 1, column 1 \u00b7 next attempt 2026-12-13T04:46:13.534194+00:00",
+    "next_run_at": "2026-12-13T04:46:13.534194+00:00",
     "path": ".factory/pipeline.sqlite3",
     "prediction_time": "",
     "question": "",
-    "reason": "",
+    "reason": "Model response is not JSON: Expecting value at line 1, column 1",
     "release_baseline": {},
     "release_splits": {},
     "sources": [],
@@ -3191,6 +3192,63 @@
     "dataset": null,
     "domain": "Modern factory",
     "id": "source-000343",
+    "next_action": "Stage discover",
+    "next_run_at": null,
+    "path": ".factory/pipeline.sqlite3",
+    "prediction_time": "",
+    "question": "",
+    "reason": "",
+    "release_baseline": {},
+    "release_splits": {},
+    "sources": [],
+    "split_strategy": "",
+    "status": "discover",
+    "target": "",
+    "workflow": "modern"
+   },
+   {
+    "country": "unknown",
+    "dataset": null,
+    "domain": "Modern factory",
+    "id": "source-000344",
+    "next_action": "Stage discover",
+    "next_run_at": null,
+    "path": ".factory/pipeline.sqlite3",
+    "prediction_time": "",
+    "question": "",
+    "reason": "",
+    "release_baseline": {},
+    "release_splits": {},
+    "sources": [],
+    "split_strategy": "",
+    "status": "discover",
+    "target": "",
+    "workflow": "modern"
+   },
+   {
+    "country": "unknown",
+    "dataset": null,
+    "domain": "Modern factory",
+    "id": "source-000345",
+    "next_action": "Stage discover",
+    "next_run_at": null,
+    "path": ".factory/pipeline.sqlite3",
+    "prediction_time": "",
+    "question": "",
+    "reason": "",
+    "release_baseline": {},
+    "release_splits": {},
+    "sources": [],
+    "split_strategy": "",
+    "status": "discover",
+    "target": "",
+    "workflow": "modern"
+   },
+   {
+    "country": "unknown",
+    "dataset": null,
+    "domain": "Modern factory",
+    "id": "source-000346",
     "next_action": "Stage discover",
     "next_run_at": null,
     "path": ".factory/pipeline.sqlite3",
@@ -10016,12 +10074,12 @@
     "dataset": "toronto-rentsafeto-elevator-decline",
     "domain": "Modern factory",
     "id": "source-000317",
-    "next_action": "Stage build: Worker running \u00b7 next attempt 2026-12-13T03:47:21.796475+00:00",
-    "next_run_at": "2026-12-13T03:47:21.796475+00:00",
+    "next_action": "Stage build: Construction/qualification failed: AssertionError \u00b7 next attempt 2026-12-13T04:00:20.249137+00:00",
+    "next_run_at": "2026-12-13T04:00:20.249137+00:00",
     "path": ".factory/pipeline.sqlite3",
     "prediction_time": "At completion of the current RentSafeTO evaluation, using only the current evaluation row's scores and building attributes. The next evaluation's ELEVATORS score is the outcome and is never a feature.",
     "question": "At the completion of a RentSafeTO apartment-building evaluation, will the building's ELEVATORS condition score be lower at its next evaluation?",
-    "reason": "Worker running",
+    "reason": "Construction/qualification failed: AssertionError",
     "release_baseline": {},
     "release_splits": {},
     "sources": [],
@@ -10032,59 +10090,59 @@
    },
    {
     "country": "unknown",
-    "dataset": null,
+    "dataset": "ny-con-application-withdrawal",
     "domain": "Modern factory",
     "id": "source-000318",
-    "next_action": "Stage discover",
-    "next_run_at": null,
+    "next_action": "Stage build: Construction/qualification failed: TermsEvidenceError \u00b7 next attempt 2026-12-13T04:17:19.494996+00:00",
+    "next_run_at": "2026-12-13T04:17:19.494996+00:00",
     "path": ".factory/pipeline.sqlite3",
-    "prediction_time": "",
-    "question": "",
-    "reason": "",
+    "prediction_time": "23:59:59 on the last calendar day of the receipt month. Only filing-time fields and strictly earlier-application aggregates known by that instant are used; no council, director, revision, letter or construction fields.",
+    "question": "At the close of the monthly review cycle in which a substantive New York Certificate of Need application is filed, will the applicant withdraw the application before the project is approved and completed?",
+    "reason": "Construction/qualification failed: TermsEvidenceError",
     "release_baseline": {},
     "release_splits": {},
     "sources": [],
-    "split_strategy": "",
-    "status": "discover",
-    "target": "",
+    "split_strategy": "Fixed chronological boundaries on application_received_date: train 2011-01-01 to 2018-12-31; eval 2019-01-01 to 2020-12-31; holdout 2021-01-01 to 2022-12-31. A 90-day embargo follows each boundary and applications received inside it are dropped, so that prior-facility aggregates cannot straddle a split. Boundaries and the label rule are frozen before any modelling.",
+    "status": "build",
+    "target": "1 if project_status = 'Withdrawn' and project_status_date falls within 24 months of application_received_date; 0 if the application reached a non-withdrawal resolution recorded in project_status (for example 'Project Complete', 'Disapproval Finalized', 'Contingent Approval Letter Sent', 'Under Construction'). Rows whose project_status is still 'Under Review', 'Told To Contact Area Office', 'Received' or 'Application is Incomplete' at the extract date are dropped as censored, as are rows with a null resolution date.",
     "workflow": "modern"
    },
    {
     "country": "unknown",
-    "dataset": null,
+    "dataset": "ct-deep-spill-surface-water",
     "domain": "Modern factory",
     "id": "source-000319",
-    "next_action": "Stage discover",
-    "next_run_at": null,
+    "next_action": "Stage build: Construction/qualification failed: AssertionError \u00b7 next attempt 2026-12-13T04:30:20.191715+00:00",
+    "next_run_at": "2026-12-13T04:30:20.191715+00:00",
     "path": ".factory/pipeline.sqlite3",
-    "prediction_time": "",
-    "question": "",
-    "reason": "",
+    "prediction_time": "When the spill report is received at Date Reported Time Reported, before the final media-impact assessment. The current snapshot does not prove when Media Info was entered or finalized, so this is a retrospective prediction-time task.",
+    "question": "At the time a Connecticut spill incident is reported to CT DEEP, will the incident be recorded as affecting surface water?",
+    "reason": "Construction/qualification failed: AssertionError",
     "release_baseline": {},
     "release_splits": {},
     "sources": [],
-    "split_strategy": "",
-    "status": "discover",
-    "target": "",
+    "split_strategy": "Fixed chronological boundaries by date_reported_time_reported: train 1996-01-01 to 2015-12-31; eval 2016-01-01 to 2019-12-31; holdout 2020-01-01 to 2022-06-30. No embargo; each spill is an independent event.",
+    "status": "build",
+    "target": "Binary: 1 if the incident's mediainfo field contains 'Surface Water' (case-insensitive substring); 0 otherwise",
     "workflow": "modern"
    },
    {
     "country": "unknown",
-    "dataset": null,
+    "dataset": "england-dwelling-fire-casualty",
     "domain": "Modern factory",
     "id": "source-000320",
-    "next_action": "Stage discover",
-    "next_run_at": null,
+    "next_action": "Stage build: Construction/qualification failed: TermsEvidenceError \u00b7 next attempt 2026-12-13T04:47:17.643219+00:00",
+    "next_run_at": "2026-12-13T04:47:17.643219+00:00",
     "path": ".factory/pipeline.sqlite3",
-    "prediction_time": "",
-    "question": "",
-    "reason": "",
+    "prediction_time": "At the arrival of the first fire vehicle at the scene, after RESPONSE_TIME is known and before casualty, rescue, evacuation or damage outcomes are finalised.",
+    "question": "Will an attended primary dwelling fire in England involve at least one fire-related fatality or casualty, using only information observable at first-crew arrival?",
+    "reason": "Construction/qualification failed: TermsEvidenceError",
     "release_baseline": {},
     "release_splits": {},
     "sources": [],
-    "split_strategy": "",
-    "status": "discover",
-    "target": "",
+    "split_strategy": "Train FY2017/18\u2013FY2021/22; eval FY2022/23\u2013FY2023/24; holdout FY2024/25. Fixed chronological boundaries by FINANCIAL_YEAR; no shuffling; exclude partial FY2025/26 rows. No embargo: each row is an independent incident, features are contemporaneous with first-crew arrival, and no lagged or rolling target history is used.",
+    "status": "build",
+    "target": "1 if FATALITY_CASUALTY records at least one fire-related fatality or at least one casualty from the fire (the published variable combines fire-related fatalities with casualties in the fire, whether fire-related or not); 0 if it records none; rows with missing or unknown FATALITY_CASUALTY are excluded.",
     "workflow": "modern"
    },
    {
@@ -10092,12 +10150,12 @@
     "dataset": null,
     "domain": "Modern factory",
     "id": "source-000321",
-    "next_action": "Stage discover",
-    "next_run_at": null,
+    "next_action": "Stage discover: Model response is not JSON: Expecting value at line 1, column 1 \u00b7 next attempt 2026-12-13T04:46:13.534194+00:00",
+    "next_run_at": "2026-12-13T04:46:13.534194+00:00",
     "path": ".factory/pipeline.sqlite3",
     "prediction_time": "",
     "question": "",
-    "reason": "",
+    "reason": "Model response is not JSON: Expecting value at line 1, column 1",
     "release_baseline": {},
     "release_splits": {},
     "sources": [],
@@ -10510,6 +10568,63 @@
     "dataset": null,
     "domain": "Modern factory",
     "id": "source-000343",
+    "next_action": "Stage discover",
+    "next_run_at": null,
+    "path": ".factory/pipeline.sqlite3",
+    "prediction_time": "",
+    "question": "",
+    "reason": "",
+    "release_baseline": {},
+    "release_splits": {},
+    "sources": [],
+    "split_strategy": "",
+    "status": "discover",
+    "target": "",
+    "workflow": "modern"
+   },
+   {
+    "country": "unknown",
+    "dataset": null,
+    "domain": "Modern factory",
+    "id": "source-000344",
+    "next_action": "Stage discover",
+    "next_run_at": null,
+    "path": ".factory/pipeline.sqlite3",
+    "prediction_time": "",
+    "question": "",
+    "reason": "",
+    "release_baseline": {},
+    "release_splits": {},
+    "sources": [],
+    "split_strategy": "",
+    "status": "discover",
+    "target": "",
+    "workflow": "modern"
+   },
+   {
+    "country": "unknown",
+    "dataset": null,
+    "domain": "Modern factory",
+    "id": "source-000345",
+    "next_action": "Stage discover",
+    "next_run_at": null,
+    "path": ".factory/pipeline.sqlite3",
+    "prediction_time": "",
+    "question": "",
+    "reason": "",
+    "release_baseline": {},
+    "release_splits": {},
+    "sources": [],
+    "split_strategy": "",
+    "status": "discover",
+    "target": "",
+    "workflow": "modern"
+   },
+   {
+    "country": "unknown",
+    "dataset": null,
+    "domain": "Modern factory",
+    "id": "source-000346",
     "next_action": "Stage discover",
     "next_run_at": null,
     "path": ".factory/pipeline.sqlite3",
@@ -13992,7 +14107,7 @@
     "workflow": "legacy"
    },
    {
-    "age_hours": 872.5,
+    "age_hours": 873.5,
     "awaiting_operator": false,
     "baseline": {},
     "country": "IN",
@@ -14822,7 +14937,7 @@
     "workflow": "legacy"
    },
    {
-    "age_hours": 929.0,
+    "age_hours": 930.0,
     "awaiting_operator": false,
     "baseline": {},
     "country": "GB",
@@ -21104,7 +21219,7 @@
     "workflow": "legacy"
    },
    {
-    "age_hours": 1069.6,
+    "age_hours": 1070.6,
     "awaiting_operator": false,
     "baseline": {},
     "country": "CA",
@@ -25128,7 +25243,7 @@
     "workflow": "legacy"
    },
    {
-    "age_hours": 918.8,
+    "age_hours": 919.8,
     "awaiting_operator": false,
     "baseline": {},
     "country": "ZA",
@@ -25584,10 +25699,10 @@
     "failure_streak": 0,
     "id": "e80975eddd4a",
     "last_error": "",
-    "last_run_at": "2026-12-13T03:50:01.776770+00:00",
+    "last_run_at": "2026-12-13T04:50:02.153705+00:00",
     "last_status": "ok",
     "name": "scout-secondary-cleanup-sweep",
-    "next_run_at": "2026-12-13T04:00:00+00:00",
+    "next_run_at": "2026-12-13T05:00:00+00:00",
     "no_agent": true,
     "schedule": "*/10 * * * *"
    },
@@ -25668,10 +25783,10 @@
     "failure_streak": 0,
     "id": "4d8053a69ed2",
     "last_error": "",
-    "last_run_at": "2026-12-13T02:57:14.301272+00:00",
+    "last_run_at": "2026-12-13T03:57:19.760728+00:00",
     "last_status": "ok",
     "name": "scout-dashboard-refresh",
-    "next_run_at": "2026-12-13T04:50:00+00:00",
+    "next_run_at": "2026-12-13T05:50:00+00:00",
     "no_agent": true,
     "schedule": "50 * * * *"
    },
@@ -25680,10 +25795,10 @@
     "failure_streak": 0,
     "id": "ba4c8610edf8",
     "last_error": "",
-    "last_run_at": "2026-12-13T02:55:02.116030+00:00",
+    "last_run_at": "2026-12-13T03:55:01.504033+00:00",
     "last_status": "ok",
     "name": "scout-release-notify",
-    "next_run_at": "2026-12-13T03:55:00+00:00",
+    "next_run_at": "2026-12-13T04:55:00+00:00",
     "no_agent": true,
     "schedule": "55 * * * *"
    },
@@ -25728,10 +25843,10 @@
     "failure_streak": 0,
     "id": "07d6f8be3783",
     "last_error": "",
-    "last_run_at": "2026-12-13T03:46:51.859325+00:00",
+    "last_run_at": "2026-12-13T04:46:17.701857+00:00",
     "last_status": "ok",
     "name": "scout-factory-tick",
-    "next_run_at": "2026-12-13T03:48:00+00:00",
+    "next_run_at": "2026-12-13T04:48:00+00:00",
     "no_agent": true,
     "schedule": "* * * * *"
    },
@@ -25772,9 +25887,9 @@
     "schedule": "once at 2026-11-16 07:00"
    }
   ],
-  "updated_at": "2026-12-13T03:53:00.447817+00:00"
+  "updated_at": "2026-12-13T04:52:01.454949+00:00"
  },
- "generated_at": "2026-12-13T03:52:59+00:00",
+ "generated_at": "2026-12-13T04:52:52+00:00",
  "health": {
   "checks": {
    "ok": true,
@@ -25802,16 +25917,6 @@
   }
  },
  "history": [
-  {
-   "at": "2026-11-22T08:52:02+00:00",
-   "live": 2,
-   "published": 35,
-   "published_scope": "all_workflows",
-   "qualified": 0,
-   "sessions_7d": 282,
-   "tokens_7d": 32374820,
-   "workflow": "modern"
-  },
   {
    "at": "2026-11-22T09:52:04+00:00",
    "live": 2,
@@ -30800,6 +30905,16 @@
    "qualified": 0,
    "sessions_7d": 189,
    "tokens_7d": 33296353,
+   "workflow": "modern"
+  },
+  {
+   "at": "2026-12-13T04:52:52+00:00",
+   "live": 160,
+   "published": 46,
+   "published_scope": "all_workflows",
+   "qualified": 0,
+   "sessions_7d": 196,
+   "tokens_7d": 34671865,
    "workflow": "modern"
   }
  ],
@@ -36154,94 +36269,94 @@
      "id": "rw-61210371cf90-build-1",
      "ordinal": 1,
      "stage": "build",
-     "status": "running"
+     "status": "retry"
     },
     "created_at": "2026-12-12T19:56:01.777996+00:00",
     "dataset": "toronto-rentsafeto-elevator-decline",
     "id": "source-000317",
-    "next_run_at": "2026-12-13T03:47:21.796475+00:00",
+    "next_run_at": "2026-12-13T04:00:20.249137+00:00",
     "published_verified": false,
-    "running": true,
+    "running": false,
     "stage": "build",
-    "updated_at": "2026-12-13T03:46:51.796475+00:00"
+    "updated_at": "2026-12-13T03:59:20.249137+00:00"
    },
    {
     "attempt": {
-     "id": "rw-3c45f5bec432-discover-1",
+     "id": "rw-3c45f5bec432-build-1",
      "ordinal": 1,
-     "stage": "discover",
-     "status": "running"
+     "stage": "build",
+     "status": "retry"
     },
     "created_at": "2026-12-12T20:10:02.633552+00:00",
-    "dataset": null,
+    "dataset": "ny-con-application-withdrawal",
     "id": "source-000318",
-    "next_run_at": null,
+    "next_run_at": "2026-12-13T04:17:19.494996+00:00",
     "published_verified": false,
-    "running": true,
-    "stage": "discover",
-    "updated_at": "2026-12-12T20:10:02.633552+00:00"
+    "running": false,
+    "stage": "build",
+    "updated_at": "2026-12-13T04:16:19.494996+00:00"
    },
    {
     "attempt": {
-     "id": null,
-     "ordinal": null,
-     "stage": null,
-     "status": null
+     "id": "rw-48ba099976bd-build-1",
+     "ordinal": 1,
+     "stage": "build",
+     "status": "retry"
     },
     "created_at": "2026-12-12T20:26:01.980950+00:00",
-    "dataset": null,
+    "dataset": "ct-deep-spill-surface-water",
     "id": "source-000319",
-    "next_run_at": null,
+    "next_run_at": "2026-12-13T04:30:20.191715+00:00",
     "published_verified": false,
     "running": false,
-    "stage": "discover",
-    "updated_at": "2026-12-12T20:26:01.980950+00:00"
+    "stage": "build",
+    "updated_at": "2026-12-13T04:29:20.191715+00:00"
    },
    {
     "attempt": {
-     "id": null,
-     "ordinal": null,
-     "stage": null,
-     "status": null
+     "id": "rw-82cfbbfab9f8-build-1",
+     "ordinal": 1,
+     "stage": "build",
+     "status": "retry"
     },
     "created_at": "2026-12-12T20:42:01.729168+00:00",
-    "dataset": null,
+    "dataset": "england-dwelling-fire-casualty",
     "id": "source-000320",
-    "next_run_at": null,
+    "next_run_at": "2026-12-13T04:47:17.643219+00:00",
     "published_verified": false,
     "running": false,
-    "stage": "discover",
-    "updated_at": "2026-12-12T20:42:01.729168+00:00"
+    "stage": "build",
+    "updated_at": "2026-12-13T04:46:17.643219+00:00"
    },
    {
     "attempt": {
-     "id": null,
-     "ordinal": null,
-     "stage": null,
-     "status": null
+     "id": "rw-c138a7f7ff06-discover-1",
+     "ordinal": 1,
+     "stage": "discover",
+     "status": "retry"
     },
     "created_at": "2026-12-12T20:59:01.861339+00:00",
     "dataset": null,
     "id": "source-000321",
-    "next_run_at": null,
+    "next_run_at": "2026-12-13T04:46:13.534194+00:00",
     "published_verified": false,
     "running": false,
     "stage": "discover",
-    "updated_at": "2026-12-12T20:59:01.861339+00:00"
+    "updated_at": "2026-12-13T04:45:13.534194+00:00"
    },
    {
     "attempt": {
-     "id": null,
-     "ordinal": null,
-     "stage": null,
-     "status": null
+     "id": "rw-8d5cb31e1805-discover-1",
+     "ordinal": 1,
+     "stage": "discover",
+     "status": "running"
     },
     "created_at": "2026-12-12T21:19:02.052118+00:00",
     "dataset": null,
     "id": "source-000322",
     "next_run_at": null,
     "published_verified": false,
-    "running": false,
+    "running": true,
     "stage": "discover",
     "updated_at": "2026-12-12T21:19:02.052118+00:00"
    },
@@ -36580,27 +36695,75 @@
     "running": false,
     "stage": "discover",
     "updated_at": "2026-12-13T03:42:01.478776+00:00"
+   },
+   {
+    "attempt": {
+     "id": null,
+     "ordinal": null,
+     "stage": null,
+     "status": null
+    },
+    "created_at": "2026-12-13T03:59:01.522760+00:00",
+    "dataset": null,
+    "id": "source-000344",
+    "next_run_at": null,
+    "published_verified": false,
+    "running": false,
+    "stage": "discover",
+    "updated_at": "2026-12-13T03:59:01.522760+00:00"
+   },
+   {
+    "attempt": {
+     "id": null,
+     "ordinal": null,
+     "stage": null,
+     "status": null
+    },
+    "created_at": "2026-12-13T04:16:01.454907+00:00",
+    "dataset": null,
+    "id": "source-000345",
+    "next_run_at": null,
+    "published_verified": false,
+    "running": false,
+    "stage": "discover",
+    "updated_at": "2026-12-13T04:16:01.454907+00:00"
+   },
+   {
+    "attempt": {
+     "id": null,
+     "ordinal": null,
+     "stage": null,
+     "status": null
+    },
+    "created_at": "2026-12-13T04:29:01.792075+00:00",
+    "dataset": null,
+    "id": "source-000346",
+    "next_run_at": null,
+    "published_verified": false,
+    "running": false,
+    "stage": "discover",
+    "updated_at": "2026-12-13T04:29:01.792075+00:00"
    }
   ],
   "counts": {
-   "build": 117,
+   "build": 120,
    "deferred": 146,
    "discover": 39,
    "evaluate": 1,
    "published": 32,
    "rejected": 8
   },
-  "observed_at": "2026-12-13T03:52:59.033169+00:00",
+  "observed_at": "2026-12-13T04:52:52.317015+00:00",
   "source": ".factory/pipeline.sqlite3",
   "status": "ok"
  },
  "notices": [
-  "A research session is running: lock held for 350s by scout-research"
+  "A research session is running: lock held for 343s by scout-research"
  ],
  "panels": {
   "budget": {
    "age_minutes": 4.2,
-   "as_of": "2026-12-13T03:52:59+00:00",
+   "as_of": "2026-12-13T04:52:52+00:00",
    "expected": null,
    "note": null,
    "source": "scripts/research-budget.py --json",
@@ -36610,17 +36773,17 @@
   },
   "candidates": {
    "age_minutes": 4.2,
-   "as_of": "2026-12-13T03:52:59+00:00",
+   "as_of": "2026-12-13T04:52:52+00:00",
    "expected": null,
    "note": null,
    "source": "Modern factory",
    "stale": false,
    "status": "ok",
-   "value": 157
+   "value": 160
   },
   "releases": {
    "age_minutes": 4.2,
-   "as_of": "2026-12-13T03:52:59+00:00",
+   "as_of": "2026-12-13T04:52:52+00:00",
    "expected": null,
    "note": null,
    "source": "publication receipts and legacy manifests",
@@ -38547,24 +38710,24 @@
  },
  "resources": {
   "admission_accounting": {
-   "charged_eur": "27.84",
-   "completed_estimate_eur": "27.68",
-   "completed_jobs": 342,
-   "reserved_jobs": 1,
-   "retained_reservations_eur": "0.16"
+   "charged_eur": "28.00",
+   "completed_estimate_eur": "28.00",
+   "completed_jobs": 346,
+   "reserved_jobs": 0,
+   "retained_reservations_eur": "0"
   },
   "ceiling_eur": 40.0,
   "errors": [],
-  "eur_per_release": 1.3,
+  "eur_per_release": 1.31,
   "histogram": {
    "bins": [
     {
-     "count": 776,
+     "count": 777,
      "hi": 0.01,
      "lo": 0.001
     },
     {
-     "count": 133,
+     "count": 136,
      "hi": 0.02,
      "lo": 0.01
     },
@@ -38606,10 +38769,10 @@
    ],
    "max": 2.2448,
    "median": 0.0051,
-   "n": 1008,
+   "n": 1012,
    "p90": 0.0192,
    "ref_rate": 0.05868,
-   "total": 12.91
+   "total": 12.95
   },
   "jobs": [
    {
@@ -43449,6 +43612,18 @@
     "status": "deleted"
    },
    {
+    "created_at": "2026-12-13T04:05:49.220176+00:00",
+    "deleted_at": "2026-12-13T04:16:16.736310+00:00",
+    "eur": 0.05868,
+    "hours": 0.174,
+    "id": "rw-3c45f5bec432-build-1",
+    "location": "hel1",
+    "normalised_eur": 0.0102,
+    "rate_eur": 0.05868,
+    "server_type": "cpx32",
+    "status": "deleted"
+   },
+   {
     "created_at": "2026-11-13T19:49:02.258798+00:00",
     "deleted_at": "2026-11-13T20:00:16.883402+00:00",
     "eur": 0.05868,
@@ -44080,6 +44255,18 @@
     "id": "rw-47e3ade7290a-build-1",
     "location": "hel1",
     "normalised_eur": 0.0067,
+    "rate_eur": 0.05868,
+    "server_type": "cpx32",
+    "status": "deleted"
+   },
+   {
+    "created_at": "2026-12-13T04:20:39.086605+00:00",
+    "deleted_at": "2026-12-13T04:29:17.193737+00:00",
+    "eur": 0.05868,
+    "hours": 0.144,
+    "id": "rw-48ba099976bd-build-1",
+    "location": "hel1",
+    "normalised_eur": 0.0084,
     "rate_eur": 0.05868,
     "server_type": "cpx32",
     "status": "deleted"
@@ -44818,15 +45005,15 @@
    },
    {
     "created_at": "2026-12-13T03:45:54.926207+00:00",
-    "deleted_at": null,
-    "eur": null,
-    "hours": null,
+    "deleted_at": "2026-12-13T03:59:17.049314+00:00",
+    "eur": 0.05868,
+    "hours": 0.223,
     "id": "rw-61210371cf90-build-1",
     "location": "hel1",
-    "normalised_eur": null,
+    "normalised_eur": 0.0131,
     "rate_eur": 0.05868,
     "server_type": "cpx32",
-    "status": "running"
+    "status": "deleted"
    },
    {
     "created_at": "2026-12-12T07:29:56.178737+00:00",
@@ -46084,6 +46271,18 @@
     "id": "rw-8270610c8ee4-build-1",
     "location": "hel1",
     "normalised_eur": 0.0028,
+    "rate_eur": 0.05868,
+    "server_type": "cpx32",
+    "status": "deleted"
+   },
+   {
+    "created_at": "2026-12-13T04:34:07.033014+00:00",
+    "deleted_at": "2026-12-13T04:46:14.682189+00:00",
+    "eur": 0.05868,
+    "hours": 0.202,
+    "id": "rw-82cfbbfab9f8-build-1",
+    "location": "hel1",
+    "normalised_eur": 0.0119,
     "rate_eur": 0.05868,
     "server_type": "cpx32",
     "status": "deleted"
@@ -50721,19 +50920,19 @@
     "status": "deleted"
    }
   ],
-  "jobs_this_month": 342,
-  "jobs_total": 1009,
-  "lifetime_eur": 59.99,
+  "jobs_this_month": 346,
+  "jobs_total": 1012,
+  "lifetime_eur": 60.23,
   "live": {
-   "checked_at": "2026-12-13T03:57:10+00:00",
+   "checked_at": "2026-12-13T04:57:02+00:00",
    "error": null,
-   "primary_ips": 1,
-   "primary_ips_total": 1,
-   "servers": 1,
-   "servers_total": 1
+   "primary_ips": 0,
+   "primary_ips_total": 0,
+   "servers": 0,
+   "servers_total": 0
   },
-  "month_hours": 41.8,
-  "month_to_date": 20.3,
+  "month_hours": 42.5,
+  "month_to_date": 20.54,
   "months": [
    {
     "eur": 5.02,
@@ -50754,13 +50953,13 @@
     "month": "2026-11"
    },
    {
-    "eur": 20.3033,
-    "hours": 41.77,
-    "jobs": 342,
+    "eur": 20.538,
+    "hours": 42.51,
+    "jobs": 346,
     "month": "2026-12"
    }
   ],
-  "projected_month_eur": 48.42,
+  "projected_month_eur": 48.98,
   "release_reserve_eur": 5.0
  },
  "runtime": {
@@ -50789,13 +50988,13 @@
   "total": 1
  },
  "sites": {
-  "observed_at": "2026-12-13T03:50:01.022189+00:00",
+  "observed_at": "2026-12-13T04:50:00.956187+00:00",
   "releases": [
    {
     "bundle": "750ccc1319d7609547b1699b",
     "candidate": "source-000212",
     "dataset": "usda-secretarial-disaster-contiguous-upgrade",
-    "observed_at": "2026-12-13T03:50:01.266277+00:00",
+    "observed_at": "2026-12-13T04:50:01.179623+00:00",
     "plan_sha256": "ff369c0b90f45dc554f195daa7cf5984a0f9bd975467d8406c9836944829096a",
     "status": "complete",
     "version": "v-c8653ad597fc31da"
@@ -50804,7 +51003,7 @@
     "bundle": "6dae9cc95981da1fb8c2633c",
     "candidate": "source-000231",
     "dataset": "noaa-storm-events-tornado-ef2",
-    "observed_at": "2026-12-13T03:50:07.269001+00:00",
+    "observed_at": "2026-12-13T04:50:07.230153+00:00",
     "plan_sha256": "561317b781d0c14da77ecdb24617bf8adf9237b18589daaf8417c74d3baac869",
     "status": "complete",
     "version": "v-ad2053fc8667430c"
@@ -50813,7 +51012,7 @@
     "bundle": "240d05372e843594347b42a8",
     "candidate": "source-000225",
     "dataset": "nyc-street-pavement-below-7",
-    "observed_at": "2026-12-13T03:50:12.723899+00:00",
+    "observed_at": "2026-12-13T04:50:12.618655+00:00",
     "plan_sha256": "e99d511cc5c8f8865736e1b5bbc361eedb9959115e7aecd7e009bebae6dae525",
     "status": "complete",
     "version": "v-edf40adf831d1692"
@@ -50822,7 +51021,7 @@
     "bundle": "929ba89b779bba9f1049e9b5",
     "candidate": "source-000166",
     "dataset": "ofqual-new-vocational-qualification-takeup",
-    "observed_at": "2026-12-13T03:50:18.249587+00:00",
+    "observed_at": "2026-12-13T04:50:18.007289+00:00",
     "plan_sha256": "6a4cf4e4551ff7d626ac1347433c6427a32737d95917d82a9ac8569cbf4aecba",
     "status": "complete",
     "version": "v-23fe993b8e95d660"
@@ -50831,7 +51030,7 @@
     "bundle": "3adfb5e92ebc3912dc92da06",
     "candidate": "source-000028",
     "dataset": "nih-r01-competing-renewal",
-    "observed_at": "2026-12-13T03:50:23.857860+00:00",
+    "observed_at": "2026-12-13T04:50:23.773856+00:00",
     "plan_sha256": "12ba6ae878687c5728bcd8f337f3864677eeb5dc85ab64af3b9ad1c1adebd8e7",
     "status": "complete",
     "version": "v-a00c2ae77f5ae167"
@@ -50840,7 +51039,7 @@
     "bundle": "ee455cff3289ebee792dacaf",
     "candidate": "source-000204",
     "dataset": "bsee-offshore-complex-inc",
-    "observed_at": "2026-12-13T03:50:29.343965+00:00",
+    "observed_at": "2026-12-13T04:50:29.016004+00:00",
     "plan_sha256": "784124cf92e6c9e1fa13e5f67cc847a245872ddaeb84eeef7a751185b8d04ebe",
     "status": "complete",
     "version": "v-2e9876ad45fa36c0"
@@ -50849,7 +51048,7 @@
     "bundle": "865be7c258cc1c8bbacf7a0d",
     "candidate": "source-000215",
     "dataset": "fmcsa-new-carrier-crash-24m",
-    "observed_at": "2026-12-13T03:50:34.768690+00:00",
+    "observed_at": "2026-12-13T04:50:34.284262+00:00",
     "plan_sha256": "46ac413231a603755780597e332e217c92e346c3f0ece3d61be8f861378f813a",
     "status": "complete",
     "version": "v-1d5ca74e6ee24ae3"
@@ -50858,7 +51057,7 @@
     "bundle": "75064c96a02a21b244582680",
     "candidate": "source-000193",
     "dataset": "austin-animal-adoption-90d",
-    "observed_at": "2026-12-13T03:50:40.177645+00:00",
+    "observed_at": "2026-12-13T04:50:39.458717+00:00",
     "plan_sha256": "ba543540a5c8f55ca081b9568050ff4b19460b5df6785719b41b9191d6e38498",
     "status": "complete",
     "version": "v-eb8c4a5d01416b7a"
@@ -50867,7 +51066,7 @@
     "bundle": "59fa90fb2d0fa2ccde6f0e96",
     "candidate": "source-000199",
     "dataset": "fdic-de-novo-bank-failure-10y",
-    "observed_at": "2026-12-13T03:50:45.635537+00:00",
+    "observed_at": "2026-12-13T04:50:44.735739+00:00",
     "plan_sha256": "63dfec11122931fafbb6ac9696a34f1eab078e6b54a88e9221341e52b8e0ea40",
     "status": "complete",
     "version": "v-d76d516eaf95888d"
@@ -50876,7 +51075,7 @@
     "bundle": "09faf49600185faf5c636b38",
     "candidate": "source-000228",
     "dataset": "noaa-incidentnews-shoreline-cleanup",
-    "observed_at": "2026-12-13T03:50:51.322297+00:00",
+    "observed_at": "2026-12-13T04:50:50.127024+00:00",
     "plan_sha256": "22ddef63fae7d5ed66b76952ec72a0de1df9bc8f3be1dcad23b804405f3701e5",
     "status": "complete",
     "version": "v-9a379cf1c32da2fe"
@@ -50885,7 +51084,7 @@
     "bundle": "80b341ef2eae23ce196747ae",
     "candidate": "source-000194",
     "dataset": "ontario-spill-consequence",
-    "observed_at": "2026-12-13T03:50:56.904801+00:00",
+    "observed_at": "2026-12-13T04:50:55.255209+00:00",
     "plan_sha256": "df211444ed5fa6eaf38d1a018c80880f25605d1a7d1af219a1d0e7482a94dfcb",
     "status": "complete",
     "version": "v-76a7f3596fde4d9b"
@@ -50894,7 +51093,7 @@
     "bundle": "df2bb6464f35631d4e2413ce",
     "candidate": "source-000196",
     "dataset": "epa-icis-civil-penalty",
-    "observed_at": "2026-12-13T03:51:02.379942+00:00",
+    "observed_at": "2026-12-13T04:51:00.781688+00:00",
     "plan_sha256": "6b51544b4e6b047ae024bcf4997df956224ffd8526920c71f3a2b7a1a58d499a",
     "status": "complete",
     "version": "v-6c4bc1d6697f6334"
@@ -50903,7 +51102,7 @@
     "bundle": "722a4c64c78b0e7e7b669ebb",
     "candidate": "source-000127",
     "dataset": "ca-beach-advisory-duration",
-    "observed_at": "2026-12-13T03:51:07.939181+00:00",
+    "observed_at": "2026-12-13T04:51:06.002430+00:00",
     "plan_sha256": "acf34a2536f92c8ccbab55f46cfdfa4355b27d990ad94c6091058c9e4e6b1aae",
     "status": "complete",
     "version": "v-2cdf2a6e0df3956f"
@@ -50912,7 +51111,7 @@
     "bundle": "cefd3d3d41775a17aeee8fb4",
     "candidate": "source-000119",
     "dataset": "usgs-streamgage-record-survival",
-    "observed_at": "2026-12-13T03:51:13.404853+00:00",
+    "observed_at": "2026-12-13T04:51:11.321977+00:00",
     "plan_sha256": "dd4b7530f275e1cc4b9e81bf84ea4662e4090e551020f9a3992a9e6fe273dc88",
     "status": "complete",
     "version": "v-75d63061fc7d7395"
@@ -50921,7 +51120,7 @@
     "bundle": "d10e05f52d1eb74210a93b25",
     "candidate": "source-000107",
     "dataset": "sdwis-lcr-lead-action-level-next-period",
-    "observed_at": "2026-12-13T03:51:18.807247+00:00",
+    "observed_at": "2026-12-13T04:51:16.591565+00:00",
     "plan_sha256": "5c4e1d475d95b9909d6b850d653f8f23ac39566b3d28f4a007f8e0d92b686d64",
     "status": "complete",
     "version": "v-5917644e4c46057e"
@@ -50930,7 +51129,7 @@
     "bundle": "aa6a43f243713c68b0d35cb4",
     "candidate": "source-000099",
     "dataset": "fra-form54-hazmat-release",
-    "observed_at": "2026-12-13T03:51:24.420511+00:00",
+    "observed_at": "2026-12-13T04:51:21.839709+00:00",
     "plan_sha256": "20a77f8fbc5c6a21f9844d1befc0efcc15eb8a403fc82d8d16088b06356ac404",
     "status": "complete",
     "version": "v-c59d614ee9c4ce97"
@@ -50939,7 +51138,7 @@
     "bundle": "2e22aecc0868a441c362537c",
     "candidate": "source-000100",
     "dataset": "seattle-building-permit-completion",
-    "observed_at": "2026-12-13T03:51:29.911768+00:00",
+    "observed_at": "2026-12-13T04:51:27.077391+00:00",
     "plan_sha256": "091541b8ecd58e8e07653a2e15847f9108b77b26b3d15ffc1dc0cca082b1a101",
     "status": "complete",
     "version": "v-67a46c698fa813cc"
@@ -50948,7 +51147,7 @@
     "bundle": "ef18cc02f31026fc146f25a1",
     "candidate": "source-000096",
     "dataset": "faa-wildlife-strike-substantial-damage",
-    "observed_at": "2026-12-13T03:51:35.801615+00:00",
+    "observed_at": "2026-12-13T04:51:32.382833+00:00",
     "plan_sha256": "62f4c3450ae5c267889e21bccc409e4b8ad2f85327307c6281b9b46090b65939",
     "status": "complete",
     "version": "v-d654c9f4ddfcf60c"
@@ -50957,7 +51156,7 @@
     "bundle": "3ddd5f05944a2e3ef0e94845",
     "candidate": "source-000083",
     "dataset": "wser-effluent-exceedance",
-    "observed_at": "2026-12-13T03:51:41.359136+00:00",
+    "observed_at": "2026-12-13T04:51:37.857429+00:00",
     "plan_sha256": "edd78fa8ffe359c90aedb0d3b07c24a52da0967526cd80a80ea618101b09b9f1",
     "status": "complete",
     "version": "v-3ceae5479cda761c"
@@ -50966,7 +51165,7 @@
     "bundle": "b5fa95c50e2409546408cff8",
     "candidate": "source-000079",
     "dataset": "caa-fce-hpv-escalation",
-    "observed_at": "2026-12-13T03:51:46.765025+00:00",
+    "observed_at": "2026-12-13T04:51:42.971885+00:00",
     "plan_sha256": "f8e4e5f5e545adea1ba12a8ea1694e8d9ad6a77e4b1377f98ad59acd8b0339f3",
     "status": "complete",
     "version": "v-fd86cbb0bc96aaca"
@@ -50975,7 +51174,7 @@
     "bundle": "65eea01262c0af87a0d3e3e5",
     "candidate": "source-000072",
     "dataset": "sbir-phase1-to-phase2-conversion",
-    "observed_at": "2026-12-13T03:51:52.045227+00:00",
+    "observed_at": "2026-12-13T04:51:48.332436+00:00",
     "plan_sha256": "2319b30597850cff16acde54798c0da78f2e745173811e50c38e6a19b1446581",
     "status": "complete",
     "version": "v-0d2e623e604ecf78"
@@ -50984,7 +51183,7 @@
     "bundle": "b7089854fc5f1a64ee2c193d",
     "candidate": "source-000068",
     "dataset": "t100-new-route-survival",
-    "observed_at": "2026-12-13T03:51:57.498167+00:00",
+    "observed_at": "2026-12-13T04:51:53.548884+00:00",
     "plan_sha256": "1322a94c19e3f0a4429bb5a62163a1b844a6293f3b75de1057f1daeea35b62ec",
     "status": "complete",
     "version": "v-d32decf32c315be4"
@@ -50993,7 +51192,7 @@
     "bundle": "f04b3ab5e15416612113d2b3",
     "candidate": "source-000064",
     "dataset": "fda-510k-five-year-recall",
-    "observed_at": "2026-12-13T03:52:02.861519+00:00",
+    "observed_at": "2026-12-13T04:51:58.745509+00:00",
     "plan_sha256": "9e8aa019f25b2ef22940a67264e2731f2a091f3df555b22eac452450f31f9179",
     "status": "complete",
     "version": "v-68e59a5ac91ad404"
@@ -51002,7 +51201,7 @@
     "bundle": "d048da314724175dbae591e1",
     "candidate": "source-000055",
     "dataset": "phmsa-pipeline-penalty-reduction",
-    "observed_at": "2026-12-13T03:52:09.106647+00:00",
+    "observed_at": "2026-12-13T04:52:03.907154+00:00",
     "plan_sha256": "45cb9be15360c140ea105ab5e37da7a19b69ff2eb452c2e383707e8c836bbc67",
     "status": "complete",
     "version": "v-bbc08f68dbbd24b5"
@@ -51011,7 +51210,7 @@
     "bundle": "f175afd3bd06f87831ea4b1f",
     "candidate": "source-000053",
     "dataset": "eia861-reliability-deterioration",
-    "observed_at": "2026-12-13T03:52:14.405097+00:00",
+    "observed_at": "2026-12-13T04:52:09.157888+00:00",
     "plan_sha256": "9e1c126c48a44cb7169cad510d1a25bef9f7c26587268e879d7bcdc0d2444a80",
     "status": "complete",
     "version": "v-498e55482c3ed94b"
@@ -51020,7 +51219,7 @@
     "bundle": "dd8c337603c2079724163025",
     "candidate": "source-000048",
     "dataset": "fjc-civil-trial-36m",
-    "observed_at": "2026-12-13T03:52:19.786856+00:00",
+    "observed_at": "2026-12-13T04:52:14.875908+00:00",
     "plan_sha256": "a417c495c8e0b446593efed71268d8d474b1e8e42ab379059f27b8e4e5b4e0f4",
     "status": "complete",
     "version": "v-86c6129e8102da78"
@@ -51029,25 +51228,24 @@
     "bundle": "a82045f66d0b4ac89b1d1a8f",
     "candidate": "source-000039",
     "dataset": "lust-release-longterm-status",
-    "observed_at": "2026-12-13T03:52:25.065463+00:00",
+    "observed_at": "2026-12-13T04:52:20.383551+00:00",
     "plan_sha256": "4dbb7ba48081b0c062e43bdaed53d3d225fa1241fbfaaf1c0986c4c5270e7caf",
     "status": "complete",
     "version": "v-ce3ea7150377f6a6"
    },
    {
-    "bundle": "d33b55967abdaddb84894f91",
     "candidate": "source-000036",
     "dataset": "charity-register-five-year-exit",
-    "observed_at": "2026-12-13T03:52:30.560340+00:00",
-    "plan_sha256": "1ad2ed28fdca8f1a1855c7a6ea8dfe8e1b16975ea25cbf9efeeffe477fb1c465",
-    "status": "complete",
+    "error": "FactoryError",
+    "observed_at": "2026-12-13T04:52:25.604613+00:00",
+    "status": "failed",
     "version": "v-6e90da65ff14dfeb"
    },
    {
     "bundle": "806f6700153989ee79a9f7e9",
     "candidate": "source-000013",
     "dataset": "ucmr5-first-sample-pfas",
-    "observed_at": "2026-12-13T03:52:35.991475+00:00",
+    "observed_at": "2026-12-13T04:52:30.060455+00:00",
     "plan_sha256": "bd5a8cec7ba05247d49a4cebcee7854e6df04d9cab0d10101df353c6edebd066",
     "status": "complete",
     "version": "v-4a630108a6e75a6b"
@@ -51056,7 +51254,7 @@
     "bundle": "deabe31adbe25e1077f7e265",
     "candidate": "source-000018",
     "dataset": "cfpb-bank-account-monetary-relief",
-    "observed_at": "2026-12-13T03:52:41.628686+00:00",
+    "observed_at": "2026-12-13T04:52:35.478118+00:00",
     "plan_sha256": "f98790f4e560a3434e1200df39f5bcde386f7f3b6eb73b77ac001f6831b5f0d5",
     "status": "complete",
     "version": "v-fa7df05b0fd096d9"
@@ -51065,7 +51263,7 @@
     "bundle": "09ed4ea2b976cb86b65434d2",
     "candidate": "source-000020",
     "dataset": "nhtsa-pe-recall",
-    "observed_at": "2026-12-13T03:52:47.044584+00:00",
+    "observed_at": "2026-12-13T04:52:40.712101+00:00",
     "plan_sha256": "54691a14461a2423c77ba27b4533227d1083d95872d24e578628c7347ceeb088",
     "status": "complete",
     "version": "v-76d064ad7e164c41"
@@ -51074,12 +51272,12 @@
     "bundle": "8c565caf3073c8f556b7e49b",
     "candidate": "source-000024",
     "dataset": "fdic-bank-branch-closure",
-    "observed_at": "2026-12-13T03:52:52.383534+00:00",
+    "observed_at": "2026-12-13T04:52:46.126970+00:00",
     "plan_sha256": "dbda01cbedd3e22d0ba725abae347a0ff7b4a422b5d6195cee2f1522a760c0e8",
     "status": "complete",
     "version": "v-94c52a9299cf0424"
    }
   ],
-  "status": "ok"
+  "status": "failed"
  }
 }
