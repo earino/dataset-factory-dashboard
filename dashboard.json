@@ -1,6 +1,6 @@
 {
  "alarms": [
-  "Token use at 95% of the weekly ceiling",
+  "Token use at 96% of the weekly ceiling",
   "Local test suite failed on e023eee",
   "1 release(s) not fully verified"
  ],
@@ -19,24 +19,22 @@
   "decision": {
    "accounting_available": true,
    "allowance_usd": 30.0,
-   "allowed": false,
+   "allowed": true,
    "development_runs_last_7_days": 0,
    "development_token_exemption_active": false,
    "development_tokens_last_7_days": 0,
-   "moment": "2026-12-20T02:53:17.699399+00:00",
-   "normal_operation_runs_last_7_days": 307,
-   "normal_operation_runs_weighted_last_7_days": 307,
-   "normal_operation_tokens_last_7_days": 57102255,
+   "moment": "2026-12-20T03:53:26.147184+00:00",
+   "normal_operation_runs_last_7_days": 306,
+   "normal_operation_runs_weighted_last_7_days": 306,
+   "normal_operation_tokens_last_7_days": 57406399,
    "period_start": "2026-12-01T00:00:00+00:00",
    "pricing_available": false,
-   "reasons": [
-    "lock held for 307s by scout-research"
-   ],
+   "reasons": [],
    "research_cost_usd": null,
-   "research_tokens_last_7_days": 57102255,
-   "runs_last_7_days": 307,
-   "runs_weighted_last_7_days": 307,
-   "session_admission_weighted": 307,
+   "research_tokens_last_7_days": 57406399,
+   "runs_last_7_days": 306,
+   "runs_weighted_last_7_days": 306,
+   "session_admission_weighted": 306,
    "session_cap_per_week": 10000,
    "session_count_reset_at": null,
    "sessions_over_token_cap": 0,
@@ -67,13 +65,13 @@
      "pricing_available": false
     },
     "research": {
-     "calls": 5455,
+     "calls": 5519,
      "cost_status": [
       "unknown"
      ],
      "cost_usd": null,
-     "input_tokens": 63330613,
-     "output_tokens": 55889260,
+     "input_tokens": 64198106,
+     "output_tokens": 56578791,
      "pricing_available": false
     }
    },
@@ -86,8 +84,8 @@
  "candidates": {
   "countries": {},
   "counts": {
-   "build": 176,
-   "deferred": 228,
+   "build": 178,
+   "deferred": 229,
    "discover": 40,
    "published": 34,
    "rejected": 8
@@ -657,7 +655,7 @@
     "next_action": "Stage build: Construction Python does not parse at line 73, column 19: invalid syntax. Perhaps you forgot a comma? \u00b7 next attempt 2026-12-12T10:04:37.918011+00:00",
     "next_run_at": "2026-12-12T10:04:37.918011+00:00",
     "path": ".factory/pipeline.sqlite3",
-    "prediction_time": "End of the project's first reported operational year (field 'Year Operational'), using only attributes published for that project in the same vintage; no later-vintage information.",
+    "prediction_time": "End of the first reported operational year (Year Operational), using only attributes in the same current-vintage project record; historical-vintage availability is assumed, not proven.",
     "question": "Will a U.S. livestock anaerobic digester project that first reports operation in year Y still be operating five years later?",
     "reason": "Construction Python does not parse at line 73, column 19: invalid syntax. Perhaps you forgot a comma?",
     "release_baseline": {},
@@ -4240,15 +4238,53 @@
    },
    {
     "country": "unknown",
-    "dataset": null,
+    "dataset": "sec-ncen-fund-series-termination",
     "domain": "Modern factory",
     "id": "source-000486",
-    "next_action": "Stage discover",
-    "next_run_at": null,
+    "next_action": "Stage build: Construction/qualification failed: TermsEvidenceError \u00b7 next attempt 2026-12-20T03:08:20.273009+00:00",
+    "next_run_at": "2026-12-20T03:08:20.273009+00:00",
+    "path": ".factory/pipeline.sqlite3",
+    "prediction_time": "The actual SUBMISSION.FILING_DATE of the series first annual N-CEN, normally after REPORT_ENDING_PERIOD; every feature comes from that base filing. No later filing is used for features.",
+    "question": "Will a newly launched U.S. registered fund series be terminated \u2014 wound up, or merged out of existence as a legal series \u2014 within three years of its first annual report?",
+    "reason": "Construction/qualification failed: TermsEvidenceError",
+    "release_baseline": {},
+    "release_splits": {},
+    "sources": [],
+    "split_strategy": "Fixed chronological boundaries on the base fiscal year end, one row per series: train = REPORT_ENDING_PERIOD in 2019-01-01..2020-12-31; eval = 2021-01-01..2021-12-31; holdout = 2022-01-01..2022-12-31. No embargo is applied: each row is a distinct fund series, no feature uses post-launch information, and a series can only be launched once, so no series appears in two splits. The three splits' 36-month outcome windows overlap in calendar time (train 2020-2023, holdout 2022-2025), which means they share macro conditions; that is not cross-row leakage and is stated rather than corrected.",
+    "status": "build",
+    "target": "1 if the series either (a) appears in a TERMINATED_ORGANIZATION row of a later N-CEN filing by the same registrant CIK with a matching SERIES_ID and a TERMINATION_DATE falling within 36 months after the base REPORT_ENDING_PERIOD, or (b) is absent from FUND_REPORTED_INFO in every later N-CEN filing by that registrant CIK whose REPORT_ENDING_PERIOD falls inside that 36-month window, while the registrant filed at least one such report; 0 if the series is still reported in the registrant's latest N-CEN filing dated on or before base REPORT_ENDING_PERIOD plus 36 months. Rows for series whose registrant filed no N-CEN covering the window are dropped rather than labelled.",
+    "workflow": "modern"
+   },
+   {
+    "country": "unknown",
+    "dataset": "cefas-shellfish-ecoli-nextyear-breach",
+    "domain": "Modern factory",
+    "id": "source-000487",
+    "next_action": "Stage build: Unexpected source file: publisher-terms.snapshot; keep data off Scout \u00b7 next attempt 2026-12-20T03:26:32.885235+00:00",
+    "next_run_at": "2026-12-20T03:26:32.885235+00:00",
+    "path": ".factory/pipeline.sqlite3",
+    "prediction_time": "Close of 31 December Y, after all parsed samples dated on or before 31 December Y are recorded and before any sample from Y plus one is used.",
+    "question": "At the close of a calendar year, will this representative monitoring point (RMP) record at least one E. coli result above 4,600 per 100 g of shellfish flesh during the following calendar year?",
+    "reason": "Unexpected source file: publisher-terms.snapshot; keep data off Scout",
+    "release_baseline": {},
+    "release_splits": {},
+    "sources": [],
+    "split_strategy": "Frozen chronological boundaries on the label year Y: train Y in 2004-2015, eval Y in 2016-2019, holdout Y in 2020-2024. No feature embargo is needed because every feature is truncated at 31 December Y and the label uses only year Y+1; Y=2025 is excluded because year 2026 sampling was still open at extract time. Rows are never shuffled across boundaries, and no RMP-year is moved between splits after freezing.",
+    "status": "build",
+    "target": "Binary: 1 if any E. coli result at the same RMP in calendar year Y+1 is strictly greater than 4,600 per 100 g; 0 if the RMP has at least one result in Y+1 and none exceeds 4,600. RMP-years with no result in Y+1 are dropped, not labelled 0. Censored results reported as '< 18' are treated as below threshold.",
+    "workflow": "modern"
+   },
+   {
+    "country": "unknown",
+    "dataset": null,
+    "domain": "Modern factory",
+    "id": "source-000489",
+    "next_action": "Stage discover: Model invocation failed: {\"exit_code\": 1, \"elapsed_seconds\": 688.591, \"parser_error\": [], \"diagnostic\": \"\\nsession_id: [opaque-value]\\n\", \"response_diagnostic\": \"\\u26a0\\ufe0f **Response Stopped \\u2014 Repetition Detected**\\n\\nThe model fell \u00b7 next attempt 2026-12-20T03:51:39.206364+00:00",
+    "next_run_at": "2026-12-20T03:51:39.206364+00:00",
     "path": ".factory/pipeline.sqlite3",
     "prediction_time": "",
     "question": "",
-    "reason": "",
+    "reason": "Model invocation failed: {\"exit_code\": 1, \"elapsed_seconds\": 688.591, \"parser_error\": [], \"diagnostic\": \"\\nsession_id: [opaque-value]\\n\", \"response_diagnostic\": \"\\u26a0\\ufe0f **Response Stopped \\u2014 Repetition Detected**\\n\\nThe model fell",
     "release_baseline": {},
     "release_splits": {},
     "sources": [],
@@ -9834,7 +9870,7 @@
     "next_action": "Stage build: Construction Python does not parse at line 73, column 19: invalid syntax. Perhaps you forgot a comma? \u00b7 next attempt 2026-12-12T10:04:37.918011+00:00",
     "next_run_at": "2026-12-12T10:04:37.918011+00:00",
     "path": ".factory/pipeline.sqlite3",
-    "prediction_time": "End of the project's first reported operational year (field 'Year Operational'), using only attributes published for that project in the same vintage; no later-vintage information.",
+    "prediction_time": "End of the first reported operational year (Year Operational), using only attributes in the same current-vintage project record; historical-vintage availability is assumed, not proven.",
     "question": "Will a U.S. livestock anaerobic digester project that first reports operation in year Y still be operating five years later?",
     "reason": "Construction Python does not parse at line 73, column 19: invalid syntax. Perhaps you forgot a comma?",
     "release_baseline": {},
@@ -14327,15 +14363,72 @@
    },
    {
     "country": "unknown",
-    "dataset": null,
+    "dataset": "sec-ncen-fund-series-termination",
     "domain": "Modern factory",
     "id": "source-000486",
-    "next_action": "Stage discover",
+    "next_action": "Stage build: Construction/qualification failed: TermsEvidenceError \u00b7 next attempt 2026-12-20T03:08:20.273009+00:00",
+    "next_run_at": "2026-12-20T03:08:20.273009+00:00",
+    "path": ".factory/pipeline.sqlite3",
+    "prediction_time": "The actual SUBMISSION.FILING_DATE of the series first annual N-CEN, normally after REPORT_ENDING_PERIOD; every feature comes from that base filing. No later filing is used for features.",
+    "question": "Will a newly launched U.S. registered fund series be terminated \u2014 wound up, or merged out of existence as a legal series \u2014 within three years of its first annual report?",
+    "reason": "Construction/qualification failed: TermsEvidenceError",
+    "release_baseline": {},
+    "release_splits": {},
+    "sources": [],
+    "split_strategy": "Fixed chronological boundaries on the base fiscal year end, one row per series: train = REPORT_ENDING_PERIOD in 2019-01-01..2020-12-31; eval = 2021-01-01..2021-12-31; holdout = 2022-01-01..2022-12-31. No embargo is applied: each row is a distinct fund series, no feature uses post-launch information, and a series can only be launched once, so no series appears in two splits. The three splits' 36-month outcome windows overlap in calendar time (train 2020-2023, holdout 2022-2025), which means they share macro conditions; that is not cross-row leakage and is stated rather than corrected.",
+    "status": "build",
+    "target": "1 if the series either (a) appears in a TERMINATED_ORGANIZATION row of a later N-CEN filing by the same registrant CIK with a matching SERIES_ID and a TERMINATION_DATE falling within 36 months after the base REPORT_ENDING_PERIOD, or (b) is absent from FUND_REPORTED_INFO in every later N-CEN filing by that registrant CIK whose REPORT_ENDING_PERIOD falls inside that 36-month window, while the registrant filed at least one such report; 0 if the series is still reported in the registrant's latest N-CEN filing dated on or before base REPORT_ENDING_PERIOD plus 36 months. Rows for series whose registrant filed no N-CEN covering the window are dropped rather than labelled.",
+    "workflow": "modern"
+   },
+   {
+    "country": "unknown",
+    "dataset": "cefas-shellfish-ecoli-nextyear-breach",
+    "domain": "Modern factory",
+    "id": "source-000487",
+    "next_action": "Stage build: Unexpected source file: publisher-terms.snapshot; keep data off Scout \u00b7 next attempt 2026-12-20T03:26:32.885235+00:00",
+    "next_run_at": "2026-12-20T03:26:32.885235+00:00",
+    "path": ".factory/pipeline.sqlite3",
+    "prediction_time": "Close of 31 December Y, after all parsed samples dated on or before 31 December Y are recorded and before any sample from Y plus one is used.",
+    "question": "At the close of a calendar year, will this representative monitoring point (RMP) record at least one E. coli result above 4,600 per 100 g of shellfish flesh during the following calendar year?",
+    "reason": "Unexpected source file: publisher-terms.snapshot; keep data off Scout",
+    "release_baseline": {},
+    "release_splits": {},
+    "sources": [],
+    "split_strategy": "Frozen chronological boundaries on the label year Y: train Y in 2004-2015, eval Y in 2016-2019, holdout Y in 2020-2024. No feature embargo is needed because every feature is truncated at 31 December Y and the label uses only year Y+1; Y=2025 is excluded because year 2026 sampling was still open at extract time. Rows are never shuffled across boundaries, and no RMP-year is moved between splits after freezing.",
+    "status": "build",
+    "target": "Binary: 1 if any E. coli result at the same RMP in calendar year Y+1 is strictly greater than 4,600 per 100 g; 0 if the RMP has at least one result in Y+1 and none exceeds 4,600. RMP-years with no result in Y+1 are dropped, not labelled 0. Censored results reported as '< 18' are treated as below threshold.",
+    "workflow": "modern"
+   },
+   {
+    "country": "unknown",
+    "dataset": null,
+    "domain": "Modern factory",
+    "id": "source-000488",
+    "next_action": "Stage deferred: Source selection reached a defensible task but failed the rights check. The City of Chicago Socrata portal publishes both tables needed (311 'Vacant and Abandoned Buildings' reports, table 7nii-7srd, 65,119 rows, 2010-2018, official provena",
     "next_run_at": null,
     "path": ".factory/pipeline.sqlite3",
     "prediction_time": "",
     "question": "",
-    "reason": "",
+    "reason": "Source selection reached a defensible task but failed the rights check. The City of Chicago Socrata portal publishes both tables needed (311 'Vacant and Abandoned Buildings' reports, table 7nii-7srd, 65,119 rows, 2010-2018, official provena",
+    "release_baseline": {},
+    "release_splits": {},
+    "sources": [],
+    "split_strategy": "",
+    "status": "deferred",
+    "target": "",
+    "workflow": "modern"
+   },
+   {
+    "country": "unknown",
+    "dataset": null,
+    "domain": "Modern factory",
+    "id": "source-000489",
+    "next_action": "Stage discover: Model invocation failed: {\"exit_code\": 1, \"elapsed_seconds\": 688.591, \"parser_error\": [], \"diagnostic\": \"\\nsession_id: [opaque-value]\\n\", \"response_diagnostic\": \"\\u26a0\\ufe0f **Response Stopped \\u2014 Repetition Detected**\\n\\nThe model fell \u00b7 next attempt 2026-12-20T03:51:39.206364+00:00",
+    "next_run_at": "2026-12-20T03:51:39.206364+00:00",
+    "path": ".factory/pipeline.sqlite3",
+    "prediction_time": "",
+    "question": "",
+    "reason": "Model invocation failed: {\"exit_code\": 1, \"elapsed_seconds\": 688.591, \"parser_error\": [], \"diagnostic\": \"\\nsession_id: [opaque-value]\\n\", \"response_diagnostic\": \"\\u26a0\\ufe0f **Response Stopped \\u2014 Repetition Detected**\\n\\nThe model fell",
     "release_baseline": {},
     "release_splits": {},
     "sources": [],
@@ -17812,7 +17905,7 @@
     "workflow": "legacy"
    },
    {
-    "age_hours": 1039.6,
+    "age_hours": 1040.6,
     "awaiting_operator": false,
     "baseline": {},
     "country": "IN",
@@ -18642,7 +18735,7 @@
     "workflow": "legacy"
    },
    {
-    "age_hours": 1096.0,
+    "age_hours": 1097.0,
     "awaiting_operator": false,
     "baseline": {},
     "country": "GB",
@@ -24924,7 +25017,7 @@
     "workflow": "legacy"
    },
    {
-    "age_hours": 1236.6,
+    "age_hours": 1237.6,
     "awaiting_operator": false,
     "baseline": {},
     "country": "CA",
@@ -28948,7 +29041,7 @@
     "workflow": "legacy"
    },
    {
-    "age_hours": 1085.8,
+    "age_hours": 1086.8,
     "awaiting_operator": false,
     "baseline": {},
     "country": "ZA",
@@ -29488,10 +29581,10 @@
     "failure_streak": 0,
     "id": "4d8053a69ed2",
     "last_error": "",
-    "last_run_at": "2026-12-20T01:58:04.020755+00:00",
+    "last_run_at": "2026-12-20T02:57:38.594390+00:00",
     "last_status": "ok",
     "name": "scout-dashboard-refresh",
-    "next_run_at": "2026-12-20T03:50:00+00:00",
+    "next_run_at": "2026-12-20T04:50:00+00:00",
     "no_agent": true,
     "schedule": "50 * * * *"
    },
@@ -29500,10 +29593,10 @@
     "failure_streak": 0,
     "id": "ba4c8610edf8",
     "last_error": "",
-    "last_run_at": "2026-12-20T01:55:00.872924+00:00",
+    "last_run_at": "2026-12-20T02:55:01.628454+00:00",
     "last_status": "ok",
     "name": "scout-release-notify",
-    "next_run_at": "2026-12-20T02:55:00+00:00",
+    "next_run_at": "2026-12-20T03:55:00+00:00",
     "no_agent": true,
     "schedule": "55 * * * *"
    },
@@ -29548,10 +29641,10 @@
     "failure_streak": 0,
     "id": "07d6f8be3783",
     "last_error": "",
-    "last_run_at": "2026-12-20T02:47:14.461197+00:00",
+    "last_run_at": "2026-12-20T03:50:39.265195+00:00",
     "last_status": "ok",
     "name": "scout-factory-tick",
-    "next_run_at": "2026-12-20T02:49:00+00:00",
+    "next_run_at": "2026-12-20T03:52:00+00:00",
     "no_agent": true,
     "schedule": "* * * * *"
    },
@@ -29592,9 +29685,9 @@
     "schedule": "once at 2026-11-16 07:00"
    }
   ],
-  "updated_at": "2026-12-20T02:53:01.349702+00:00"
+  "updated_at": "2026-12-20T03:53:00.603553+00:00"
  },
- "generated_at": "2026-12-20T02:53:16+00:00",
+ "generated_at": "2026-12-20T03:53:24+00:00",
  "health": {
   "checks": {
    "ok": true,
@@ -29622,16 +29715,6 @@
   }
  },
  "history": [
-  {
-   "at": "2026-11-29T06:52:04+00:00",
-   "live": 2,
-   "published": 35,
-   "published_scope": "all_workflows",
-   "qualified": 0,
-   "sessions_7d": 4,
-   "tokens_7d": 470173,
-   "workflow": "modern"
-  },
   {
    "at": "2026-11-29T07:51:59+00:00",
    "live": 2,
@@ -34621,6 +34704,16 @@
    "sessions_7d": 307,
    "tokens_7d": 57102255,
    "workflow": "modern"
+  },
+  {
+   "at": "2026-12-20T03:53:24+00:00",
+   "live": 218,
+   "published": 48,
+   "published_scope": "all_workflows",
+   "qualified": 0,
+   "sessions_7d": 306,
+   "tokens_7d": 57406399,
+   "workflow": "modern"
   }
  ],
  "modern": {
@@ -38924,19 +39017,19 @@
    },
    {
     "attempt": {
-     "id": "rw-27c8659958f9-build-1",
-     "ordinal": 1,
+     "id": "rw-27c8659958f9-build-2",
+     "ordinal": 2,
      "stage": "build",
-     "status": "retry"
+     "status": "running"
     },
     "created_at": "2026-12-11T17:51:02.063240+00:00",
     "dataset": "epa-agstar-digester-5yr-survival",
     "id": "source-000251",
     "next_run_at": "2026-12-12T10:04:37.918011+00:00",
     "published_verified": false,
-    "running": false,
+    "running": true,
     "stage": "build",
-    "updated_at": "2026-12-12T10:03:37.918011+00:00"
+    "updated_at": "2026-12-20T03:52:23.090819+00:00"
    },
    {
     "attempt": {
@@ -42693,39 +42786,85 @@
    },
    {
     "attempt": {
-     "id": "rw-0ce87d005b55-discover-1",
+     "id": "rw-0ce87d005b55-build-1",
      "ordinal": 1,
-     "stage": "discover",
-     "status": "running"
+     "stage": "build",
+     "status": "retry"
     },
     "created_at": "2026-12-20T02:43:02.328072+00:00",
-    "dataset": null,
+    "dataset": "sec-ncen-fund-series-termination",
     "id": "source-000486",
+    "next_run_at": "2026-12-20T03:08:20.273009+00:00",
+    "published_verified": false,
+    "running": false,
+    "stage": "build",
+    "updated_at": "2026-12-20T03:07:20.273009+00:00"
+   },
+   {
+    "attempt": {
+     "id": "rw-d2dcc09f3439-build-1",
+     "ordinal": 1,
+     "stage": "build",
+     "status": "retry"
+    },
+    "created_at": "2026-12-20T03:01:01.616386+00:00",
+    "dataset": "cefas-shellfish-ecoli-nextyear-breach",
+    "id": "source-000487",
+    "next_run_at": "2026-12-20T03:26:32.885235+00:00",
+    "published_verified": false,
+    "running": false,
+    "stage": "build",
+    "updated_at": "2026-12-20T03:25:32.885235+00:00"
+   },
+   {
+    "attempt": {
+     "id": "rw-6d88356ad57b-discover-1",
+     "ordinal": 1,
+     "stage": "discover",
+     "status": "defer"
+    },
+    "created_at": "2026-12-20T03:22:01.730086+00:00",
+    "dataset": null,
+    "id": "source-000488",
     "next_run_at": null,
     "published_verified": false,
-    "running": true,
+    "running": false,
+    "stage": "deferred",
+    "updated_at": "2026-12-20T03:38:52.731558+00:00"
+   },
+   {
+    "attempt": {
+     "id": "rw-64903853f58e-discover-1",
+     "ordinal": 1,
+     "stage": "discover",
+     "status": "retry"
+    },
+    "created_at": "2026-12-20T03:39:01.546704+00:00",
+    "dataset": null,
+    "id": "source-000489",
+    "next_run_at": "2026-12-20T03:51:39.206364+00:00",
+    "published_verified": false,
+    "running": false,
     "stage": "discover",
-    "updated_at": "2026-12-20T02:43:02.328072+00:00"
+    "updated_at": "2026-12-20T03:50:39.206364+00:00"
    }
   ],
   "counts": {
-   "build": 176,
-   "deferred": 228,
+   "build": 178,
+   "deferred": 229,
    "discover": 40,
    "published": 34,
    "rejected": 8
   },
-  "observed_at": "2026-12-20T02:53:16.385384+00:00",
+  "observed_at": "2026-12-20T03:53:24.837969+00:00",
   "source": ".factory/pipeline.sqlite3",
   "status": "ok"
  },
- "notices": [
-  "A research session is running: lock held for 307s by scout-research"
- ],
+ "notices": [],
  "panels": {
   "budget": {
    "age_minutes": 4.1,
-   "as_of": "2026-12-20T02:53:16+00:00",
+   "as_of": "2026-12-20T03:53:24+00:00",
    "expected": null,
    "note": null,
    "source": "scripts/research-budget.py --json",
@@ -42735,17 +42874,17 @@
   },
   "candidates": {
    "age_minutes": 4.1,
-   "as_of": "2026-12-20T02:53:16+00:00",
+   "as_of": "2026-12-20T03:53:24+00:00",
    "expected": null,
    "note": null,
    "source": "Modern factory",
    "stale": false,
    "status": "ok",
-   "value": 216
+   "value": 218
   },
   "releases": {
    "age_minutes": 4.1,
-   "as_of": "2026-12-20T02:53:16+00:00",
+   "as_of": "2026-12-20T03:53:24+00:00",
    "expected": null,
    "note": null,
    "source": "publication receipts and legacy manifests",
@@ -44738,9 +44877,9 @@
  },
  "resources": {
   "admission_accounting": {
-   "charged_eur": "36.80",
-   "completed_estimate_eur": "36.80",
-   "completed_jobs": 456,
+   "charged_eur": "36.96",
+   "completed_estimate_eur": "36.96",
+   "completed_jobs": 458,
    "reserved_jobs": 0,
    "retained_reservations_eur": "0"
   },
@@ -44750,7 +44889,7 @@
   "histogram": {
    "bins": [
     {
-     "count": 862,
+     "count": 864,
      "hi": 0.01,
      "lo": 0.001
     },
@@ -44797,10 +44936,10 @@
    ],
    "max": 2.2448,
    "median": 0.0049,
-   "n": 1122,
+   "n": 1124,
    "p90": 0.0176,
    "ref_rate": 0.05868,
-   "total": 13.65
+   "total": 13.66
   },
   "jobs": [
    {
@@ -47768,6 +47907,18 @@
     "status": "deleted"
    },
    {
+    "created_at": "2026-12-20T03:05:04.711172+00:00",
+    "deleted_at": "2026-12-20T03:07:17.388237+00:00",
+    "eur": 0.05868,
+    "hours": 0.037,
+    "id": "rw-0ce87d005b55-build-1",
+    "location": "hel1",
+    "normalised_eur": 0.0022,
+    "rate_eur": 0.05868,
+    "server_type": "cpx32",
+    "status": "deleted"
+   },
+   {
     "created_at": "2026-12-12T15:53:19.623798+00:00",
     "deleted_at": "2026-12-12T15:56:17.288464+00:00",
     "eur": 0.05868,
@@ -48783,6 +48934,18 @@
     "id": "rw-27aa8fbe2623-build-1",
     "location": "hel1",
     "normalised_eur": 0.0101,
+    "rate_eur": 0.05868,
+    "server_type": "cpx32",
+    "status": "deleted"
+   },
+   {
+    "created_at": "2026-12-20T03:52:23.096134+00:00",
+    "deleted_at": "2026-12-20T03:57:20.562221+00:00",
+    "eur": 0.05868,
+    "hours": 0.083,
+    "id": "rw-27c8659958f9-build-2",
+    "location": "hel1",
+    "normalised_eur": 0.0049,
     "rate_eur": 0.05868,
     "server_type": "cpx32",
     "status": "deleted"
@@ -58268,19 +58431,19 @@
     "status": "deleted"
    }
   ],
-  "jobs_this_month": 456,
-  "jobs_total": 1122,
-  "lifetime_eur": 66.68,
+  "jobs_this_month": 458,
+  "jobs_total": 1124,
+  "lifetime_eur": 66.8,
   "live": {
-   "checked_at": "2026-12-20T02:57:24+00:00",
+   "checked_at": "2026-12-20T03:57:31+00:00",
    "error": null,
    "primary_ips": 0,
    "primary_ips_total": 0,
    "servers": 0,
    "servers_total": 0
   },
-  "month_hours": 54.4,
-  "month_to_date": 26.99,
+  "month_hours": 54.5,
+  "month_to_date": 27.11,
   "months": [
    {
     "eur": 5.02,
@@ -58301,13 +58464,13 @@
     "month": "2026-11"
    },
    {
-    "eur": 26.9928,
-    "hours": 54.4,
-    "jobs": 456,
+    "eur": 27.1102,
+    "hours": 54.52,
+    "jobs": 458,
     "month": "2026-12"
    }
   ],
-  "projected_month_eur": 41.84,
+  "projected_month_eur": 42.02,
   "release_reserve_eur": 5.0
  },
  "runtime": {
@@ -58336,13 +58499,13 @@
   "total": 1
  },
  "sites": {
-  "observed_at": "2026-12-20T02:50:01.627497+00:00",
+  "observed_at": "2026-12-20T03:50:01.170333+00:00",
   "releases": [
    {
     "bundle": "bbb4902cfbbd74682aad788f",
     "candidate": "source-000186",
     "dataset": "aphis-awa-next-routine-violation",
-    "observed_at": "2026-12-20T02:50:02.025324+00:00",
+    "observed_at": "2026-12-20T03:50:01.471937+00:00",
     "plan_sha256": "f676c4b689b4227577c24446e17708367c6bdc1e130a838b9df169814c47d1af",
     "status": "complete",
     "version": "v-c403a5178239279b"
@@ -58351,7 +58514,7 @@
     "bundle": "0bcf0e473bf9bcb36653b3f2",
     "candidate": "source-000335",
     "dataset": "ca-water-rights-inspection-violations",
-    "observed_at": "2026-12-20T02:50:08.061945+00:00",
+    "observed_at": "2026-12-20T03:50:08.505045+00:00",
     "plan_sha256": "415aedaf5ea3a3ce91ec2dff219016a6dd6627194f4caf199db3b3dabd723f07",
     "status": "complete",
     "version": "v-97e87fd81ab777d5"
@@ -58360,7 +58523,7 @@
     "bundle": "750ccc1319d7609547b1699b",
     "candidate": "source-000212",
     "dataset": "usda-secretarial-disaster-contiguous-upgrade",
-    "observed_at": "2026-12-20T02:50:13.726590+00:00",
+    "observed_at": "2026-12-20T03:50:14.466663+00:00",
     "plan_sha256": "ff369c0b90f45dc554f195daa7cf5984a0f9bd975467d8406c9836944829096a",
     "status": "complete",
     "version": "v-c8653ad597fc31da"
@@ -58369,7 +58532,7 @@
     "bundle": "6dae9cc95981da1fb8c2633c",
     "candidate": "source-000231",
     "dataset": "noaa-storm-events-tornado-ef2",
-    "observed_at": "2026-12-20T02:50:19.241445+00:00",
+    "observed_at": "2026-12-20T03:50:20.267168+00:00",
     "plan_sha256": "561317b781d0c14da77ecdb24617bf8adf9237b18589daaf8417c74d3baac869",
     "status": "complete",
     "version": "v-ad2053fc8667430c"
@@ -58378,7 +58541,7 @@
     "bundle": "240d05372e843594347b42a8",
     "candidate": "source-000225",
     "dataset": "nyc-street-pavement-below-7",
-    "observed_at": "2026-12-20T02:50:24.940136+00:00",
+    "observed_at": "2026-12-20T03:50:26.009279+00:00",
     "plan_sha256": "e99d511cc5c8f8865736e1b5bbc361eedb9959115e7aecd7e009bebae6dae525",
     "status": "complete",
     "version": "v-edf40adf831d1692"
@@ -58387,7 +58550,7 @@
     "bundle": "929ba89b779bba9f1049e9b5",
     "candidate": "source-000166",
     "dataset": "ofqual-new-vocational-qualification-takeup",
-    "observed_at": "2026-12-20T02:50:30.445722+00:00",
+    "observed_at": "2026-12-20T03:50:31.729169+00:00",
     "plan_sha256": "6a4cf4e4551ff7d626ac1347433c6427a32737d95917d82a9ac8569cbf4aecba",
     "status": "complete",
     "version": "v-23fe993b8e95d660"
@@ -58396,7 +58559,7 @@
     "bundle": "3adfb5e92ebc3912dc92da06",
     "candidate": "source-000028",
     "dataset": "nih-r01-competing-renewal",
-    "observed_at": "2026-12-20T02:50:36.166762+00:00",
+    "observed_at": "2026-12-20T03:50:37.945033+00:00",
     "plan_sha256": "12ba6ae878687c5728bcd8f337f3864677eeb5dc85ab64af3b9ad1c1adebd8e7",
     "status": "complete",
     "version": "v-a00c2ae77f5ae167"
@@ -58405,7 +58568,7 @@
     "bundle": "ee455cff3289ebee792dacaf",
     "candidate": "source-000204",
     "dataset": "bsee-offshore-complex-inc",
-    "observed_at": "2026-12-20T02:50:41.796444+00:00",
+    "observed_at": "2026-12-20T03:50:43.825384+00:00",
     "plan_sha256": "784124cf92e6c9e1fa13e5f67cc847a245872ddaeb84eeef7a751185b8d04ebe",
     "status": "complete",
     "version": "v-2e9876ad45fa36c0"
@@ -58414,7 +58577,7 @@
     "bundle": "865be7c258cc1c8bbacf7a0d",
     "candidate": "source-000215",
     "dataset": "fmcsa-new-carrier-crash-24m",
-    "observed_at": "2026-12-20T02:50:47.388837+00:00",
+    "observed_at": "2026-12-20T03:50:49.630474+00:00",
     "plan_sha256": "46ac413231a603755780597e332e217c92e346c3f0ece3d61be8f861378f813a",
     "status": "complete",
     "version": "v-1d5ca74e6ee24ae3"
@@ -58423,7 +58586,7 @@
     "bundle": "75064c96a02a21b244582680",
     "candidate": "source-000193",
     "dataset": "austin-animal-adoption-90d",
-    "observed_at": "2026-12-20T02:50:53.155383+00:00",
+    "observed_at": "2026-12-20T03:50:55.482502+00:00",
     "plan_sha256": "ba543540a5c8f55ca081b9568050ff4b19460b5df6785719b41b9191d6e38498",
     "status": "complete",
     "version": "v-eb8c4a5d01416b7a"
@@ -58432,7 +58595,7 @@
     "bundle": "59fa90fb2d0fa2ccde6f0e96",
     "candidate": "source-000199",
     "dataset": "fdic-de-novo-bank-failure-10y",
-    "observed_at": "2026-12-20T02:50:58.876433+00:00",
+    "observed_at": "2026-12-20T03:51:01.132761+00:00",
     "plan_sha256": "63dfec11122931fafbb6ac9696a34f1eab078e6b54a88e9221341e52b8e0ea40",
     "status": "complete",
     "version": "v-d76d516eaf95888d"
@@ -58441,7 +58604,7 @@
     "bundle": "09faf49600185faf5c636b38",
     "candidate": "source-000228",
     "dataset": "noaa-incidentnews-shoreline-cleanup",
-    "observed_at": "2026-12-20T02:51:04.375826+00:00",
+    "observed_at": "2026-12-20T03:51:06.827426+00:00",
     "plan_sha256": "22ddef63fae7d5ed66b76952ec72a0de1df9bc8f3be1dcad23b804405f3701e5",
     "status": "complete",
     "version": "v-9a379cf1c32da2fe"
@@ -58450,7 +58613,7 @@
     "bundle": "80b341ef2eae23ce196747ae",
     "candidate": "source-000194",
     "dataset": "ontario-spill-consequence",
-    "observed_at": "2026-12-20T02:51:10.112743+00:00",
+    "observed_at": "2026-12-20T03:51:12.790007+00:00",
     "plan_sha256": "df211444ed5fa6eaf38d1a018c80880f25605d1a7d1af219a1d0e7482a94dfcb",
     "status": "complete",
     "version": "v-76a7f3596fde4d9b"
@@ -58459,7 +58622,7 @@
     "bundle": "df2bb6464f35631d4e2413ce",
     "candidate": "source-000196",
     "dataset": "epa-icis-civil-penalty",
-    "observed_at": "2026-12-20T02:51:15.997622+00:00",
+    "observed_at": "2026-12-20T03:51:18.626243+00:00",
     "plan_sha256": "6b51544b4e6b047ae024bcf4997df956224ffd8526920c71f3a2b7a1a58d499a",
     "status": "complete",
     "version": "v-6c4bc1d6697f6334"
@@ -58468,7 +58631,7 @@
     "bundle": "722a4c64c78b0e7e7b669ebb",
     "candidate": "source-000127",
     "dataset": "ca-beach-advisory-duration",
-    "observed_at": "2026-12-20T02:51:21.764053+00:00",
+    "observed_at": "2026-12-20T03:51:24.365704+00:00",
     "plan_sha256": "acf34a2536f92c8ccbab55f46cfdfa4355b27d990ad94c6091058c9e4e6b1aae",
     "status": "complete",
     "version": "v-2cdf2a6e0df3956f"
@@ -58477,7 +58640,7 @@
     "bundle": "cefd3d3d41775a17aeee8fb4",
     "candidate": "source-000119",
     "dataset": "usgs-streamgage-record-survival",
-    "observed_at": "2026-12-20T02:51:27.582335+00:00",
+    "observed_at": "2026-12-20T03:51:30.676981+00:00",
     "plan_sha256": "dd4b7530f275e1cc4b9e81bf84ea4662e4090e551020f9a3992a9e6fe273dc88",
     "status": "complete",
     "version": "v-75d63061fc7d7395"
@@ -58486,7 +58649,7 @@
     "bundle": "d10e05f52d1eb74210a93b25",
     "candidate": "source-000107",
     "dataset": "sdwis-lcr-lead-action-level-next-period",
-    "observed_at": "2026-12-20T02:51:33.195762+00:00",
+    "observed_at": "2026-12-20T03:51:36.525007+00:00",
     "plan_sha256": "5c4e1d475d95b9909d6b850d653f8f23ac39566b3d28f4a007f8e0d92b686d64",
     "status": "complete",
     "version": "v-5917644e4c46057e"
@@ -58495,7 +58658,7 @@
     "bundle": "aa6a43f243713c68b0d35cb4",
     "candidate": "source-000099",
     "dataset": "fra-form54-hazmat-release",
-    "observed_at": "2026-12-20T02:51:38.845690+00:00",
+    "observed_at": "2026-12-20T03:51:42.464944+00:00",
     "plan_sha256": "20a77f8fbc5c6a21f9844d1befc0efcc15eb8a403fc82d8d16088b06356ac404",
     "status": "complete",
     "version": "v-c59d614ee9c4ce97"
@@ -58504,7 +58667,7 @@
     "bundle": "2e22aecc0868a441c362537c",
     "candidate": "source-000100",
     "dataset": "seattle-building-permit-completion",
-    "observed_at": "2026-12-20T02:51:44.731711+00:00",
+    "observed_at": "2026-12-20T03:51:48.128352+00:00",
     "plan_sha256": "091541b8ecd58e8e07653a2e15847f9108b77b26b3d15ffc1dc0cca082b1a101",
     "status": "complete",
     "version": "v-67a46c698fa813cc"
@@ -58513,7 +58676,7 @@
     "bundle": "ef18cc02f31026fc146f25a1",
     "candidate": "source-000096",
     "dataset": "faa-wildlife-strike-substantial-damage",
-    "observed_at": "2026-12-20T02:51:50.446514+00:00",
+    "observed_at": "2026-12-20T03:51:54.246571+00:00",
     "plan_sha256": "62f4c3450ae5c267889e21bccc409e4b8ad2f85327307c6281b9b46090b65939",
     "status": "complete",
     "version": "v-d654c9f4ddfcf60c"
@@ -58522,7 +58685,7 @@
     "bundle": "3ddd5f05944a2e3ef0e94845",
     "candidate": "source-000083",
     "dataset": "wser-effluent-exceedance",
-    "observed_at": "2026-12-20T02:51:56.018573+00:00",
+    "observed_at": "2026-12-20T03:52:00.676977+00:00",
     "plan_sha256": "edd78fa8ffe359c90aedb0d3b07c24a52da0967526cd80a80ea618101b09b9f1",
     "status": "complete",
     "version": "v-3ceae5479cda761c"
@@ -58531,7 +58694,7 @@
     "bundle": "b5fa95c50e2409546408cff8",
     "candidate": "source-000079",
     "dataset": "caa-fce-hpv-escalation",
-    "observed_at": "2026-12-20T02:52:01.631360+00:00",
+    "observed_at": "2026-12-20T03:52:06.929444+00:00",
     "plan_sha256": "f8e4e5f5e545adea1ba12a8ea1694e8d9ad6a77e4b1377f98ad59acd8b0339f3",
     "status": "complete",
     "version": "v-fd86cbb0bc96aaca"
@@ -58540,7 +58703,7 @@
     "bundle": "65eea01262c0af87a0d3e3e5",
     "candidate": "source-000072",
     "dataset": "sbir-phase1-to-phase2-conversion",
-    "observed_at": "2026-12-20T02:52:07.167675+00:00",
+    "observed_at": "2026-12-20T03:52:12.783314+00:00",
     "plan_sha256": "2319b30597850cff16acde54798c0da78f2e745173811e50c38e6a19b1446581",
     "status": "complete",
     "version": "v-0d2e623e604ecf78"
@@ -58549,7 +58712,7 @@
     "bundle": "b7089854fc5f1a64ee2c193d",
     "candidate": "source-000068",
     "dataset": "t100-new-route-survival",
-    "observed_at": "2026-12-20T02:52:13.052966+00:00",
+    "observed_at": "2026-12-20T03:52:18.713687+00:00",
     "plan_sha256": "1322a94c19e3f0a4429bb5a62163a1b844a6293f3b75de1057f1daeea35b62ec",
     "status": "complete",
     "version": "v-d32decf32c315be4"
@@ -58558,7 +58721,7 @@
     "bundle": "f04b3ab5e15416612113d2b3",
     "candidate": "source-000064",
     "dataset": "fda-510k-five-year-recall",
-    "observed_at": "2026-12-20T02:52:18.850230+00:00",
+    "observed_at": "2026-12-20T03:52:25.071914+00:00",
     "plan_sha256": "9e8aa019f25b2ef22940a67264e2731f2a091f3df555b22eac452450f31f9179",
     "status": "complete",
     "version": "v-68e59a5ac91ad404"
@@ -58567,7 +58730,7 @@
     "bundle": "d048da314724175dbae591e1",
     "candidate": "source-000055",
     "dataset": "phmsa-pipeline-penalty-reduction",
-    "observed_at": "2026-12-20T02:52:24.519551+00:00",
+    "observed_at": "2026-12-20T03:52:30.784400+00:00",
     "plan_sha256": "45cb9be15360c140ea105ab5e37da7a19b69ff2eb452c2e383707e8c836bbc67",
     "status": "complete",
     "version": "v-bbc08f68dbbd24b5"
@@ -58576,7 +58739,7 @@
     "bundle": "f175afd3bd06f87831ea4b1f",
     "candidate": "source-000053",
     "dataset": "eia861-reliability-deterioration",
-    "observed_at": "2026-12-20T02:52:30.061093+00:00",
+    "observed_at": "2026-12-20T03:52:36.641167+00:00",
     "plan_sha256": "9e1c126c48a44cb7169cad510d1a25bef9f7c26587268e879d7bcdc0d2444a80",
     "status": "complete",
     "version": "v-498e55482c3ed94b"
@@ -58585,7 +58748,7 @@
     "bundle": "dd8c337603c2079724163025",
     "candidate": "source-000048",
     "dataset": "fjc-civil-trial-36m",
-    "observed_at": "2026-12-20T02:52:35.830634+00:00",
+    "observed_at": "2026-12-20T03:52:42.626697+00:00",
     "plan_sha256": "a417c495c8e0b446593efed71268d8d474b1e8e42ab379059f27b8e4e5b4e0f4",
     "status": "complete",
     "version": "v-86c6129e8102da78"
@@ -58594,7 +58757,7 @@
     "bundle": "a82045f66d0b4ac89b1d1a8f",
     "candidate": "source-000039",
     "dataset": "lust-release-longterm-status",
-    "observed_at": "2026-12-20T02:52:41.442560+00:00",
+    "observed_at": "2026-12-20T03:52:48.567086+00:00",
     "plan_sha256": "4dbb7ba48081b0c062e43bdaed53d3d225fa1241fbfaaf1c0986c4c5270e7caf",
     "status": "complete",
     "version": "v-ce3ea7150377f6a6"
@@ -58603,7 +58766,7 @@
     "bundle": "d33b55967abdaddb84894f91",
     "candidate": "source-000036",
     "dataset": "charity-register-five-year-exit",
-    "observed_at": "2026-12-20T02:52:46.929879+00:00",
+    "observed_at": "2026-12-20T03:52:54.511149+00:00",
     "plan_sha256": "1ad2ed28fdca8f1a1855c7a6ea8dfe8e1b16975ea25cbf9efeeffe477fb1c465",
     "status": "complete",
     "version": "v-6e90da65ff14dfeb"
@@ -58612,7 +58775,7 @@
     "bundle": "806f6700153989ee79a9f7e9",
     "candidate": "source-000013",
     "dataset": "ucmr5-first-sample-pfas",
-    "observed_at": "2026-12-20T02:52:52.603324+00:00",
+    "observed_at": "2026-12-20T03:53:00.203395+00:00",
     "plan_sha256": "bd5a8cec7ba05247d49a4cebcee7854e6df04d9cab0d10101df353c6edebd066",
     "status": "complete",
     "version": "v-4a630108a6e75a6b"
@@ -58621,7 +58784,7 @@
     "bundle": "deabe31adbe25e1077f7e265",
     "candidate": "source-000018",
     "dataset": "cfpb-bank-account-monetary-relief",
-    "observed_at": "2026-12-20T02:52:58.437527+00:00",
+    "observed_at": "2026-12-20T03:53:06.242154+00:00",
     "plan_sha256": "f98790f4e560a3434e1200df39f5bcde386f7f3b6eb73b77ac001f6831b5f0d5",
     "status": "complete",
     "version": "v-fa7df05b0fd096d9"
@@ -58630,7 +58793,7 @@
     "bundle": "09ed4ea2b976cb86b65434d2",
     "candidate": "source-000020",
     "dataset": "nhtsa-pe-recall",
-    "observed_at": "2026-12-20T02:53:04.219453+00:00",
+    "observed_at": "2026-12-20T03:53:12.213385+00:00",
     "plan_sha256": "54691a14461a2423c77ba27b4533227d1083d95872d24e578628c7347ceeb088",
     "status": "complete",
     "version": "v-76d064ad7e164c41"
@@ -58639,7 +58802,7 @@
     "bundle": "8c565caf3073c8f556b7e49b",
     "candidate": "source-000024",
     "dataset": "fdic-bank-branch-closure",
-    "observed_at": "2026-12-20T02:53:09.723909+00:00",
+    "observed_at": "2026-12-20T03:53:18.345266+00:00",
     "plan_sha256": "dbda01cbedd3e22d0ba725abae347a0ff7b4a422b5d6195cee2f1522a760c0e8",
     "status": "complete",
     "version": "v-94c52a9299cf0424"
